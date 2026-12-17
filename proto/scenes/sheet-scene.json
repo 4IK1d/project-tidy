@@ -1,0 +1,3505 @@
+{
+  "version": 1,
+  "name": "早餐桌（精灵图版）",
+  "theme": {
+    "scene": "farm",
+    "bg": "assets/scenes/sheet-scene/bg-v2.png",
+    "bgCrop": 0,
+    "fence": false,
+    "shadow": false,
+    "zByBase": true,
+    "roomNames": [
+      "早餐桌"
+    ],
+    "paper": "#f6ecd8",
+    "ink": "#4a3a28",
+    "subInk": "#6b5a45",
+    "tray": "#f0e2c8",
+    "boxFace": "#fbf7e4",
+    "boxDone": "#e6f3d2",
+    "boxEdge": "#8a6a3f",
+    "boxDoneEdge": "#5aa86a",
+    "floorTop": "#f2e3c8",
+    "floorBottom": "#e3cfa9",
+    "plankLine": "rgba(140,110,70,.10)"
+  },
+  "decor": [],
+  "layout": {
+    "mode": "slots",
+    "slots": [
+      {
+        "nx": 0.041,
+        "ny": 0.031,
+        "d": 0.115
+      },
+      {
+        "nx": 0.22,
+        "ny": 0.066,
+        "d": 0.127
+      },
+      {
+        "nx": 0.333,
+        "ny": 0.046,
+        "d": 0.139
+      },
+      {
+        "nx": 0.512,
+        "ny": 0.081,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.625,
+        "ny": 0.061,
+        "d": 0.115
+      },
+      {
+        "nx": 0.804,
+        "ny": 0.041,
+        "d": 0.127
+      },
+      {
+        "nx": 0.917,
+        "ny": 0.076,
+        "d": 0.139
+      },
+      {
+        "nx": 0.095,
+        "ny": 0.152,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.208,
+        "ny": 0.187,
+        "d": 0.115
+      },
+      {
+        "nx": 0.387,
+        "ny": 0.167,
+        "d": 0.127
+      },
+      {
+        "nx": 0.5,
+        "ny": 0.147,
+        "d": 0.139
+      },
+      {
+        "nx": 0.613,
+        "ny": 0.182,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.792,
+        "ny": 0.162,
+        "d": 0.115
+      },
+      {
+        "nx": 0.905,
+        "ny": 0.142,
+        "d": 0.127
+      },
+      {
+        "nx": 0.083,
+        "ny": 0.273,
+        "d": 0.139
+      },
+      {
+        "nx": 0.196,
+        "ny": 0.253,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.375,
+        "ny": 0.288,
+        "d": 0.115
+      },
+      {
+        "nx": 0.488,
+        "ny": 0.268,
+        "d": 0.127
+      },
+      {
+        "nx": 0.667,
+        "ny": 0.303,
+        "d": 0.139
+      },
+      {
+        "nx": 0.78,
+        "ny": 0.283,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.959,
+        "ny": 0.263,
+        "d": 0.115
+      },
+      {
+        "nx": 0.071,
+        "ny": 0.394,
+        "d": 0.127
+      },
+      {
+        "nx": 0.184,
+        "ny": 0.374,
+        "d": 0.139
+      },
+      {
+        "nx": 0.363,
+        "ny": 0.409,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.476,
+        "ny": 0.389,
+        "d": 0.115
+      },
+      {
+        "nx": 0.655,
+        "ny": 0.369,
+        "d": 0.127
+      },
+      {
+        "nx": 0.768,
+        "ny": 0.404,
+        "d": 0.139
+      },
+      {
+        "nx": 0.947,
+        "ny": 0.384,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.059,
+        "ny": 0.515,
+        "d": 0.115
+      },
+      {
+        "nx": 0.238,
+        "ny": 0.495,
+        "d": 0.127
+      },
+      {
+        "nx": 0.351,
+        "ny": 0.475,
+        "d": 0.139
+      },
+      {
+        "nx": 0.53,
+        "ny": 0.51,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.643,
+        "ny": 0.49,
+        "d": 0.115
+      },
+      {
+        "nx": 0.756,
+        "ny": 0.525,
+        "d": 0.127
+      },
+      {
+        "nx": 0.935,
+        "ny": 0.505,
+        "d": 0.139
+      },
+      {
+        "nx": 0.047,
+        "ny": 0.636,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.226,
+        "ny": 0.616,
+        "d": 0.115
+      },
+      {
+        "nx": 0.339,
+        "ny": 0.596,
+        "d": 0.127
+      },
+      {
+        "nx": 0.518,
+        "ny": 0.631,
+        "d": 0.139
+      },
+      {
+        "nx": 0.631,
+        "ny": 0.611,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.81,
+        "ny": 0.591,
+        "d": 0.115
+      },
+      {
+        "nx": 0.923,
+        "ny": 0.626,
+        "d": 0.127
+      },
+      {
+        "nx": 0.101,
+        "ny": 0.702,
+        "d": 0.139
+      },
+      {
+        "nx": 0.214,
+        "ny": 0.737,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.327,
+        "ny": 0.717,
+        "d": 0.115
+      },
+      {
+        "nx": 0.506,
+        "ny": 0.697,
+        "d": 0.127
+      },
+      {
+        "nx": 0.619,
+        "ny": 0.732,
+        "d": 0.139
+      },
+      {
+        "nx": 0.798,
+        "ny": 0.712,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.911,
+        "ny": 0.747,
+        "d": 0.115
+      },
+      {
+        "nx": 0.089,
+        "ny": 0.823,
+        "d": 0.127
+      },
+      {
+        "nx": 0.202,
+        "ny": 0.858,
+        "d": 0.139
+      },
+      {
+        "nx": 0.381,
+        "ny": 0.838,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.494,
+        "ny": 0.818,
+        "d": 0.115
+      },
+      {
+        "nx": 0.673,
+        "ny": 0.853,
+        "d": 0.127
+      },
+      {
+        "nx": 0.786,
+        "ny": 0.833,
+        "d": 0.139
+      },
+      {
+        "nx": 0.899,
+        "ny": 0.813,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.077,
+        "ny": 0.944,
+        "d": 0.115
+      },
+      {
+        "nx": 0.19,
+        "ny": 0.924,
+        "d": 0.127
+      },
+      {
+        "nx": 0.369,
+        "ny": 0.959,
+        "d": 0.139
+      },
+      {
+        "nx": 0.482,
+        "ny": 0.939,
+        "d": 0.15100000000000002
+      },
+      {
+        "nx": 0.661,
+        "ny": 0.919,
+        "d": 0.115
+      },
+      {
+        "nx": 0.774,
+        "ny": 0.954,
+        "d": 0.127
+      },
+      {
+        "nx": 0.953,
+        "ny": 0.934,
+        "d": 0.139
+      }
+    ]
+  },
+  "types": [
+    {
+      "id": "f1",
+      "label": "面包",
+      "boxLabel": "面包篮",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "f1-0",
+          "label": "面包1",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-001.png",
+          "spriteW": 60,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 54,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-1",
+          "label": "面包2",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-002.png",
+          "spriteW": 56,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 50,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-2",
+          "label": "面包3",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-003.png",
+          "spriteW": 47,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 42,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-3",
+          "label": "面包4",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-004.png",
+          "spriteW": 66,
+          "spriteH": 36,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 31,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-4",
+          "label": "面包5",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-005.png",
+          "spriteW": 66,
+          "spriteH": 42,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 36,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-5",
+          "label": "面包6",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-006.png",
+          "spriteW": 66,
+          "spriteH": 65,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 55,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-6",
+          "label": "面包7",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-007.png",
+          "spriteW": 66,
+          "spriteH": 60,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 51,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-7",
+          "label": "面包8",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-008.png",
+          "spriteW": 66,
+          "spriteH": 56,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 48,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-8",
+          "label": "面包9",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-009.png",
+          "spriteW": 62,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 56,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-9",
+          "label": "面包10",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-010.png",
+          "spriteW": 63,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 57,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-10",
+          "label": "面包11",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-011.png",
+          "spriteW": 66,
+          "spriteH": 65,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 55,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-11",
+          "label": "面包12",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-012.png",
+          "spriteW": 65,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-12",
+          "label": "面包13",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-013.png",
+          "spriteW": 66,
+          "spriteH": 65,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 55,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-13",
+          "label": "面包14",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-014.png",
+          "spriteW": 65,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-14",
+          "label": "面包15",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-015.png",
+          "spriteW": 63,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 57,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-15",
+          "label": "面包16",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-016.png",
+          "spriteW": 66,
+          "spriteH": 65,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 55,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-16",
+          "label": "面包17",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-017.png",
+          "spriteW": 53,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 48,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-17",
+          "label": "面包18",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-018.png",
+          "spriteW": 66,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-18",
+          "label": "面包19",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-019.png",
+          "spriteW": 65,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-19",
+          "label": "面包20",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-020.png",
+          "spriteW": 65,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-20",
+          "label": "面包21",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-021.png",
+          "spriteW": 66,
+          "spriteH": 60,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 51,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-21",
+          "label": "面包22",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-022.png",
+          "spriteW": 63,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 57,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f1-22",
+          "label": "面包23",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-023.png",
+          "spriteW": 66,
+          "spriteH": 55,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 47,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "label": "糕点",
+      "boxLabel": "点心盘",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "f2-0",
+          "label": "糕点1",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-024.png",
+          "spriteW": 66,
+          "spriteH": 63,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-1",
+          "label": "糕点2",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-025.png",
+          "spriteW": 62,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 56,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-2",
+          "label": "糕点3",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-026.png",
+          "spriteW": 65,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-3",
+          "label": "糕点4",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-027.png",
+          "spriteW": 65,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-4",
+          "label": "糕点5",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-028.png",
+          "spriteW": 64,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 58,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-5",
+          "label": "糕点6",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-029.png",
+          "spriteW": 66,
+          "spriteH": 40,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 34,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-6",
+          "label": "糕点7",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-030.png",
+          "spriteW": 66,
+          "spriteH": 41,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 35,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-7",
+          "label": "糕点8",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-031.png",
+          "spriteW": 27,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 24,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-8",
+          "label": "糕点9",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-032.png",
+          "spriteW": 64,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 58,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-9",
+          "label": "糕点10",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-033.png",
+          "spriteW": 66,
+          "spriteH": 54,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 46,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-10",
+          "label": "糕点11",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-034.png",
+          "spriteW": 66,
+          "spriteH": 48,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 41,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-11",
+          "label": "糕点12",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-035.png",
+          "spriteW": 66,
+          "spriteH": 47,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 40,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-12",
+          "label": "糕点13",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-036.png",
+          "spriteW": 66,
+          "spriteH": 64,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-13",
+          "label": "糕点14",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-037.png",
+          "spriteW": 66,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-14",
+          "label": "糕点15",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-038.png",
+          "spriteW": 66,
+          "spriteH": 49,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 42,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-15",
+          "label": "糕点16",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-039.png",
+          "spriteW": 66,
+          "spriteH": 62,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 53,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-16",
+          "label": "糕点17",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-040.png",
+          "spriteW": 66,
+          "spriteH": 52,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 44,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-17",
+          "label": "糕点18",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-041.png",
+          "spriteW": 66,
+          "spriteH": 59,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 50,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-18",
+          "label": "糕点19",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-042.png",
+          "spriteW": 66,
+          "spriteH": 60,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 51,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-19",
+          "label": "糕点20",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-043.png",
+          "spriteW": 66,
+          "spriteH": 63,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-20",
+          "label": "糕点21",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-044.png",
+          "spriteW": 48,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 43,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-21",
+          "label": "糕点22",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-045.png",
+          "spriteW": 57,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 51,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f2-22",
+          "label": "糕点23",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-046.png",
+          "spriteW": 66,
+          "spriteH": 60,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 51,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "label": "餐具",
+      "boxLabel": "餐具架",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "f3-0",
+          "label": "餐具1",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-047.png",
+          "spriteW": 66,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-1",
+          "label": "餐具2",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-048.png",
+          "spriteW": 66,
+          "spriteH": 63,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-2",
+          "label": "餐具3",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-049.png",
+          "spriteW": 66,
+          "spriteH": 63,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-3",
+          "label": "餐具4",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-050.png",
+          "spriteW": 66,
+          "spriteH": 64,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-4",
+          "label": "餐具5",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-051.png",
+          "spriteW": 66,
+          "spriteH": 60,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 51,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-5",
+          "label": "餐具6",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-052.png",
+          "spriteW": 66,
+          "spriteH": 63,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-6",
+          "label": "餐具7",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-053.png",
+          "spriteW": 66,
+          "spriteH": 62,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 53,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-7",
+          "label": "餐具8",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-054.png",
+          "spriteW": 66,
+          "spriteH": 61,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 52,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-8",
+          "label": "餐具9",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-055.png",
+          "spriteW": 66,
+          "spriteH": 64,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-9",
+          "label": "餐具10",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-056.png",
+          "spriteW": 66,
+          "spriteH": 61,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 52,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-10",
+          "label": "餐具11",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-057.png",
+          "spriteW": 66,
+          "spriteH": 40,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 34,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-11",
+          "label": "餐具12",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-058.png",
+          "spriteW": 66,
+          "spriteH": 46,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 39,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-12",
+          "label": "餐具13",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-059.png",
+          "spriteW": 66,
+          "spriteH": 51,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 43,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-13",
+          "label": "餐具14",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-060.png",
+          "spriteW": 66,
+          "spriteH": 64,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-14",
+          "label": "餐具15",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-061.png",
+          "spriteW": 66,
+          "spriteH": 50,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 43,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-15",
+          "label": "餐具16",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-062.png",
+          "spriteW": 66,
+          "spriteH": 27,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 23,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-16",
+          "label": "餐具17",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-063.png",
+          "spriteW": 66,
+          "spriteH": 11,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 9,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-17",
+          "label": "餐具18",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-064.png",
+          "spriteW": 41,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 37,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-18",
+          "label": "餐具19",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-065.png",
+          "spriteW": 34,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 31,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-19",
+          "label": "餐具20",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-066.png",
+          "spriteW": 34,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 31,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-20",
+          "label": "餐具21",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-067.png",
+          "spriteW": 63,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 57,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-21",
+          "label": "餐具22",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-068.png",
+          "spriteW": 66,
+          "spriteH": 54,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 46,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f3-22",
+          "label": "餐具23",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-069.png",
+          "spriteW": 66,
+          "spriteH": 65,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 55,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "label": "熟食",
+      "boxLabel": "餐盘",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "f4-0",
+          "label": "熟食1",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-070.png",
+          "spriteW": 66,
+          "spriteH": 47,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 40,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-1",
+          "label": "熟食2",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-071.png",
+          "spriteW": 66,
+          "spriteH": 48,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 41,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-2",
+          "label": "熟食3",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-072.png",
+          "spriteW": 66,
+          "spriteH": 56,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 48,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-3",
+          "label": "熟食4",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-073.png",
+          "spriteW": 43,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 39,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-4",
+          "label": "熟食5",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-074.png",
+          "spriteW": 66,
+          "spriteH": 56,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 48,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-5",
+          "label": "熟食6",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-075.png",
+          "spriteW": 66,
+          "spriteH": 52,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 44,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-6",
+          "label": "熟食7",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-076.png",
+          "spriteW": 66,
+          "spriteH": 60,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 51,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-7",
+          "label": "熟食8",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-077.png",
+          "spriteW": 63,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 57,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-8",
+          "label": "熟食9",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-078.png",
+          "spriteW": 60,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 54,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-9",
+          "label": "熟食10",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-079.png",
+          "spriteW": 56,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 50,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-10",
+          "label": "熟食11",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-080.png",
+          "spriteW": 66,
+          "spriteH": 60,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 51,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-11",
+          "label": "熟食12",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-081.png",
+          "spriteW": 66,
+          "spriteH": 43,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 37,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-12",
+          "label": "熟食13",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-082.png",
+          "spriteW": 66,
+          "spriteH": 59,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 50,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-13",
+          "label": "熟食14",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-083.png",
+          "spriteW": 66,
+          "spriteH": 63,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-14",
+          "label": "熟食15",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-084.png",
+          "spriteW": 65,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-15",
+          "label": "熟食16",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-085.png",
+          "spriteW": 65,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-16",
+          "label": "熟食17",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-086.png",
+          "spriteW": 65,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-17",
+          "label": "熟食18",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-087.png",
+          "spriteW": 62,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 56,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-18",
+          "label": "熟食19",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-088.png",
+          "spriteW": 55,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 50,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-19",
+          "label": "熟食20",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-089.png",
+          "spriteW": 66,
+          "spriteH": 56,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 48,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-20",
+          "label": "熟食21",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-090.png",
+          "spriteW": 62,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 56,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-21",
+          "label": "熟食22",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-091.png",
+          "spriteW": 53,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 48,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f4-22",
+          "label": "熟食23",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-092.png",
+          "spriteW": 48,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 43,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "label": "水果",
+      "boxLabel": "果盘",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "f5-0",
+          "label": "水果1",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-093.png",
+          "spriteW": 56,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 50,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-1",
+          "label": "水果2",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-094.png",
+          "spriteW": 66,
+          "spriteH": 43,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 37,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-2",
+          "label": "水果3",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-095.png",
+          "spriteW": 52,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 47,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-3",
+          "label": "水果4",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-096.png",
+          "spriteW": 50,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 45,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-4",
+          "label": "水果5",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-097.png",
+          "spriteW": 55,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 50,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-5",
+          "label": "水果6",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-098.png",
+          "spriteW": 55,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 50,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-6",
+          "label": "水果7",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-099.png",
+          "spriteW": 48,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 43,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-7",
+          "label": "水果8",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-100.png",
+          "spriteW": 29,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 26,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-8",
+          "label": "水果9",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-101.png",
+          "spriteW": 44,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 40,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-9",
+          "label": "水果10",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-102.png",
+          "spriteW": 45,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 41,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-10",
+          "label": "水果11",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-103.png",
+          "spriteW": 66,
+          "spriteH": 60,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 51,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-11",
+          "label": "水果12",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-104.png",
+          "spriteW": 44,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 40,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-12",
+          "label": "水果13",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-105.png",
+          "spriteW": 66,
+          "spriteH": 56,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 48,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-13",
+          "label": "水果14",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-106.png",
+          "spriteW": 54,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 49,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-14",
+          "label": "水果15",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-107.png",
+          "spriteW": 30,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 27,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-15",
+          "label": "水果16",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-108.png",
+          "spriteW": 36,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 32,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-16",
+          "label": "水果17",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-109.png",
+          "spriteW": 26,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 23,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-17",
+          "label": "水果18",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-110.png",
+          "spriteW": 66,
+          "spriteH": 56,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 48,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-18",
+          "label": "水果19",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-111.png",
+          "spriteW": 42,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 38,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-19",
+          "label": "水果20",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-112.png",
+          "spriteW": 48,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 43,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-20",
+          "label": "水果21",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-113.png",
+          "spriteW": 59,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 53,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-21",
+          "label": "水果22",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-114.png",
+          "spriteW": 49,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 44,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f5-22",
+          "label": "水果23",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-115.png",
+          "spriteW": 49,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 44,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f6",
+      "label": "饮品",
+      "boxLabel": "饮品柜",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "f6-0",
+          "label": "饮品1",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-116.png",
+          "spriteW": 49,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 44,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-1",
+          "label": "饮品2",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-117.png",
+          "spriteW": 66,
+          "spriteH": 65,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 55,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-2",
+          "label": "饮品3",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-118.png",
+          "spriteW": 38,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 34,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-3",
+          "label": "饮品4",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-119.png",
+          "spriteW": 37,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 33,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-4",
+          "label": "饮品5",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-120.png",
+          "spriteW": 33,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 30,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-5",
+          "label": "饮品6",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-121.png",
+          "spriteW": 32,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 29,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-6",
+          "label": "饮品7",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-122.png",
+          "spriteW": 34,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 31,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-7",
+          "label": "饮品8",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-123.png",
+          "spriteW": 30,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 27,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-8",
+          "label": "饮品9",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-124.png",
+          "spriteW": 47,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 42,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-9",
+          "label": "饮品10",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-125.png",
+          "spriteW": 43,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 39,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-10",
+          "label": "饮品11",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-126.png",
+          "spriteW": 40,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 36,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-11",
+          "label": "饮品12",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-127.png",
+          "spriteW": 64,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 58,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-12",
+          "label": "饮品13",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-128.png",
+          "spriteW": 63,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 57,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-13",
+          "label": "饮品14",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-129.png",
+          "spriteW": 55,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 50,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-14",
+          "label": "饮品15",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-130.png",
+          "spriteW": 66,
+          "spriteH": 64,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-15",
+          "label": "饮品16",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-131.png",
+          "spriteW": 66,
+          "spriteH": 63,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-16",
+          "label": "饮品17",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-132.png",
+          "spriteW": 66,
+          "spriteH": 63,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-17",
+          "label": "饮品18",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-133.png",
+          "spriteW": 66,
+          "spriteH": 64,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-18",
+          "label": "饮品19",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-134.png",
+          "spriteW": 64,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 58,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-19",
+          "label": "饮品20",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-135.png",
+          "spriteW": 64,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 58,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-20",
+          "label": "饮品21",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-136.png",
+          "spriteW": 66,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-21",
+          "label": "饮品22",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-137.png",
+          "spriteW": 66,
+          "spriteH": 11,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 9,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f6-22",
+          "label": "饮品23",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-138.png",
+          "spriteW": 17,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 15,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f7",
+      "label": "罐装",
+      "boxLabel": "调料架",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "f7-0",
+          "label": "罐装1",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-139.png",
+          "spriteW": 22,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 20,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-1",
+          "label": "罐装2",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-140.png",
+          "spriteW": 16,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 14,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-2",
+          "label": "罐装3",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-141.png",
+          "spriteW": 48,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 43,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-3",
+          "label": "罐装4",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-142.png",
+          "spriteW": 42,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 38,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-4",
+          "label": "罐装5",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-143.png",
+          "spriteW": 38,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 34,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-5",
+          "label": "罐装6",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-144.png",
+          "spriteW": 30,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 27,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-6",
+          "label": "罐装7",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-145.png",
+          "spriteW": 24,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 22,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-7",
+          "label": "罐装8",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-146.png",
+          "spriteW": 26,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 23,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-8",
+          "label": "罐装9",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-147.png",
+          "spriteW": 66,
+          "spriteH": 52,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 44,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-9",
+          "label": "罐装10",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-148.png",
+          "spriteW": 66,
+          "spriteH": 15,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 13,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-10",
+          "label": "罐装11",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-149.png",
+          "spriteW": 66,
+          "spriteH": 21,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 18,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-11",
+          "label": "罐装12",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-150.png",
+          "spriteW": 49,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 44,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-12",
+          "label": "罐装13",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-151.png",
+          "spriteW": 51,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 46,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-13",
+          "label": "罐装14",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-152.png",
+          "spriteW": 40,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 36,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-14",
+          "label": "罐装15",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-153.png",
+          "spriteW": 39,
+          "spriteH": 66,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 35,
+              "h": 56,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-15",
+          "label": "罐装16",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-154.png",
+          "spriteW": 66,
+          "spriteH": 65,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 55,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "f7-16",
+          "label": "罐装17",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-155.png",
+          "spriteW": 66,
+          "spriteH": 32,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 27,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

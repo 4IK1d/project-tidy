@@ -1,0 +1,1796 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>疯狂收杂物 · 层叠收纳原型 v4</title>
+<style>
+  html,body{margin:0;height:100%;background:#f4e6cf;overflow:hidden;
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-user-select:none;user-select:none}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  canvas{display:block;touch-action:none}
+  #boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    color:#6b5a45;font-size:13px;text-align:center;line-height:1.7;padding:24px}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv"></canvas></div>
+<div id="boot">正在加载素材包…</div>
+
+<script src="engine/assets.js"></script>
+<script src="engine/levels.js"></script>
+  <script src="engine/render.js"></script>
+  <script src="engine/audit.js"></script>
+<script>
+/* ------------------------------------------------------------------
+ * 《疯狂收杂物》玩法复刻原型 v4
+ * v1 三箱 + 七格暂存  →  v2 去暂存 + 层叠遮挡  →  v3 生成器 + 素材包
+ * v4（本次）：
+ *   P0-1 箱位循环补货 + 收空房间 + 类别池扩到 6–8
+ *   P0-3 暂存区回归成规则开关（第 1–3 关关，第 4 关起开 7 格）
+ *   P0-4 阶段反馈：箱位装满/换新闪一下 + 短音效 + NICE
+ * ------------------------------------------------------------------ */
+
+const W = 390, H = 844;
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+let dpr = 1, scale = 1;
+
+const BOX_Y = 70, BOX_H = 92;
+const PILE = { x: 10, y: 252, w: W - 20, h: H - 252 - 14 };
+const RESET_BTN = { x: 50, y: 22, w: 60, h: 22 };
+const TRAY_Y = PILE.y - 54, TRAY_H = 44;
+const BIN = { x: W - 46, y: H - 74, r: 26 };
+
+let PACK = null;
+const IMAGES = {};
+
+/** 把贴图的 alpha 切成 8×8 网格，合并相邻不透明格子成若干矩形，作为命中/遮挡判定形状 */
+function buildAlphaParts(img) {
+  const W = img.width, H = img.height;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const c = cv.getContext('2d', { willReadFrequently: true });
+  c.drawImage(img, 0, 0);
+  const data = c.getImageData(0, 0, W, H).data;
+  const GX = 8, GY = 8;
+  const solid = [];
+  for (let gy = 0; gy < GY; gy++) {
+    solid[gy] = [];
+    for (let gx = 0; gx < GX; gx++) {
+      const x0 = Math.floor(gx * W / GX), x1 = Math.floor((gx + 1) * W / GX);
+      const y0 = Math.floor(gy * H / GY), y1 = Math.floor((gy + 1) * H / GY);
+      let hit = 0, total = 0;
+      for (let y = y0; y < y1; y += 2) for (let x = x0; x < x1; x += 2) {
+        total++;
+        if (data[(y * W + x) * 4 + 3] > 40) hit++;
+      }
+      solid[gy][gx] = total > 0 && hit / total > 0.3;
+    }
+  }
+  const rects = [];
+  for (let gy = 0; gy < GY; gy++) {
+    let gx = 0;
+    while (gx < GX) {
+      if (!solid[gy][gx]) { gx++; continue; }
+      let end = gx;
+      while (end + 1 < GX && solid[gy][end + 1]) end++;
+      const x0 = gx * W / GX, x1 = (end + 1) * W / GX;
+      const y0 = gy * H / GY, y1 = (gy + 1) * H / GY;
+      rects.push({ x0, y0, x1, y1 });
+      gx = end + 1;
+    }
+  }
+  return rects;
+}
+
+async function preloadImages(pack) {
+  const list = new Set();
+  for (const t of pack.types) for (const v of t.variants) { if (v.sprite) list.add(v.sprite); if (v.plate) list.add(v.plate); }
+  for (const d of pack.decor || []) if (d.sprite) list.add(d.sprite);
+  if (pack.theme && pack.theme.bg) list.add(pack.theme.bg);
+  if (pack.theme && pack.theme.fence) {
+    list.add('assets/farm/decor/decor-09.png');
+    list.add('assets/props/fence-post-alpha.png');
+  }
+  await Promise.all([...list].map(src => new Promise(res => {
+    const url = src.startsWith('assets/') ? '../' + src : src;
+    const im = new Image();
+    im.onload = () => {
+      // 预生成 1px 描边层（画的时候按 0.5px 缩放使用）
+      const w = im.width, h = im.height;
+      const cv = document.createElement('canvas');
+      cv.width = w + 2; cv.height = h + 2;
+      const cc = cv.getContext('2d');
+      cc.drawImage(im, 1, 1);
+      cc.globalCompositeOperation = 'source-in';
+      cc.fillStyle = '#3a2a18';
+      cc.fillRect(0, 0, cv.width, cv.height);
+      cc.globalCompositeOperation = 'destination-out';
+      cc.drawImage(im, 1, 1);
+      cc.globalCompositeOperation = 'source-over';
+      // 提示用的橙色描边层
+      // 先做一层橙色剪影，再向 8 个方向膨胀，最后把本体挖掉 → 得到 2px 的橙色描边
+      const gw = w + 8, gh = h + 8;
+      const base = document.createElement('canvas');
+      base.width = gw; base.height = gh;
+      const bc = base.getContext('2d');
+      bc.drawImage(im, 4, 4);
+      bc.globalCompositeOperation = 'source-in';
+      bc.fillStyle = '#f5a13c';
+      bc.fillRect(0, 0, gw, gh);
+      const gv = document.createElement('canvas');
+      gv.width = gw; gv.height = gh;
+      const gc = gv.getContext('2d');
+      for (const [dx, dy] of [[-2,0],[2,0],[0,-2],[0,2],[-2,-2],[2,-2],[-2,2],[2,2]]) gc.drawImage(base, dx, dy);
+      gc.globalCompositeOperation = 'destination-out';
+      gc.drawImage(im, 4, 4);
+      gc.globalCompositeOperation = 'source-over';
+      IMAGES[src] = { img: im, outline: cv, glow: gv, parts: buildAlphaParts(im), alpha: buildAlphaMap(im) };
+      res();
+    };
+    im.onerror = () => { console.warn('素材加载失败', url); res(); };
+    im.src = url;
+  })));
+}
+const state = {
+  level: 1, lv: null, items: [], boxes: [], remaining: {},
+  tray: null, trayMode: false, held: null,
+  adOpen: false, adTimer: 0, adPending: null,
+  won: false, toast: null, toastT: 0, seed: 0, hoverId: null, stuck: false, adAction: null, junk: new Set(), hintIds: new Set(), walkers: [], audit: null, auditFixed: 0, surface: null,
+  fx: [],                      // 飘字
+};
+
+function resize() {
+  scale = Math.min(innerWidth / W, innerHeight / H);
+  dpr = Math.min(devicePixelRatio || 1, 3);
+  cv.width = Math.round(W * scale * dpr);
+  cv.height = Math.round(H * scale * dpr);
+  cv.style.width = (W * scale) + 'px';
+  cv.style.height = (H * scale) + 'px';
+  ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+}
+addEventListener('resize', resize);
+
+/* ---------------------------------------------------------------- 音效 */
+let actx = null;
+function beep(freq, dur, type) {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'triangle';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.12, actx.currentTime + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + dur + 0.02);
+  } catch (e) { /* 静音环境忽略 */ }
+}
+function sfxFill() { beep(660, 0.09); setTimeout(() => beep(880, 0.12), 70); }
+function sfxPick() { beep(520, 0.05, 'sine'); }
+function sfxReject() { beep(180, 0.14, 'sawtooth'); }
+
+/* ---------------------------------------------------------- 关卡参数 */
+function levelOptions(n) {
+  return {
+    seed: 20261212 + (n - 1) * 7919,
+    // 小素材包（新场景只有 4–7 类）不能开太多类别，否则箱位永远配不上
+    typeCount: Math.min(
+      PACK ? PACK.types.length : 6,
+      PACK && PACK.types.length <= 7 ? 4 + Math.floor(n / 12) : 7
+    ),
+    perType: Math.min(3, 2 + Math.floor(n / 10)),   // 2 → 4，比之前更轻     // 3 → 5
+    boxCount: PACK && PACK.types.length <= 5 ? 2 : 3,
+    junk: n >= 3 ? (n >= 9 ? 2 : 1) : 0,   // 第 3 关起出现「没箱子收」的干扰类别
+    visibleMin: n <= 6 ? 2 : 1,   // 简单关保证每类至少 2 件可见，后面只靠提示
+    tray: n >= 4,          // 第一章（1–3 关）零失败
+    traySize: 7,
+    pile: PILE,
+    scale: (PACK && PACK.theme && PACK.theme.scene === 'farm') ? [0.94, 1.04] : [0.62, 1.42],
+    rotation: (PACK && PACK.theme && PACK.theme.scene === 'farm') ? 0 : 1.0,   // 农场素材不旋转，保持站立姿态
+  };
+}
+
+function freeCountOf(type) {
+  let n = 0;
+  for (const it of state.items) {
+    if (!it.gone && !it.fly && it.covered === 0 && it.type === type) n++;
+  }
+  return n;
+}
+
+let rngState = 1;
+function rnd01() {
+  rngState = (Math.imul(rngState, 1664525) + 1013904223) >>> 0;
+  return rngState / 4294967296;
+}
+
+function randNeed(remaining) {
+  const want = 2 + Math.floor(rnd01() * 3);   // 2–4：箱子换得快，类别轮转更频繁
+  return Math.max(1, Math.min(remaining, want));
+}
+
+/** 给箱位挑下一个类别：只要「还有剩余」且「当前场面收得到」的 */
+function nextTypeFor(slot) {
+  // 暂存区里积压的类别优先补货，否则那些物品会永远等不到箱子
+  if (state.trayMode && state.tray) {
+    const pending = state.tray.filter(Boolean)
+      .filter(t => (state.remaining[t.type] || 0) > 0)
+      .map(t => t.type);
+    if (pending.length && rnd01() < 0.35) return pending[0];   // 只在 35% 的情况下优先清积压，保留难度
+  }
+  const busy = new Set(state.boxes.filter(b => b !== slot && b.unlocked && b.type).map(b => b.type));
+  const pool = Object.keys(state.remaining)
+    .filter(t => state.remaining[t] > 0 && freeCountOf(t) > 0 && t !== slot.type && !busy.has(t));
+  if (pool.length) return pool[Math.floor(rnd01() * pool.length)];
+  if (slot.type && state.remaining[slot.type] > 0 && freeCountOf(slot.type) > 0) return slot.type;
+  const anyFree = Object.keys(state.remaining)
+    .filter(t => state.remaining[t] > 0 && freeCountOf(t) > 0 && !busy.has(t));
+  if (anyFree.length) return anyFree[0];
+  const fallback = Object.keys(state.remaining).filter(t => state.remaining[t] > 0 && freeCountOf(t) > 0);
+  return fallback.length ? fallback[0] : null;
+}
+
+/**
+ * 无暂存区模式下的防卡死：某个箱位的类别暂时一件都收不到（全被压住）时，
+ * 换成当前收得到的类别，并把已收数带过去，保证新箱子一定填得满。
+ */
+/**
+ * 只在「所有箱位都推不动」时才换箱，避免每收一件就闪一次。
+ * 换箱时把进度清零，从当前场面上收得到的类别里挑一个，需求按可见件数封顶。
+ */
+function ensureProgress() {
+  const freeTypes = new Set();
+  for (const it of state.items) {
+    if (!it.gone && !it.fly && it.covered === 0) freeTypes.add(it.type);
+  }
+  const usable = state.boxes.some(b => b.unlocked && b.type && b.got < b.need && freeTypes.has(b.type));
+  if (usable) return;
+  // 全卡：挑进度最低的那个箱位换
+  const candidates = state.boxes
+    .filter(b => b.unlocked && b.type && b.got === 0 && (state.remaining[b.type] || 0) > 0)
+    .sort((a, b) => a.got - b.got);
+  const box = candidates[0];
+  if (!box) return;
+  const alt = nextTypeFor({ type: box.type });
+  if (!alt) {
+    // 没有空箱位可换：把「已经收了一半」的箱子提前收满再换类别，避免进度凭空消失
+    const half = state.boxes
+      .filter(b => b.unlocked && b.type && b.got > 0 && b.got < b.need)
+      .sort((a, b) => a.got - b.got)[0];
+    if (half) {
+      half.need = half.got;
+      half.flash = performance.now() + 320;
+      setTimeout(() => { refillBox(half, true); }, 260);
+    }
+    return;
+  }
+  const canTake = freeCountOf(alt);
+  if (canTake <= 0) return;
+  box.type = alt;
+  box.got = 0;
+  box.items = [];
+  box.need = Math.min(canTake, 3);
+  box.flash = performance.now() + 320;
+}
+
+function refillBox(slot, announce) {
+  const t = nextTypeFor(slot);
+  if (!t) { slot.type = null; slot.need = 0; slot.got = 0; return false; }
+  slot.type = t;
+  slot.need = randNeed(state.remaining[t]);
+  slot.got = 0;
+  slot.items = [];
+  slot.flash = performance.now() + 320;
+  if (announce) {
+    sfxFill();
+    pushFx('NICE!', boxRect(state.boxes.indexOf(slot)).x + boxRect(0).w / 2, BOX_Y + BOX_H + 22);
+  }
+  return true;
+}
+
+/** 降采样 alpha 图（每 2px 取一点），用于像素级命中与遮挡判定 */
+function buildAlphaMap(img) {
+  const W = img.width, H = img.height;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const c = cv.getContext('2d', { willReadFrequently: true });
+  c.drawImage(img, 0, 0);
+  const d = c.getImageData(0, 0, W, H).data;
+  const aw = Math.ceil(W / 2), ah = Math.ceil(H / 2);
+  const a = new Uint8Array(aw * ah);
+  for (let y = 0; y < ah; y++) {
+    for (let x = 0; x < aw; x++) {
+      a[y * aw + x] = d[((y * 2) * W + x * 2) * 4 + 3];
+    }
+  }
+  return { w: aw, h: ah, data: a };
+}
+
+/** 世界坐标 -> 该物品贴图的 alpha 采样 */
+function alphaAt(it, entry, wx, wy) {
+  const v = AssetRender.bounds ? null : null;
+  const sw = it.spriteW, sh = it.spriteH;
+  const lx = (wx - it.x) / it.scale + sw / 2;
+  const ly = (wy - it.y) / it.scale + sh / 2;
+  if (lx < 0 || ly < 0 || lx >= sw || ly >= sh) return false;
+  const a = entry.alpha;
+  const px = Math.floor(lx / sw * a.w);
+  const py = Math.floor(ly / sh * a.h);
+  if (px < 0 || py < 0 || px >= a.w || py >= a.h) return false;
+  return a.data[py * a.w + px] > 128;   // 只认实心像素，避免描边/半透明边缘被当成遮挡
+}
+
+/** 像素级遮挡：两个物品的实际不透明像素是否有交叠 */
+function pixelOverlap(a, b) {
+  const ax0 = a.x - a.spriteW * a.scale / 2, ax1 = a.x + a.spriteW * a.scale / 2;
+  const ay0 = a.y - a.spriteH * a.scale / 2, ay1 = a.y + a.spriteH * a.scale / 2;
+  const bx0 = b.x - b.spriteW * b.scale / 2, bx1 = b.x + b.spriteW * b.scale / 2;
+  const by0 = b.y - b.spriteH * b.scale / 2, by1 = b.y + b.spriteH * b.scale / 2;
+  const x0 = Math.max(ax0, bx0), x1 = Math.min(ax1, bx1);
+  const y0 = Math.max(ay0, by0), y1 = Math.min(ay1, by1);
+  if (x1 <= x0 || y1 <= y0) return false;
+  const ea = IMAGES[a.spritePath], eb = IMAGES[b.spritePath];
+  if (!ea || !eb) return true;
+  const step = 4;
+  for (let y = y0; y <= y1; y += step) {
+    for (let x = x0; x <= x1; x += step) {
+      if (alphaAt(a, ea, x, y) && alphaAt(b, eb, x, y)) return true;
+    }
+  }
+  return false;
+}
+/** 一件物品的判定部件：有贴图就用 alpha 贴合形状，否则用素材包里的 parts */
+function itemParts(it) {
+  const v = AssetPack.variantOf(PACK, it.type, it.variant);
+  if (!v) return [];
+  const entry = v.sprite ? IMAGES[v.sprite] : null;
+  if (entry && entry.parts && entry.parts.length) {
+    const sx = (v.spriteW || 60) / entry.img.width;
+    const sy = (v.spriteH || 60) / entry.img.height;
+    return entry.parts.map(r => LevelGen.partOBB({
+      x: ((r.x0 + r.x1) / 2 - entry.img.width / 2) * sx,
+      y: ((r.y0 + r.y1) / 2 - entry.img.height / 2) * sy,
+      w: (r.x1 - r.x0) * sx,
+      h: (r.y1 - r.y0) * sy,
+      rot: 0, rad: 2,
+    }, it));
+  }
+  return LevelGen.partsOf(it, PACK);
+}
+
+/** 有贴图的走像素级判定，程序化图形回落 OBB */
+function overlapOf(a, b) {
+  if (a.spritePath && b.spritePath) return pixelOverlap(a, b);
+  return partsOverlap(a, b);
+}
+/** 一件物品「不透明像素」的采样数（当作分母） */
+function opaqueSamples(it) {
+  const entry = it.spritePath ? IMAGES[it.spritePath] : null;
+  if (!entry) return 0;
+  const hw = it.spriteW * it.scale / 2, hh = it.spriteH * it.scale / 2;
+  let n = 0;
+  for (let y = it.y - hh; y <= it.y + hh; y += 2) {
+    for (let x = it.x - hw; x <= it.x + hw; x += 2) {
+      if (alphaAt(it, entry, x, y)) n++;
+    }
+  }
+  return n;
+}
+
+/** upper 盖住了 lower 多少（占 lower 不透明像素的比例） */
+function coverRatio(lower, upper) {
+  const ea = lower.spritePath ? IMAGES[lower.spritePath] : null;
+  const eb = upper.spritePath ? IMAGES[upper.spritePath] : null;
+  if (!ea || !eb) return 1;                 // 程序化图形沿用矩形判定
+  if (!lower.opaque) return 0;
+  const ax0 = lower.x - lower.spriteW * lower.scale / 2, ax1 = lower.x + lower.spriteW * lower.scale / 2;
+  const ay0 = lower.y - lower.spriteH * lower.scale / 2, ay1 = lower.y + lower.spriteH * lower.scale / 2;
+  const bx0 = upper.x - upper.spriteW * upper.scale / 2, bx1 = upper.x + upper.spriteW * upper.scale / 2;
+  const by0 = upper.y - upper.spriteH * upper.scale / 2, by1 = upper.y + upper.spriteH * upper.scale / 2;
+  const x0 = Math.max(ax0, bx0), x1 = Math.min(ax1, bx1);
+  const y0 = Math.max(ay0, by0), y1 = Math.min(ay1, by1);
+  if (x1 <= x0 || y1 <= y0) return 0;
+  let both = 0;
+  for (let y = y0; y <= y1; y += 2) {
+    for (let x = x0; x <= x1; x += 2) {
+      if (alphaAt(lower, ea, x, y) && alphaAt(upper, eb, x, y)) both++;
+    }
+  }
+  return both / lower.opaque;
+}
+function partsOverlap(a, b) {
+  for (const pa of a.parts) for (const pb of b.parts) {
+    if (LevelGen.obbOverlap(pa, pb)) return true;
+  }
+  return false;
+}
+/** 固定装饰的占地矩形（含 3px 安全边距） */
+function decorRects(pad) {
+  const p = pad == null ? 3 : pad;
+  const out = [];
+  for (const d of (PACK.decor || [])) {
+    const entry = IMAGES[d.sprite];
+    const img = entry && entry.img ? entry.img : entry;
+    if (!img) continue;
+    const w = d.w, h = w * img.height / img.width;
+    out.push({ x: d.x - w / 2 - p, y: d.y - h - p, w: w + p * 2, h: h + p * 2 });
+  }
+  return out;
+}
+
+function hitsDecor(it, rects) {
+  const hw = it.spriteW * it.scale / 2, hh = it.spriteH * it.scale / 2;
+  const x0 = it.x - hw, x1 = it.x + hw, y0 = it.y - hh, y1 = it.y + hh;
+  return rects.some(r => x1 > r.x && x0 < r.x + r.w && y1 > r.y && y0 < r.y + r.h);
+}
+
+/** 把压到装饰上的物品挪开 */
+function clearDecorOverlaps() {
+  const rects = decorRects(3);
+  if (!rects.length) return 0;
+  let moved = 0;
+  for (const it of state.items) {
+    if (it.gone || !hitsDecor(it, rects)) continue;
+    for (let attempt = 0; attempt < 60; attempt++) {
+      it.x = PILE.x + 46 + Math.random() * (PILE.w - 92);
+      it.y = PILE.y + 46 + Math.random() * (PILE.h - 92);
+      it.parts = itemParts(it);
+      if (!hitsDecor(it, rects)) { moved++; break; }
+    }
+  }
+  return moved;
+}
+function startLevel(n) {
+  state.level = n;
+  const plan = scenePlanFor(n);
+  if (PACKS[plan.key]) PACK = PACKS[plan.key];
+  const opts = levelOptions(n);
+  state.seed = opts.seed;
+  rngState = (opts.seed ^ (n * 2654435761)) >>> 0 || 1;   // 每关固定随机序列，便于复现
+  // 生成期保底：同一套规则跑一遍贪心，跑不通就换种子重生成（最多 4 次）
+  let lv = LevelGen.generate(opts, PACK);
+  for (let attempt = 1; attempt < 4 && !LevelGen.solve(lv, PACK).win; attempt++) {
+    lv = LevelGen.generate(Object.assign({}, opts, { seed: opts.seed + attempt * 7919 }), PACK);
+  }
+  state.lv = lv;
+  state.trayMode = !!lv.rules.tray;
+  state.held = null;
+  state.fx = [];
+  state.won = false; state.adOpen = false; state.adPending = null;
+
+  state.items = lv.items.map(it => {
+    const v = AssetPack.variantOf(PACK, it.type, it.variant);
+    const entry = v && v.sprite ? IMAGES[v.sprite] : null;
+    return Object.assign({}, it, {
+      parts: itemParts(it),
+      spritePath: entry ? v.sprite : null,
+      spriteW: entry ? (v.spriteW || entry.img.width) : 0,
+      spriteH: entry ? (v.spriteH || entry.img.height) : 0,
+      covered: 0, covers: [], shake: 0, fly: null, gone: false,
+    });
+  });
+  const COVER_MIN = 0.10;   // 被盖住 ≥10% 才算「压住」
+  rebuildOcclusion(COVER_MIN);
+
+  // 简单关：给每个类别挑 visibleMin 件「保证件」，重放到互不重叠的位置并置顶
+  const need = opts.visibleMin || 1;
+  if (need > 1) {
+    const byType = {};
+    for (const it of state.items) (byType[it.type] = byType[it.type] || []).push(it);
+    let maxLayer = Math.max(...state.items.map(i => i.layer));
+    const reserved = [];
+    for (const t of Object.keys(byType)) {
+      const list = byType[t].slice().sort((a, b) => b.layer - a.layer);
+      for (let k = 0; k < need; k++) {
+        const it = list[k];
+        if (!it) break;
+        let placed = false;
+        for (let attempt = 0; attempt < 90 && !placed; attempt++) {
+          it.x = PILE.x + 46 + Math.random() * (PILE.w - 92);
+          it.y = PILE.y + 46 + Math.random() * (PILE.h - 92);
+          it.parts = itemParts(it);
+          if (reserved.every(r => !partsOverlap(it, r))) placed = true;
+        }
+        it.layer = ++maxLayer;
+        reserved.push(it);
+      }
+    }
+    rebuildOcclusion(COVER_MIN);
+  }
+  // 类别剩余量 + 三个箱位
+  // 有摆位表就按槽位放置：同类物品要「凑得齐、又分散」
+  if (PACK.layout && PACK.layout.slots && PACK.layout.slots.length) {
+    const slots = PACK.layout.slots.slice();
+    // 槽位按行打散：从中间开始向两侧交替，避免同类挤在一角
+    const stride = (() => {
+      let s = Math.max(2, Math.round(slots.length / 3));
+      while (gcd(s, slots.length) !== 1) s++;
+      return s;
+    })();
+    // 物品按类型分组，同一类的物品依次落到「跨步」的槽位上
+    const byType = new Map();
+    for (const it of state.items) {
+      if (!byType.has(it.type)) byType.set(it.type, []);
+      byType.get(it.type).push(it);
+    }
+    let cursor = 0;
+    const order = [];
+    // 轮转取件：每种类型各取一件，保证同类之间隔着别的类型
+    let remaining = [...byType.values()];
+    while (remaining.some(list => list.length)) {
+      for (const list of remaining) {
+        if (list.length) order.push(list.shift());
+      }
+      remaining = remaining.filter(list => list.length);
+    }
+    for (const it of order) {
+      const idx = (cursor * stride) % slots.length;
+      cursor++;
+      const s = slots[idx];
+      // 槽位坐标是相对整张效果图的，要映射进游戏场地（PILE 区域）
+      it.x = PILE.x + s.nx * PILE.w;
+      it.y = PILE.y + 0.06 * PILE.h + s.ny * (PILE.h * 0.92);
+      const target = s.d * PILE.w * 0.92;
+      const longest = Math.max(it.spriteW, it.spriteH);
+      if (longest > 0) it.scale = target / longest;
+      it.parts = itemParts(it);
+    }
+  }
+
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+
+  state.junk = new Set((lv.rules && lv.rules.junkTypes) || []);
+  state.remaining = {};
+  for (const t of lv.types) if (!state.junk.has(t.type)) state.remaining[t.type] = t.count;
+
+  state.boxes = [];
+  for (let i = 0; i < (lv.boxes || []).length; i++) {
+    state.boxes.push({ type: null, need: 0, got: 0, unlocked: i < 2, flash: 0, items: [] });
+  }
+  for (let i = 0; i < state.boxes.length; i++) {
+    const src = lv.boxes[i];
+    if (i < 2 && src) {
+      state.boxes[i].type = src.type;
+      state.boxes[i].need = randNeed(state.remaining[src.type]);
+    }
+  }
+  clearDecorOverlaps();
+  if (state.dirty) { rebuildOcclusion(0.10); state.dirty = false; }
+  // 只有「露出地面的站立动物」才可能走动，且只占一小部分（<20%）
+  const walkable = state.items.filter(it => !it.gone && it.covered === 0 && walkKindOf(it));
+  for (let i = walkable.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [walkable[i], walkable[j]] = [walkable[j], walkable[i]]; }
+  const walkMax = Math.min(3, Math.max(1, Math.floor(state.items.length * 0.08)));
+  state.walkerById = new Map();
+  state.walkers = walkable.slice(0, Math.min(walkMax, walkable.length)).map(it => ({
+    id: it.id,
+    homeX: it.x, homeY: it.y,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.55 + Math.random() * 0.35,
+    range: 14 + Math.random() * 16,
+    kind: walkKindOf(it),
+  }));
+  for (const w of state.walkers) state.walkerById.set(w.id, w);
+  state.tray = state.trayMode ? new Array(lv.rules.traySize).fill(null) : null;
+  // 每个开着的框，必须至少有一件「看得见」的同类物品，否则换成有货的类别
+  const visible = new Set(state.items.filter(i => !i.gone && i.covered === 0).map(i => i.type));
+  for (const box of state.boxes) {
+    if (!box.unlocked || !box.type) continue;
+    if (visible.has(box.type)) continue;
+    const alt = Object.keys(state.remaining).find(t => visible.has(t) && !state.boxes.some(o => o !== box && o.type === t));
+    if (alt) { box.type = alt; box.got = 0; box.items = []; box.need = randNeed(state.remaining[alt]); }
+  }
+  // 布局审核：检查是否有物品悬空/出界，并就地修正
+  state.surface = surfaceOf(plan.key);
+  // 餐桌场景：底部贴桌面 + 透视缩放；有槽位布局的场景不做这套（位置由槽位决定）
+  if (plan.key === 'home' && !(PACK.layout && PACK.layout.mode === 'slots')) {
+    const top = state.surface ? 0 : 0;
+    const y0 = state.surface.surfaceY, y1 = PILE.y + PILE.h;
+    for (const it of state.items) {
+      const hh = it.spriteH * it.scale / 2;
+      const minY = state.surface.surfaceY + hh - 2;
+      if (it.y < minY) it.y = minY + Math.random() * 8;
+      // 透视：桌面顶部（远）0.90，底部（近）1.04
+      const t = Math.max(0, Math.min(1, (it.y - y0) / (y1 - y0)));
+      it.scale *= 0.90 + 0.14 * t;
+    }
+    for (const it of state.items) it.parts = itemParts(it);
+    rebuildOcclusion(0.10);
+  }
+  state.audit = (PACK.layout && PACK.layout.mode === 'slots')
+    ? { ok: true, violations: [], checked: state.items.length }
+    : Audit.run(state.items, state.surface);
+  if (!state.audit.ok) {
+    const moved = Audit.fix(state.items, state.surface, state.audit);
+    for (const it of state.items) it.parts = itemParts(it);
+    rebuildOcclusion(0.10);
+    state.auditFixed = moved;
+    state.audit = (PACK.layout && PACK.layout.mode === 'slots')
+    ? { ok: true, violations: [], checked: state.items.length }
+    : Audit.run(state.items, state.surface);
+    console.log('[audit] 修正', moved, '件；剩余违规', state.audit.violations.length);
+  } else {
+    state.auditFixed = 0;
+  }
+  ensureProgress();
+  updateHints();
+  toast('第 ' + n + ' 关 · ' + lv.name + (state.trayMode ? '' : '（无暂存区）'));
+}
+
+/* ---------------------------------------------------------------- 台面审核 */
+// 每个场景的台面定义：surfaceY 是桌面线在世界坐标里的位置（相对场地高度比例）
+const SURFACE_RATIO = { home: 0.21, farm: 0.30, garage: 0.30, pond: 0.34, forest: 0.30, breakfast: 0 };
+
+function surfaceOf(sceneKey) {
+  const ratio = SURFACE_RATIO[sceneKey] != null ? SURFACE_RATIO[sceneKey] : 0.38;
+  return {
+    surfaceY: PILE.y + PILE.h * ratio,
+    left: PILE.x + 4,
+    right: PILE.x + PILE.w - 4,
+    bottom: PILE.y + PILE.h - 2,
+  };
+}
+/* ---------------------------------------------------------------- 场景 */
+// 每 12 关换一次场景；素材包在启动时一次性载入，切场景不用等
+const SCENE_PLAN = [
+  { from: 1,  to: 12, key: 'farm',   file: 'assets.farm.json' },
+  { from: 13, to: 24, key: 'garage', file: 'scenes/garage.json' },
+  { from: 25, to: 36, key: 'pond',   file: 'scenes/pond.json' },
+  { from: 37, to: 48, key: 'home',   file: 'scenes/home.json' },
+  { from: 49, to: 60, key: 'forest', file: 'scenes/forest.json' },
+  { from: 61, to: 72, key: 'breakfast', file: 'scenes/breakfast.json' },
+  { from: 73, to: 84, key: 'food', file: 'scenes/food-decompose.json' },
+  { from: 85, to: 999, key: 'sheetscene2', file: 'scenes/sheet-scene-v2.json' },
+];
+const PACKS = {};
+
+function scenePlanFor(level) {
+  return SCENE_PLAN.find(s => level >= s.from && level <= s.to) || SCENE_PLAN[SCENE_PLAN.length - 1];
+}
+/* ---------------------------------------------------------------- 走动 */
+// 变体 id → 走动素材目录名（只有站立的动物才有）
+const WALK_KINDS = {
+  '02': 'cow', '03': 'horse', '05': 'goat', '06': 'goose', '07': 'sheep',
+  '08': 'pig', '09': 'donkey', '10': 'rooster', '11': 'hen', '12': 'duck',
+  '13': 'rabbit', '14': 'dog', '15': 'cat', '16': 'chick',
+};
+const WALK_FRAMES = {};      // kind -> [Image]
+
+/** 一件物品如果是可走动的动物，返回它的走动素材 key */
+function walkKindOf(it) {
+  const v = AssetPack.variantOf(PACK, it.type, it.variant);
+  return v ? (WALK_KINDS[v.id] || null) : null;
+}
+const WALK_W = 192, WALK_H = 192;   // normalize-frames 的输出画布
+
+async function preloadWalk() {
+  const kinds = [...new Set(Object.values(WALK_KINDS))];
+  await Promise.all(kinds.map(kind => new Promise(res => {
+    const imgs = [];
+    let left = 4;
+    for (let i = 1; i <= 4; i++) {
+      const im = new Image();
+      im.onload = () => { if (--left === 0) WALK_FRAMES[kind] = imgs; res(); };
+      im.onerror = () => { if (--left === 0) res(); };   // 缺素材就跳过
+      im.src = `../assets/anim/walk/${kind}/${kind}-walk-${i}.png`;
+      imgs.push(im);
+    }
+  })));
+}
+/* ---------------------------------------------------------------- 绘制 */
+function roundRect(x, y, w, h, r) {
+  const rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+function drawRoom() {
+  const th = PACK.theme;
+  if (th.bg && IMAGES[th.bg] && IMAGES[th.bg].img) {
+    const bg = IMAGES[th.bg].img;
+    const sy = PILE.y, sh = H - PILE.y;
+    // 侧视底图：按宽度铺满、底部对齐，把远处的墙裁掉，只留台面/地面
+    // 只取底图下部（墙面只留一小条），让台面占满场地
+    const cropTop = bg.height * (th.bgCrop != null ? th.bgCrop : 0.34);
+    const srcH = bg.height - cropTop;
+    const scale = Math.max(W / bg.width, sh / srcH);
+    const dw = bg.width * scale, dh = srcH * scale;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, sy, W, sh); ctx.clip();
+    ctx.drawImage(bg, 0, cropTop, bg.width, srcH, (W - dw) / 2, sy, dw, dh);
+    ctx.restore();
+    for (const d of (PACK.decor || [])) {
+      const entry = IMAGES[d.sprite];
+      const img = entry && entry.img ? entry.img : entry;
+      if (!img) continue;
+      const w = d.w, h = w * img.height / img.width;
+      ctx.globalAlpha = 0.95;
+      ctx.drawImage(img, d.x - w / 2, d.y - h, w, h);
+      ctx.globalAlpha = 1;
+    }
+    return;
+  }
+  if (th.scene === 'farm') {
+    const g = ctx.createLinearGradient(0, PILE.y, 0, H);
+    g.addColorStop(0, th.floorTop);
+    g.addColorStop(1, th.floorBottom);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, PILE.y, W, H - PILE.y);
+    // 田垄
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, PILE.y, W, H - PILE.y); ctx.clip();
+    ctx.strokeStyle = th.plankLine; ctx.lineWidth = 2;
+    for (let i = 0; i < 12; i++) {
+      const y = PILE.y + 26 + i * 48;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y + 6); ctx.stroke();
+    }
+    ctx.restore();
+    // 固定元素
+    for (const d of (PACK.decor || [])) {
+      const entry = IMAGES[d.sprite];
+      const img = entry && entry.img ? entry.img : entry;
+      if (!img) continue;
+      const w = d.w, h = w * img.height / img.width;
+      ctx.globalAlpha = 0.86;   // 背景装饰压暗一点，和可移动物品区分开
+      ctx.drawImage(img, d.x - w / 2, d.y - h, w, h);
+      ctx.globalAlpha = 1;
+    }
+    return;
+  }
+  const g = ctx.createLinearGradient(0, PILE.y, 0, H);
+  g.addColorStop(0, th.floorTop); g.addColorStop(1, th.floorBottom);
+  ctx.fillStyle = g; ctx.fillRect(0, PILE.y, W, H - PILE.y);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, PILE.y, W, H - PILE.y); ctx.clip();
+  ctx.strokeStyle = th.plankLine; ctx.lineWidth = 1;
+  for (let i = 0; i < 15; i++) {
+    const y = PILE.y + i * 44;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y + 9); ctx.stroke();
+  }
+  ctx.restore();
+  ctx.fillStyle = 'rgba(255,252,246,.6)';
+  ctx.fillRect(0, PILE.y, W, 20);
+  ctx.strokeStyle = 'rgba(180,155,115,.45)';
+  ctx.beginPath(); ctx.moveTo(0, PILE.y + 20); ctx.lineTo(W, PILE.y + 20); ctx.stroke();
+}
+
+function drawItem(it, x, y, sc, rot, alpha, dim) {
+  const v = AssetPack.variantOf(PACK, it.type, it.variant);
+  if (!v) return;
+  // 先画盘托（如果有），再画食物本身
+  if (v.plate && IMAGES[v.plate]) {
+    const pimg = IMAGES[v.plate].img || IMAGES[v.plate];
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.scale(sc, sc);
+    const pw = v.spriteW * 1.35, ph = v.spriteH * 1.35;
+    ctx.drawImage(pimg, -pw / 2, -ph * 0.18, pw, ph);
+    ctx.restore();
+  }
+  const img = v.sprite ? IMAGES[v.sprite] : null;
+  AssetRender.drawVariant(ctx, v, x, y, sc, rot, {
+    alpha, dim, dimColor: 'rgba(255,255,240,', image: img,
+    shadow: !(PACK.theme && PACK.theme.shadow === false),
+  });
+}
+
+/** 走动：只有被选中的那一小部分在动，围着出生点左右来回 */
+function updateWalkers(ts) {
+  if (!state.walkers || !state.walkers.length) return;
+  for (const w of state.walkers) {
+    const it = state.items[w.id];
+    if (!it || it.gone || it.fly) continue;
+    if (state.hoverId === it.id) continue;
+    const t = (ts / 1000) * w.speed + w.phase;
+    const nx = w.homeX + Math.sin(t) * w.range;
+    it.x = Math.max(PILE.x + 34, Math.min(PILE.x + PILE.w - 34, nx));
+  }
+}
+
+/** 画走动的动物：用 4 帧序列，按时间取帧，脚底对齐原来的位置 */
+function drawWalker(it, ts) {
+  const w = state.walkerById.get(it.id);
+  const frames = w && WALK_FRAMES[w.kind];
+  if (!frames) return false;
+  const seq = [0, 2];                       // 只用两个着地相，避免过渡帧造成的抖动
+  const img = frames[seq[Math.floor(ts / 240) % seq.length]];
+  if (!img || !img.complete || !img.naturalWidth) return false;
+  const s = (it.spriteW / 140) * it.scale;   // 140 = 规整时用的内容宽度
+  const wpx = WALK_W * s, hpx = WALK_H * s;
+  const feetOffset = (190 - WALK_H / 2) * s;
+  ctx.save();
+  ctx.translate(it.x, it.y + it.spriteH * it.scale * 0.5 - feetOffset);
+  ctx.drawImage(img, -wpx / 2, -hpx / 2, wpx, hpx);
+  ctx.restore();
+  return true;
+}
+function baseOf(it) { return it.y + it.spriteH * it.scale / 2; }
+
+/** 谁挡谁：平铺场景（餐桌）按底边排序，近的在前；其它场景按图层 */
+function isBehind(a, b) {
+  if (PACK && PACK.theme && PACK.theme.zByBase) {
+    const d = baseOf(a) - baseOf(b);
+    if (Math.abs(d) > 0.5) return d < 0;
+    return a.layer < b.layer;
+  }
+  return a.layer < b.layer;
+}
+
+function drawPile(ts) {
+  const alive = state.items.filter(it => !it.gone)
+    .sort((a, b) => (isBehind(a, b) ? -1 : 1));
+  for (const it of alive) {
+    if (it.fly) {
+      const k = Math.min(1, (ts - it.fly.t0) / it.fly.dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      const x = it.fly.x0 + (it.fly.x1 - it.fly.x0) * e;
+      const y = it.fly.y0 + (it.fly.y1 - it.fly.y0) * e - Math.sin(Math.PI * e) * 70;
+      drawItem(it, x, y, it.fly.s0 + (it.fly.s1 - it.fly.s0) * e, it.angle * (1 - e), 1, 0);
+      continue;
+    }
+    if (state.walkerById && state.walkerById.has(it.id)) {
+      // 走动的动物：只用原来那张静态图 + 轻微起伏，不切帧（切帧会露出 3 条腿这类瑕疵）
+      const w = state.walkerById.get(it.id);
+      const t = (ts / 1000) * w.speed * 2.2 + w.phase;
+      drawItem(it, it.x, it.y + Math.sin(t * 2) * 1.8, it.scale * (1 + 0.015 * Math.sin(t * 2)), Math.sin(t) * 0.02, 1, 0);
+      continue;
+    }
+    const dx = it.shake > ts ? Math.sin((it.shake - ts) / 18) * 4 : 0;
+    const hovered = it.id === state.hoverId;
+    if (state.hintIds && state.hintIds.has(it.id)) {
+      const v = AssetPack.variantOf(PACK, it.type, it.variant);
+      const entry = v && v.sprite ? IMAGES[v.sprite] : null;
+      if (entry && entry.glow) {
+        const pulse = 0.5 + 0.5 * Math.sin(ts / 260);
+        const w = v.spriteW, h = v.spriteH;
+        ctx.save();
+        ctx.globalAlpha = 0.55 + 0.4 * pulse;
+        ctx.translate(it.x + dx, it.y);
+        ctx.rotate(it.angle);
+        ctx.scale(it.scale, it.scale);
+        ctx.drawImage(entry.glow, -w / 2 - 4, -h / 2 - 4, w + 8, h + 8);
+        ctx.restore();
+      }
+    }
+    drawItem(it, it.x + dx, it.y, it.scale, it.angle, hovered ? 0.9 : 1, 0);
+  }
+}
+
+function boxRect(i) {
+  const gap = 8, pad = 12;
+  const w = (W - pad * 2 - gap * 2) / 3;
+  return { x: pad + i * (w + gap), y: BOX_Y, w, h: BOX_H };
+}
+
+/** 收纳位：按类别样式画成「圈 / 棚 / 筐」，并把收进来的东西真的画在里面 */
+function drawContainerBox(b, r, meta, flash, stuck) {
+  const style = meta.pen || 'pen';
+  const label = meta.boxLabel || meta.label || '收纳位';
+  ctx.save();
+
+  // 地面 / 底板
+  if (style === 'basket') {
+    // 筐体
+    ctx.fillStyle = '#c8a06b';
+    ctx.beginPath();
+    ctx.moveTo(r.x + 8, r.y + 22);
+    ctx.lineTo(r.x + r.w - 8, r.y + 22);
+    ctx.lineTo(r.x + r.w - 16, r.y + r.h - 18);
+    ctx.quadraticCurveTo(r.x + r.w / 2, r.y + r.h - 6, r.x + 16, r.y + r.h - 18);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#8f6c3c'; ctx.lineWidth = 2; ctx.stroke();
+    // 编织纹
+    ctx.strokeStyle = 'rgba(143,108,60,.45)'; ctx.lineWidth = 1;
+    for (let i = 1; i < 4; i++) {
+      const y = r.y + 22 + i * ((r.h - 40) / 4);
+      ctx.beginPath(); ctx.moveTo(r.x + 10, y); ctx.lineTo(r.x + r.w - 10, y); ctx.stroke();
+    }
+    ctx.fillStyle = '#b58c52';
+    roundRect(r.x + 6, r.y + 18, r.w - 12, 8, 4); ctx.fill();
+    ctx.strokeStyle = '#8f6c3c'; ctx.lineWidth = 1.5; ctx.stroke();
+  } else if (style === 'shed') {
+    // 棚：后墙 + 屋顶
+    ctx.fillStyle = '#e3d6b8';
+    roundRect(r.x + 4, r.y + 20, r.w - 8, r.h - 36, 6); ctx.fill();
+    ctx.fillStyle = '#a9663c';
+    roundRect(r.x + 2, r.y + 16, r.w - 4, 16, 4); ctx.fill();
+    ctx.strokeStyle = '#7a4a28'; ctx.lineWidth = 2;
+    roundRect(r.x + 2, r.y + 16, r.w - 4, 16, 4); ctx.stroke();
+    ctx.fillStyle = '#8a5a34';
+    roundRect(r.x + 4, r.y + 28, 6, r.h - 44, 2); ctx.fill();
+    roundRect(r.x + r.w - 10, r.y + 28, 6, r.h - 44, 2); ctx.fill();
+  } else {
+    // 圈：泥地 + 围栏
+    ctx.fillStyle = '#e7dcc0';
+    roundRect(r.x, r.y, r.w, r.h, 8); ctx.fill();
+    ctx.fillStyle = style === 'chicken' ? '#c9a97a' : '#cdb389';
+    roundRect(r.x + 4, r.y + 20, r.w - 8, r.h - 38, 6); ctx.fill();
+    // 围栏：上下各一道横杆 + 左右立柱
+    ctx.strokeStyle = '#8a5a34'; ctx.lineWidth = 2.5;
+    const fy0 = r.y + 22, fy1 = r.y + r.h - 20;
+    ctx.beginPath(); ctx.moveTo(r.x + 6, fy0); ctx.lineTo(r.x + r.w - 6, fy0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(r.x + 6, fy1); ctx.lineTo(r.x + r.w - 6, fy1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(r.x + 6, fy0); ctx.lineTo(r.x + 6, fy1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(r.x + r.w - 6, fy0); ctx.lineTo(r.x + r.w - 6, fy1); ctx.stroke();
+    ctx.fillStyle = '#b5804a';
+    for (let i = 0; i <= 2; i++) {
+      const px = r.x + 6 + i * (r.w - 12) / 2;
+      roundRect(px - 2.5, fy0 - 5, 5, 10, 2); ctx.fill();
+      roundRect(px - 2.5, fy1 - 5, 5, 10, 2); ctx.fill();
+    }
+  }
+
+  // 收进来的东西：像纸牌一样错开着叠，每只只露一条边
+  const items = (b.items || []).filter(i => i.type === b.type).slice(0, 6);   // 防御：绝不跨类别显示
+  const n = items.length;
+  if (n) {
+    const topPad = style === 'shed' ? 28 : 26;
+    const areaCX = r.x + r.w / 2;
+    const areaCY = r.y + topPad + (r.h - topPad - 18) / 2;
+    const targetH = (r.h - topPad - 22) * 0.72;
+    items.forEach((it, i) => {
+      const v = AssetPack.variantOf(PACK, it.type, it.variant);
+      const entry = v && v.sprite ? IMAGES[v.sprite] : null;
+      if (!entry) return;
+      const k = i - (n - 1) / 2;
+      const cx = areaCX + k * 7;
+      const cy = areaCY + k * 4;
+      const sc = Math.min(targetH / v.spriteH, (r.w - 24) * 0.7 / v.spriteW);
+      ctx.save();
+      ctx.translate(cx, cy); ctx.scale(sc, sc);
+      ctx.drawImage(entry.img, -v.spriteW / 2, -v.spriteH / 2, v.spriteW, v.spriteH);
+      ctx.restore();
+    });
+  }
+
+  // 标题 + 计数
+  ctx.fillStyle = '#4a3a28'; ctx.textAlign = 'center'; ctx.font = 'bold 12px sans-serif';
+  ctx.fillText(label, r.x + r.w / 2, r.y + 14);
+  if (stuck) {
+    ctx.fillStyle = '#c96b1e'; ctx.font = 'bold 10px sans-serif';
+    ctx.fillText('还没露出来', r.x + r.w / 2, r.y + r.h + 11);
+  }
+  ctx.fillStyle = flash > 0.5 ? '#e08a4c' : '#6b5a45'; ctx.font = 'bold 11px monospace';
+  ctx.fillText(b.got + '/' + b.need, r.x + r.w / 2, r.y + r.h - 4);
+  ctx.restore();
+}
+function drawBoxes(ts) {
+  const th = PACK.theme;
+  for (let i = 0; i < state.boxes.length; i++) {
+    const b = state.boxes[i], r = boxRect(i);
+    const flash = b.flash > ts ? (b.flash - ts) / 320 : 0;
+    ctx.save();
+    if (!b.unlocked) {
+      ctx.fillStyle = '#2b2b2b'; roundRect(r.x, r.y, r.w, r.h, 8); ctx.fill();
+      ctx.fillStyle = '#e8e8e8'; ctx.textAlign = 'center'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('广告解锁', r.x + r.w / 2, r.y + r.h / 2 - 2);
+      ctx.font = '10px sans-serif'; ctx.fillText('▶ 看广告', r.x + r.w / 2, r.y + r.h / 2 + 16);
+      ctx.restore(); continue;
+    }
+    if (!b.type) { ctx.restore(); continue; }   // 没有内容就不出框
+    const meta = AssetPack.typeOf(PACK, b.type) || {};
+    if (meta.pen) { drawContainerBox(b, r, meta, flash, freeCountOf(b.type) === 0); ctx.restore(); continue; }
+    const label = meta.boxLabel || meta.label || b.type;
+    ctx.fillStyle = flash > 0 ? `rgba(255,214,120,${0.5 + flash * 0.5})` : th.boxFace;
+    roundRect(r.x, r.y, r.w, r.h, 8); ctx.fill();
+    ctx.strokeStyle = th.boxEdge; ctx.lineWidth = 2 + flash * 2; ctx.stroke();
+    ctx.fillStyle = 'rgba(230,220,198,.9)'; roundRect(r.x + 6, r.y + 6, r.w - 12, 10, 4); ctx.fill();
+    ctx.fillStyle = '#4a3a28'; ctx.textAlign = 'center'; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(label, r.x + r.w / 2, r.y + 46);
+    const cw = 50, ch = 21;
+    ctx.fillStyle = '#bfe6df';
+    roundRect(r.x + r.w / 2 - cw / 2, r.y + 58, cw, ch, 6); ctx.fill();
+    ctx.fillStyle = '#1f5a52'; ctx.font = 'bold 14px monospace';
+    ctx.fillText(b.got + '/' + b.need, r.x + r.w / 2, r.y + 73);
+    ctx.restore();
+  }
+}
+
+function traySlotRect(i) {
+  const gap = 4;
+  const w = (W - 24 - gap * (state.lv.rules.traySize - 1)) / state.lv.rules.traySize;
+  return { x: 12 + i * (w + gap), y: TRAY_Y, w, h: TRAY_H };
+}
+
+function drawTray() {
+  if (!state.trayMode) return;
+  ctx.save();
+  for (let i = 0; i < state.tray.length; i++) {
+    const r = traySlotRect(i);
+    ctx.fillStyle = 'rgba(253,250,243,.75)';
+    roundRect(r.x, r.y, r.w, r.h, 5); ctx.fill();
+    ctx.strokeStyle = 'rgba(185,169,133,.7)'; ctx.lineWidth = 1;
+    roundRect(r.x, r.y, r.w, r.h, 5); ctx.stroke();
+    const it = state.tray[i];
+    if (it) {
+      drawItem({ type: it.type, variant: it.variant }, r.x + r.w / 2, r.y + r.h / 2, 0.55, 0);
+      if (state.held === i) {
+        ctx.strokeStyle = '#e0a030'; ctx.lineWidth = 3;
+        roundRect(r.x, r.y, r.w, r.h, 5); ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+}
+
+/** 围栏：用素材里的围栏图（decor-09）横向平铺，立柱（fence-post）竖向排两侧 */
+function drawFence(foreground) {
+  const fence = IMAGES['assets/farm/decor/decor-09.png'];
+  const post = IMAGES['assets/farm/decor/fence-post.png'];
+  const fImg = fence && fence.img;
+  const pImg = post && post.img;
+  if (!fImg) return;
+
+  const fh = 48;
+  const fw = Math.round(fh * fImg.width / fImg.height);
+  const topY = PILE.y - 6;
+  const botY = H - fh + 10;
+  ctx.save();
+  if (!foreground) {
+    for (let x = -fw * 0.5; x < W + fw; x += fw * 0.92) ctx.drawImage(fImg, x, topY, fw, fh);
+  } else {
+    for (let x = -fw * 0.5; x < W + fw; x += fw * 0.92) ctx.drawImage(fImg, x, botY, fw, fh);
+    // 左右两侧：先铺两道竖向横杆，再在横杆上按间隔立柱
+    const railX = 6, railW = 9, railGap = 16;
+    ctx.fillStyle = '#b5804a';
+    ctx.strokeStyle = '#7a4f2a'; ctx.lineWidth = 1.5;
+    for (const x of [railX, railX + railGap]) {
+      roundRect(x, topY + 30, railW, botY - topY - 20, 3); ctx.fill(); ctx.stroke();
+      roundRect(W - x - railW, topY + 30, railW, botY - topY - 20, 3); ctx.fill(); ctx.stroke();
+    }
+    // 侧边：俯视看到的篱笆尖头（一格一格的板端），朝场地内侧伸出
+    const step = 26, capW = 20, capH = 17;
+    const woodA = '#c08a52', woodB = '#a9713f', edge = '#6f4626';
+    for (let y = topY + 12; y < botY - 4; y += step) {
+      for (const side of [0, 1]) {
+        const x0 = side === 0 ? 0 : W;
+        const dir = side === 0 ? 1 : -1;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(x0, y);
+        ctx.lineTo(x0 + dir * capW, y + 3);
+        ctx.lineTo(x0 + dir * (capW - 3), y + capH * 0.5);
+        ctx.lineTo(x0 + dir * capW, y + capH - 3);
+        ctx.lineTo(x0, y + capH);
+        ctx.closePath();
+        ctx.fillStyle = side === 0 ? woodA : woodB;
+        ctx.fill();
+        ctx.strokeStyle = edge; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+  ctx.restore();
+}
+/** 某个类别的货全被压住时，用虚线圈出压着它的那几件，告诉玩家先收谁 */
+function drawBlockHints(ts) {
+  const pulse = 0.5 + 0.5 * Math.sin(ts / 280);
+  const seen = new Set();
+  for (const box of state.boxes) {
+    if (!box.unlocked || !box.type) continue;
+    if (freeCountOf(box.type) > 0) continue;
+    for (const it of state.items) {
+      if (it.gone || it.type !== box.type || it.covered === 0) continue;
+      for (const o of state.items) {
+        if (o.gone || seen.has(o.id) || !o.covers.includes(it.id)) continue;
+        seen.add(o.id);
+        const w = o.spriteW * o.scale, h = o.spriteH * o.scale;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(240,150,60,' + (0.3 + 0.5 * pulse) + ')';
+        ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+        roundRect(o.x - w / 2 - 3, o.y - h / 2 - 3, w + 6, h + 6, 9);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+}
+function drawBin() {
+  const n = state.junk ? state.junk.size : 0;
+  if (!n) return;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(BIN.x, BIN.y, BIN.r, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(253,250,243,.85)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(180,140,110,.9)'; ctx.lineWidth = 2; ctx.stroke();
+  // 桶身
+  ctx.fillStyle = '#b98a5e';
+  ctx.beginPath();
+  ctx.moveTo(BIN.x - 10, BIN.y - 6);
+  ctx.lineTo(BIN.x + 10, BIN.y - 6);
+  ctx.lineTo(BIN.x + 7, BIN.y + 10);
+  ctx.lineTo(BIN.x - 7, BIN.y + 10);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#8a6440'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(BIN.x - 12, BIN.y - 8); ctx.lineTo(BIN.x + 12, BIN.y - 8); ctx.stroke();
+  ctx.fillStyle = '#8a6440'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('丢掉 ' + (state.discarded || 0), BIN.x, BIN.y + 24);
+  ctx.restore();
+}
+
+function drawHeader() {
+  const th = PACK.theme;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(26, 33, 10, 0, Math.PI * 2);
+  ctx.fillStyle = '#efe4cf'; ctx.fill(); ctx.strokeStyle = th.ink; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#efe4cf';
+  roundRect(RESET_BTN.x, RESET_BTN.y, RESET_BTN.w, RESET_BTN.h, 11); ctx.fill();
+  ctx.strokeStyle = '#b9a985'; ctx.lineWidth = 1.5;
+  roundRect(RESET_BTN.x, RESET_BTN.y, RESET_BTN.w, RESET_BTN.h, 11); ctx.stroke();
+  ctx.fillStyle = '#6b5a45'; ctx.textAlign = 'center'; ctx.font = '11px sans-serif';
+  ctx.fillText('↻ 重开', RESET_BTN.x + RESET_BTN.w / 2, RESET_BTN.y + 15);
+  ctx.textAlign = 'left'; ctx.font = '10px sans-serif'; ctx.fillStyle = th.subInk;
+  ctx.fillText('v4 · 循环箱位', 118, 37);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#4a3a28'; ctx.font = 'bold 14px sans-serif';
+  ctx.fillText('第 ' + state.level + ' 关 · ' + (state.lv ? state.lv.name : ''), W - 14, 37);
+  ctx.restore();
+}
+
+function drawHint() {
+  if (state.won || state.adOpen) return;
+  const left = Object.values(state.remaining).reduce((a, b) => a + b, 0);
+  const junkLeft = state.items.filter(i => !i.gone && state.junk.has(i.type)).length;
+  const msg = (state.trayMode
+    ? '点物品进暂存区 · 再点箱子归类'
+    : '点物品直接入箱') + ' · 剩 ' + left + ' 件' + (junkLeft ? ' · 垃圾 ' + junkLeft : '');
+  ctx.save();
+  ctx.font = '11px sans-serif';
+  const tw = ctx.measureText(msg).width + 22;
+  const bx = (W - tw) / 2, by = state.trayMode ? TRAY_Y - 22 : PILE.y - 26;
+  ctx.fillStyle = 'rgba(253,250,243,.92)';
+  roundRect(bx, by, tw, 18, 9); ctx.fill();
+  ctx.strokeStyle = 'rgba(185,169,133,.55)'; ctx.lineWidth = 1;
+  roundRect(bx, by, tw, 18, 9); ctx.stroke();
+  ctx.fillStyle = '#6b5a45'; ctx.textAlign = 'center';
+  ctx.fillText(msg, W / 2, by + 13);
+  ctx.restore();
+}
+
+function drawToast() {
+  if (!state.toast) return;
+  const age = performance.now() - state.toastT;
+  if (age > 1400) { state.toast = null; return; }
+  const a = age < 150 ? age / 150 : Math.max(0, 1 - (age - 150) / 1200);
+  ctx.save();
+  ctx.globalAlpha = a;
+  const tw = 230, th = 34, tx = (W - tw) / 2, ty = 330;
+  ctx.fillStyle = 'rgba(40,30,20,.86)'; roundRect(tx, ty, tw, th, 17); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(state.toast, W / 2, ty + 22);
+  ctx.restore();
+}
+
+function pushFx(text, x, y) {
+  state.fx.push({ text, x, y, t0: performance.now() });
+  if (state.fx.length > 12) state.fx.shift();
+}
+
+function drawFlyFx(ts) {
+  const list = (state.flyFx || []).filter(f => ts - f.t0 < (f.dur || 560));
+  state.flyFx = list;
+  for (const f of list) {
+    const k = Math.min(1, (ts - f.t0) / (f.dur || 560));
+    const e = k * k * (3 - 2 * k);
+    const x = f.x0 + (f.x1 - f.x0) * e;
+    const y = f.y0 + (f.y1 - f.y0) * e - Math.sin(e * Math.PI) * 26;
+    const v = AssetPack.variantOf(PACK, f.type, f.variant);
+    const entry = v && v.sprite ? IMAGES[v.sprite] : null;
+    if (!entry) continue;
+    ctx.save();
+    ctx.globalAlpha = 1 - 0.15 * k;
+    ctx.translate(x, y);
+    const sc = Math.min(0.42, 26 / Math.max(v.spriteW, v.spriteH));
+    ctx.scale(sc, sc);
+    ctx.drawImage(entry.img, -v.spriteW / 2, -v.spriteH / 2, v.spriteW, v.spriteH);
+    ctx.restore();
+  }
+}
+function drawFx(ts) {
+  drawFlyFx(ts);
+  for (let i = state.fx.length - 1; i >= 0; i--) {
+    const f = state.fx[i];
+    const k = (ts - f.t0) / 900;
+    if (k >= 1) { state.fx.splice(i, 1); continue; }
+    ctx.save();
+    ctx.globalAlpha = 1 - k;
+    ctx.fillStyle = '#f2a03d';
+    ctx.font = 'bold ' + (20 + Math.sin(k * Math.PI) * 6) + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 3;
+    ctx.strokeText(f.text, f.x, f.y - k * 46);
+    ctx.fillText(f.text, f.x, f.y - k * 46);
+    ctx.restore();
+  }
+}
+
+function drawStuck() {
+  if (!state.stuck || state.adOpen || state.won) return;
+  ctx.save();
+  ctx.fillStyle = 'rgba(30,40,20,.55)';
+  ctx.fillRect(0, 0, W, H);
+  const b = { x: W / 2 - 92, y: 452, w: 184, h: 46 };
+  ctx.fillStyle = '#e08a4c';
+  roundRect(b.x, b.y, b.w, b.h, 23); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('看广告 · 换一批箱位', W / 2, b.y + 29);
+  ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '12px sans-serif';
+  ctx.fillText('当前没有能收的物品了', W / 2, b.y - 18);
+  ctx.restore();
+}
+function drawAd() {
+  if (!state.adOpen) return;
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,.75)'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+  ctx.font = 'bold 18px sans-serif'; ctx.fillText('模拟激励视频', W / 2, 320);
+  ctx.font = '12px sans-serif'; ctx.fillStyle = '#cfcfcf';
+  ctx.fillText('真实项目调用 wx.createRewardedVideoAd', W / 2, 348);
+  const left = Math.max(0, 3 - (performance.now() - state.adTimer) / 1000);
+  ctx.fillStyle = '#ffd166'; ctx.font = 'bold 30px monospace';
+  ctx.fillText(left.toFixed(1), W / 2, 412);
+  ctx.fillStyle = '#8ecae6'; ctx.font = '12px sans-serif';
+  ctx.fillText(left > 0 ? '播放中…' : '点任意处关闭并领取', W / 2, 452);
+  ctx.restore();
+}
+
+function drawWin() {
+  if (!state.won) return;
+  const sy = state.lv && state.lv.rules.tray ? '暂存区已开' : '全程零失败';
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,.62)'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+  ctx.font = 'bold 26px sans-serif'; ctx.fillText('第 ' + state.level + ' 关完成', W / 2, 392);
+  ctx.font = '13px sans-serif'; ctx.fillStyle = '#ffd166';
+  ctx.fillText('收空 ' + (state.lv ? state.lv.meta.total : 0) + ' 件 · ' + sy, W / 2, 424);
+  ctx.fillStyle = '#cfcfcf'; ctx.font = '12px sans-serif';
+  ctx.fillText('点任意处进入第 ' + (state.level + 1) + ' 关', W / 2, 452);
+  ctx.restore();
+}
+
+function render(ts) {
+  ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = PACK ? PACK.theme.paper : '#f4e6cf';
+  ctx.fillRect(0, 0, W, H);
+  if (!PACK || !state.lv) { requestAnimationFrame(render); return; }
+  updateWalkers(ts);
+  drawRoom();
+  if (PACK.theme && PACK.theme.fence) drawFence(false);
+  drawPile(ts);
+  drawHeader();
+  drawBoxes(ts);
+  drawTray();
+  drawHint();
+  if (PACK.theme && PACK.theme.fence) drawFence(true);
+  drawBin();
+  drawToast();
+  drawFx(ts);
+  drawStuck();
+  drawAd();
+  drawWin();
+  requestAnimationFrame(render);
+}
+
+/* ---------------------------------------------------------------- 交互 */
+function toast(msg) { state.toast = msg; state.toastT = performance.now(); }
+
+function distToPart(A, px, py) {
+  const dx = px - A.cx, dy = py - A.cy;
+  const lx = Math.abs(dx * A.ux + dy * A.uy) - A.hw;
+  const ly = Math.abs(dx * A.vx + dy * A.vy) - A.hh;
+  const ox = Math.max(0, lx), oy = Math.max(0, ly);
+  return { dist: Math.hypot(ox, oy), inside: lx <= 0 && ly <= 0 };
+}
+
+/** 先精确命中，再退到「离得最近且在 14px 内」，避免不规则轮廓中间的洞点不到 */
+function topItemAt(x, y) {
+  const order = state.items.filter(it => !it.gone && !it.fly).sort((a, b) => b.layer - a.layer);
+  for (const it of order) {
+    if (it.spritePath) {
+      const entry = IMAGES[it.spritePath];
+      if (entry && alphaAt(it, entry, x, y)) return it;
+    } else {
+      for (const p of it.parts) if (LevelGen.obbHasPoint(p, x, y)) return it;
+    }
+  }
+  let best = null, bestD = 14;
+  for (const it of order) {
+    for (const p of it.parts) {
+      const d = distToPart(p, x, y).dist;
+      if (d < bestD) { bestD = d; best = it; }
+    }
+  }
+  return best;
+}
+
+function boxAt(x, y) {
+  for (let i = 0; i < state.boxes.length; i++) {
+    const r = boxRect(i);
+    if (x >= r.x && x <= r.x + r.w && y >= r.y - 10 && y <= r.y + r.h) return i;
+  }
+  return -1;
+}
+
+function trayAt(x, y) {
+  if (!state.trayMode) return -1;
+  for (let i = 0; i < state.tray.length; i++) {
+    const r = traySlotRect(i);
+    if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return i;
+  }
+  return -1;
+}
+
+function findOpenBox(type) {
+  return state.boxes.findIndex(b => b.unlocked && b.type === type && b.got < b.need);
+}
+
+function depositToBox(item, boxIdx) {
+  const box = state.boxes[boxIdx];
+  const r = boxRect(boxIdx);
+  item.fly = {
+    t0: performance.now(), dur: 300,
+    x0: item.x, y0: item.y,
+    x1: r.x + r.w / 2, y1: r.y + r.h / 2,
+    s0: item.scale, s1: 0.2,
+  };
+  const stamp = state.seed + '/' + state.level;
+  setTimeout(() => {
+    if (state.seed + '/' + state.level !== stamp) return;
+    it_finish(item, box, boxIdx, r);
+  }, 310);
+}
+
+function rescueTray() {
+  if (!state.trayMode || !state.tray) return;
+  const used = state.tray.filter(Boolean);
+  if (used.length < state.tray.length) return;              // 没满不用管
+  const anyMatch = used.some(t => state.boxes.some(b => b.unlocked && b.type === t.type));
+  if (anyMatch) return;
+  const target = used.find(t => (state.remaining[t.type] || 0) > 0);
+  if (!target) return;
+  const box = state.boxes.filter(b => b.unlocked).sort((a, b) => a.got - b.got)[0];
+  if (!box) return;
+  box.type = target.type;
+  box.got = 0;
+  box.need = Math.min(2, state.remaining[target.type] || 2);
+  box.flash = performance.now() + 320;
+}
+
+function hasLegalMove() {
+  if (state.items.some(i => !i.gone && !i.fly && i.covered === 0 && state.junk.has(i.type))) return true;
+  const open = state.boxes.filter(b => b.unlocked && b.type).map(b => b.type);
+  if (state.items.some(i => !i.gone && !i.fly && i.covered === 0 && open.includes(i.type))) return true;
+  if (state.trayMode && state.tray) {
+    if (state.tray.some(t => t && open.includes(t.type))) return true;
+    if (state.tray.some(t => !t) && state.items.some(i => !i.gone && !i.fly && i.covered === 0)) return true;
+  }
+  return false;
+}
+
+/** 兜底：确实一步都走不了时，把三个箱位整体换到「场上有货」的类别上 */
+function rescueAll() {
+  const freeTypes = [...new Set(state.items
+    .filter(i => !i.gone && !i.fly && i.covered === 0 && !state.junk.has(i.type))
+    .map(i => i.type))];
+  if (!freeTypes.length) return;
+  state.boxes.forEach((b, i) => {
+    if (!b.unlocked) return;
+    b.type = freeTypes[i % freeTypes.length];
+    b.got = 0;
+    b.items = [];
+    b.need = Math.min(2, state.remaining[b.type] || 1);
+    b.flash = performance.now() + 320;
+  });
+}
+
+/** 兜底：如果出现「还有物品但一件都点不了」，按当前剩余物品重算一次遮挡 */
+function recomputeCover() {
+  const alive = state.items.filter(i => !i.gone);
+  for (const it of alive) { it.covered = 0; it.covers = []; }
+  for (let i = 0; i < alive.length; i++) {
+    for (let j = i + 1; j < alive.length; j++) {
+      const a = alive[i], b = alive[j];
+      const [lo, hi] = isBehind(a, b) ? [a, b] : [b, a];
+      if (coverRatio(lo, hi) > 0.10) { hi.covers.push(lo.id); lo.covered++; }
+    }
+  }
+}
+/** 收尾对齐：场上只剩少数几个类别时，把箱位直接指派给它们，避免「最后剩一件永远收不了」 */
+function alignTailBoxes() {
+  const alive = state.items.filter(i => !i.gone);
+  if (!alive.length) return;
+  const aliveTypes = [...new Set(alive.map(i => i.type))];
+  const openBoxes = state.boxes.filter(b => b.unlocked);
+  if (!openBoxes.length || aliveTypes.length > openBoxes.length) return;
+  let changed = false;
+  openBoxes.forEach((box, i) => {
+    const t = aliveTypes[i] || null;
+    if (box.type === t) return;
+    if (t && openBoxes.some(o => o !== box && o.type === t)) { box.type = null; box.got = 0; box.items = []; box.need = 0; return; }
+    box.type = t;
+    box.got = 0;
+    box.items = [];
+    box.need = t ? randNeed(state.remaining[t] || 0) : 0;
+    box.flash = performance.now() + 320;
+    changed = true;
+  });
+  if (changed) pushFx('换箱', W / 2, BOX_Y + BOX_H + 44);
+}
+function refillEmptyBoxes() {
+  for (const box of state.boxes) {
+    if (!box.unlocked || box.type || box.got >= box.need) continue;
+    const t = nextTypeFor(box);
+    if (!t) continue;
+    if (state.boxes.some(o => o !== box && o.type === t)) continue;   // 不出现两个同类箱位
+    box.type = t;
+    box.got = 0;
+    box.items = [];
+    box.need = Math.min(3, state.remaining[t] || 1);
+    box.flash = performance.now() + 320;
+  }
+}
+
+/** 暂存区里只要框能收，就自己飞进去，不用手动点 */
+/** 暂存区左移：中间空出来的格子直接把后面的往前挪 */
+function compactTray() {
+  if (!state.tray) return;
+  const kept = state.tray.filter(Boolean);
+  state.tray = kept.concat(new Array(Math.max(0, state.tray.length - kept.length)).fill(null));
+}
+function autoDepositTray() {
+  if (!state.trayMode || !state.tray) return;
+  let guard = 0;
+  let moved = true;
+  while (moved && guard++ < 30) {
+    moved = false;
+    for (let i = 0; i < state.tray.length; i++) {
+      const it = state.tray[i];
+      if (!it) continue;
+      const bi = findOpenBox(it.type);
+      if (bi < 0) continue;
+      const box = state.boxes[bi];
+      if (box.got >= box.need) continue;
+      const from = traySlotRect(i), to = boxRect(bi);
+      state.flyFx = state.flyFx || [];
+      state.flyFx.push({
+        type: it.type, variant: it.variant,
+        x0: from.x + from.w / 2, y0: from.y + from.h / 2,
+        x1: to.x + to.w / 2, y1: to.y + to.h / 2,
+        t0: performance.now(), dur: 560,
+      });
+      state.tray[i] = null;
+      state.remaining[it.type] = Math.max(0, (state.remaining[it.type] || 0) - 1);
+      if (!box.items) box.items = [];
+      box.items.push({ type: it.type, variant: it.variant });
+      box.got++;
+      sfxPick();
+      if (box.got >= box.need) {
+        sfxFill();
+        pushFx('NICE!', boxRect(bi).x + boxRect(bi).w / 2, BOX_Y + BOX_H + 22);
+        refillBox(box, false);
+      }
+      compactTray();
+      moved = true;
+      break;
+    }
+  }
+}
+/** 重算整张遮挡图（像素级），换层后调用 */
+function rebuildOcclusion(coverMin) {
+  for (const it of state.items) { it.covered = 0; it.covers = []; }
+  for (const it of state.items) if (!it.opaque) it.opaque = opaqueSamples(it);
+  for (let i = 0; i < state.items.length; i++) {
+    for (let j = i + 1; j < state.items.length; j++) {
+      const a = state.items[i], b = state.items[j];
+      if (a.gone || b.gone) continue;
+      const [lo, hi] = isBehind(a, b) ? [a, b] : [b, a];
+      if (coverRatio(lo, hi) > coverMin) {
+        hi.covers.push(lo.id);
+        lo.covered++;
+      }
+    }
+  }
+}
+/** 提示：哪些物品正压着「当前框要收、但一件都看不见」的类别 */
+function updateHints() {
+  const ids = new Set();
+  for (const box of state.boxes) {
+    if (!box.unlocked || !box.type) continue;
+    if (freeCountOf(box.type) > 0) continue;
+    for (const it of state.items) {
+      if (it.gone || it.type !== box.type || it.covered === 0) continue;
+      for (const o of state.items) {
+        if (o.gone || !o.covers.includes(it.id)) continue;
+        ids.add(o.id);
+      }
+    }
+  }
+  state.hintIds = ids;
+}
+function afterChange() {
+  autoDepositTray();
+  alignTailBoxes();
+  updateHints();
+  const alive = state.items.filter(i => !i.gone);
+  // 只要出现「还有物品但一件都点不了」，就重算一次遮挡（覆盖计数可能因动画/换箱漂移）
+  if (alive.length && !alive.some(i => i.covered === 0 && !i.fly)) recomputeCover();
+  refillEmptyBoxes();
+  ensureProgress();
+  rescueTray();
+  state.stuck = !state.won && alive.length > 0 && !hasLegalMove();
+  if (!hasLegalMove()) rescueAll();
+  if (Object.values(state.remaining).every(v => v === 0)) state.won = true;
+}
+
+function it_finish(item, box, boxIdx, r) {
+  item.gone = true; item.fly = null;
+  for (const p of item.covers) {
+    const t = state.items[p];
+    if (t && t.covered > 0) t.covered--;
+  }
+  state.remaining[item.type] = Math.max(0, (state.remaining[item.type] || 0) - 1);
+  if (!box.items) box.items = [];
+  box.items.push({ type: item.type, variant: item.variant });
+  box.got++;
+  if (box.got >= box.need) {
+    // 箱位装满 → 换下一个类别（P0-1）+ 阶段反馈（P0-4）
+    sfxFill();
+    pushFx('NICE!', r.x + r.w / 2, BOX_Y + BOX_H + 22);
+    const ok = refillBox(box, false);
+    if (!ok) box.got = box.need;      // 没得补就保持满格
+  }
+  afterChange();
+
+}
+
+function discardJunk(item) {
+  const stamp = state.seed + '/' + state.level;
+  item.fly = {
+    t0: performance.now(), dur: 300,
+    x0: item.x, y0: item.y,
+    x1: BIN.x, y1: BIN.y,
+    s0: item.scale, s1: 0.15,
+  };
+  sfxReject();
+  setTimeout(() => {
+    if (state.seed + '/' + state.level !== stamp) return;
+    item.gone = true; item.fly = null;
+    for (const p of item.covers) {
+      const t = state.items[p];
+      if (t && t.covered > 0) t.covered--;
+    }
+    state.discarded++;
+    pushFx('丢掉', BIN.x, BIN.y - 24);
+    afterChange();
+  }, 310);
+}
+
+function collectDirect(item) {
+  const bi = findOpenBox(item.type);
+  if (bi >= 0) { sfxPick(); depositToBox(item, bi); return; }
+  sfxReject();
+  item.shake = performance.now() + 220;
+  toast('这个类别现在没箱子，等等它上来');
+}
+
+function pickToTray(item) {
+  const free = state.tray.findIndex(s => !s);
+  if (free < 0) { sfxReject(); toast('暂存区满了'); return; }
+  sfxPick();
+  state.tray[free] = { type: item.type, variant: item.variant, src: item.id };
+  item.gone = true;
+  for (const p of item.covers) {
+    const t = state.items[p];
+    if (t && t.covered > 0) t.covered--;
+  }
+}
+
+function onTap(x, y) {
+  if (!PACK || !state.lv) return;
+  if (state.adOpen) {
+    const left = 3 - (performance.now() - state.adTimer) / 1000;
+    if (left <= 0) {
+      state.adOpen = false;
+      if (state.adAction === 'rescue') {
+        state.adAction = null;
+        rescueAll(); refillEmptyBoxes(); state.stuck = false;
+        toast('箱位已重排，继续收');
+        return;
+      }
+      const locked = state.boxes.find(b => !b.unlocked);
+      if (locked) {
+        locked.unlocked = true;
+        locked.type = locked.type || nextTypeFor(locked);
+        locked.got = 0; locked.items = [];
+        if (locked.type) locked.need = randNeed(state.remaining[locked.type]);
+        sfxFill();
+      }
+      state.adPending = null;
+    }
+    return;
+  }
+  if (state.won) { startLevel(state.level + 1); return; }
+  if (state.stuck) { state.adOpen = true; state.adTimer = performance.now(); state.adAction = 'rescue'; return; }
+  if (x >= RESET_BTN.x && x <= RESET_BTN.x + RESET_BTN.w &&
+      y >= RESET_BTN.y && y <= RESET_BTN.y + RESET_BTN.h) { startLevel(state.level); return; }
+
+  // 箱子
+  const bi = boxAt(x, y);
+  if (bi >= 0) {
+    const box = state.boxes[bi];
+    if (!box.unlocked) { state.adOpen = true; state.adTimer = performance.now(); return; }
+    if (state.trayMode && state.held != null) {
+      const item = state.tray[state.held];
+      if (!item) { state.held = null; return; }
+      if (box.type !== item.type) { sfxReject(); toast('放错箱子了'); return; }
+      state.tray[state.held] = null;
+      state.held = null;
+      state.remaining[item.type] = Math.max(0, state.remaining[item.type] - 1);
+      compactTray();
+      if (!box.items) box.items = [];
+      box.items.push({ type: item.type, variant: item.variant });
+      box.got++;
+      if (box.got >= box.need) {
+        sfxFill();
+        pushFx('NICE!', boxRect(bi).x + boxRect(bi).w / 2, BOX_Y + BOX_H + 22);
+        refillBox(box, false);
+      } else sfxPick();
+      afterChange();
+    } else if (!state.trayMode) {
+      toast('先点场景里的物品');
+    }
+    return;
+  }
+
+  // 暂存区
+  const ti = trayAt(x, y);
+  if (ti >= 0) {
+    if (state.tray[ti]) { state.held = ti; sfxPick(); }
+    return;
+  }
+
+  // 场景
+  if (y < PILE.y) return;
+  const it = topItemAt(x, y);
+  if (!it) return;
+  // 被压住 ≥10% 就不给收（先收上面的）
+  if (it.covered > 0) {
+    it.shake = performance.now() + 220;
+    sfxReject();
+    const blocker = state.items
+      .filter(o => !o.gone && o.layer > it.layer && o.covers.includes(it.id))
+      .sort((a, b) => b.layer - a.layer)[0];
+    const label = blocker ? ((AssetPack.variantOf(PACK, blocker.type, blocker.variant) || {}).label || '') : '';
+    toast(label ? ('被「' + label + '」压住了') : '被压住了，先收上面的');
+    return;
+  }
+  if (state.junk.has(it.type)) { discardJunk(it); return; }
+  const direct = findOpenBox(it.type);
+  if (direct >= 0) { sfxPick(); depositToBox(it, direct); return; }   // 有对应箱子就直接收
+  if (state.trayMode) pickToTray(it);
+  else { sfxReject(); it.shake = performance.now() + 220; toast('这个类别现在没箱子，等等它上来'); }
+}
+
+cv.addEventListener('pointerdown', e => {
+  const rect = cv.getBoundingClientRect();
+  onTap((e.clientX - rect.left) / scale, (e.clientY - rect.top) / scale);
+});
+
+// 桌面端：鼠标移到某件物品上时，它自己变成 0.9 透明度（提示「这件可交互」）
+cv.addEventListener('pointermove', e => {
+  if (!state.lv || state.won) { state.hoverId = null; return; }
+  const rect = cv.getBoundingClientRect();
+  const it = topItemAt((e.clientX - rect.left) / scale, (e.clientY - rect.top) / scale);
+  state.hoverId = it ? it.id : null;
+});
+cv.addEventListener('pointerleave', () => { state.hoverId = null; });
+
+/* ---------------------------------------------------------------- 启动 */
+async function boot() {
+  const bootEl = document.getElementById('boot');
+  try {
+    const saved = localStorage.getItem('tidy.pack');
+    PACK = saved ? AssetPack.fromJSON(JSON.parse(saved)) : await AssetPack.load('assets.farm.json');
+    await preloadImages(PACK);
+    PACKS.farm = PACK;
+    for (const s of SCENE_PLAN) {
+      if (PACKS[s.key] || s.key === 'farm') continue;
+      try {
+        const p = await AssetPack.load(s.file);
+        await preloadImages(p);
+        PACKS[s.key] = p;
+      } catch (e) { console.warn('场景包加载失败', s.key, e.message); }
+    }
+    preloadWalk();
+  } catch (err) {
+    bootEl.innerHTML = '素材包加载失败：' + err.message +
+      '<br><br>如果你是用 file:// 直接打开的，请改用本地服务：<br>' +
+      '<code>node games/project-tidy/tools/serve.mjs 5178</code>';
+    return;
+  }
+  bootEl.style.display = 'none';
+  resize();
+  // 支持 ?level=37 直接跳关（方便检查某个场景）
+  const m = /[?&]level=(\d+)/.exec(location.search);
+  const startAt = m ? Math.max(1, Math.min(999, Number(m[1]))) : 1;
+  startLevel(startAt);
+  requestAnimationFrame(render);
+}
+boot();
+
+/* ------------------------------------------------------------ 测试入口 */
+window.__proto = {
+  tap(x, y) { onTap(x, y); },
+  next() { startLevel(state.level + 1); },
+  restart() { startLevel(state.level); },
+  jump(n) { startLevel(n); },
+  state,
+  hit(x, y) {
+    const it = topItemAt(x, y);
+    return it ? { id: it.id, type: it.type, layer: it.layer, covered: it.covered } : null;
+  },
+  freeIds() {
+    return state.items.filter(i => !i.gone && i.covered === 0 && !i.fly).map(i => i.id);
+  },
+  item(id) {
+    const it = state.items[id];
+    return it ? { id: it.id, x: it.x, y: it.y, type: it.type, layer: it.layer, covered: it.covered, gone: it.gone } : null;
+  },
+  autoTray() { autoDepositTray(); },
+  refreshHints() { updateHints(); },
+  tick() { afterChange(); },
+  audit() { return { report: state.audit, fixed: state.auditFixed, surface: state.surface }; },
+  runAudit() { state.audit = Audit.run(state.items, state.surface); return state.audit; },
+  decorRects(pad) { return decorRects(pad); },
+  pointOf(id) {
+    const it = state.items[id];
+    if (!it) return null;
+    if (!it.spritePath) return [it.x, it.y];
+    const hw = it.spriteW * it.scale / 2, hh = it.spriteH * it.scale / 2;
+    for (let y = it.y - hh; y <= it.y + hh; y += 3) {
+      for (let x = it.x - hw; x <= it.x + hw; x += 3) {
+        const top = topItemAt(x, y);
+        if (top && top.id === id) return [x, y];
+      }
+    }
+    return [it.x, it.y];
+  },
+  trayDetail(i) { const it = state.tray && state.tray[i]; return it ? { type: it.type, variant: it.variant } : null; },
+  slotPos(i) { const r = traySlotRect(i); return [r.x + r.w / 2, r.y + r.h / 2]; },
+  boxPos(i) { const r = boxRect(i); return [r.x + r.w / 2, r.y + r.h / 2]; },
+  boxIndexOf(type) { return state.boxes.findIndex(b => b.unlocked && b.type === type); },
+  trayInfo() {
+    return state.tray ? { size: state.tray.length, used: state.tray.filter(Boolean).length, held: state.held } : null;
+  },
+  stats() {
+    const alive = state.items.filter(i => !i.gone);
+    return {
+      level: state.level,
+      name: state.lv ? state.lv.name : '',
+      pack: PACK ? PACK.name : null,
+      total: state.lv ? state.lv.meta.total : 0,
+      left: alive.length,
+      free: alive.filter(i => i.covered === 0).length,
+      blocked: alive.filter(i => i.covered > 0).length,
+      boxes: state.boxes.map(b => b.type ? `${b.type}:${b.got}/${b.need}` : 'empty'),
+      types: state.lv ? state.lv.types.length : 0,
+      trayMode: state.trayMode,
+      junkTypes: state.junk ? [...state.junk] : [],
+      junkLeft: state.items.filter(i => !i.gone && state.junk.has(i.type)).length,
+      discarded: state.discarded || 0,
+      tray: state.tray ? state.tray.filter(Boolean).length + '/' + state.tray.length : null,
+      remaining: Object.assign({}, state.remaining),
+      won: state.won,
+    };
+  },
+};
+</script>
+</body>
+</html>

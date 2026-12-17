@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "name": "池塘湿地",
+  "theme": {
+    "scene": "farm",
+    "bg": "assets/bg/pond-side.png",
+    "bgCrop": 0.34,
+    "fence": false,
+    "shadow": true,
+    "roomNames": [
+      "池塘"
+    ],
+    "paper": "#dcedc2",
+    "ink": "#3f5a2a",
+    "subInk": "#5f7a45",
+    "tray": "#dbe9c0",
+    "boxFace": "#fbf7e4",
+    "boxDone": "#e6f3d2",
+    "boxEdge": "#5b6f3a",
+    "boxDoneEdge": "#5aa86a",
+    "floorTop": "#bfe08a",
+    "floorBottom": "#8fc35a",
+    "plankLine": "rgba(70,110,40,.16)"
+  },
+  "decor": [],
+  "types": [
+    {
+      "id": "fish",
+      "label": "鱼",
+      "boxLabel": "鱼篓",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "fish",
+          "label": "鱼",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/pond/fish-alpha.png",
+          "spriteW": 118,
+          "spriteH": 89,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 109,
+              "h": 78,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frog",
+      "label": "青蛙",
+      "boxLabel": "蛙笼",
+      "pen": "pen",
+      "variants": [
+        {
+          "id": "frog",
+          "label": "青蛙",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/pond/frog-alpha.png",
+          "spriteW": 118,
+          "spriteH": 89,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 109,
+              "h": 78,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lily-pad",
+      "label": "荷叶",
+      "boxLabel": "荷塘",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "lily-pad",
+          "label": "荷叶",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/pond/lily-pad-alpha.png",
+          "spriteW": 118,
+          "spriteH": 89,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 109,
+              "h": 78,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reed",
+      "label": "芦苇",
+      "boxLabel": "苇筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "reed",
+          "label": "芦苇",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/pond/reed-alpha.png",
+          "spriteW": 59,
+          "spriteH": 118,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 54,
+              "h": 104,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

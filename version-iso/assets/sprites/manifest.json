@@ -1,0 +1,94 @@
+{
+  "sprites": [
+    {
+      "id": "sheep_0",
+      "file": "sheep_0.png",
+      "type": 0,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.90625
+      }
+    },
+    {
+      "id": "sheep_1",
+      "file": "sheep_1.png",
+      "type": 1,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.90625
+      }
+    },
+    {
+      "id": "sheep_2",
+      "file": "sheep_2.png",
+      "type": 2,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.90625
+      }
+    },
+    {
+      "id": "sheep_3",
+      "file": "sheep_3.png",
+      "type": 3,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.90625
+      }
+    },
+    {
+      "id": "sheep_4",
+      "file": "sheep_4.png",
+      "type": 4,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.90625
+      }
+    },
+    {
+      "id": "sheep_5",
+      "file": "sheep_5.png",
+      "type": 5,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.90625
+      }
+    },
+    {
+      "id": "sheep_6",
+      "file": "sheep_6.png",
+      "type": 6,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.90625
+      }
+    },
+    {
+      "id": "sheep_7",
+      "file": "sheep_7.png",
+      "type": 7,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.90625
+      }
+    },
+    {
+      "id": "sheep_8",
+      "file": "sheep_8.png",
+      "type": 8,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.90625
+      }
+    },
+    {
+      "id": "sheep_9",
+      "file": "sheep_9.png",
+      "type": 9,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.90625
+      }
+    }
+  ]
+}

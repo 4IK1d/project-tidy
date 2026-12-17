@@ -1,0 +1,237 @@
+{
+  "id": "lv-20269131",
+  "seed": 20269131,
+  "name": "混乱的厨房",
+  "rules": {
+    "tray": false,
+    "traySize": 7,
+    "junkTypes": []
+  },
+  "types": [
+    {
+      "type": "snack",
+      "count": 3
+    },
+    {
+      "type": "fabric",
+      "count": 3
+    },
+    {
+      "type": "bottle",
+      "count": 3
+    },
+    {
+      "type": "tableware",
+      "count": 3
+    },
+    {
+      "type": "cosmetic",
+      "count": 3
+    },
+    {
+      "type": "stationery",
+      "count": 3
+    }
+  ],
+  "boxes": [
+    {
+      "type": "fabric"
+    },
+    {
+      "type": "tableware"
+    },
+    {
+      "type": "cosmetic"
+    }
+  ],
+  "items": [
+    {
+      "id": 0,
+      "type": "bottle",
+      "variant": 3,
+      "x": 306.7,
+      "y": 572.5,
+      "angle": -0.072,
+      "scale": 0.649,
+      "layer": 0
+    },
+    {
+      "id": 1,
+      "type": "tableware",
+      "variant": 2,
+      "x": 162.5,
+      "y": 434.7,
+      "angle": 0.067,
+      "scale": 0.831,
+      "layer": 1
+    },
+    {
+      "id": 2,
+      "type": "bottle",
+      "variant": 0,
+      "x": 132.8,
+      "y": 471.9,
+      "angle": 0.15,
+      "scale": 0.927,
+      "layer": 2
+    },
+    {
+      "id": 3,
+      "type": "snack",
+      "variant": 3,
+      "x": 242.9,
+      "y": 442.7,
+      "angle": 0.464,
+      "scale": 1.339,
+      "layer": 3
+    },
+    {
+      "id": 4,
+      "type": "cosmetic",
+      "variant": 0,
+      "x": 170.4,
+      "y": 393.9,
+      "angle": -0.492,
+      "scale": 0.664,
+      "layer": 4
+    },
+    {
+      "id": 5,
+      "type": "stationery",
+      "variant": 2,
+      "x": 281.1,
+      "y": 557.5,
+      "angle": -0.127,
+      "scale": 1.402,
+      "layer": 5
+    },
+    {
+      "id": 6,
+      "type": "bottle",
+      "variant": 3,
+      "x": 258.4,
+      "y": 601.2,
+      "angle": 0.439,
+      "scale": 1.213,
+      "layer": 6
+    },
+    {
+      "id": 7,
+      "type": "cosmetic",
+      "variant": 3,
+      "x": 135.5,
+      "y": 594.5,
+      "angle": -0.338,
+      "scale": 0.639,
+      "layer": 7
+    },
+    {
+      "id": 8,
+      "type": "stationery",
+      "variant": 0,
+      "x": 146.1,
+      "y": 449.3,
+      "angle": -0.388,
+      "scale": 1.11,
+      "layer": 8
+    },
+    {
+      "id": 9,
+      "type": "tableware",
+      "variant": 1,
+      "x": 131.3,
+      "y": 664.7,
+      "angle": -0.306,
+      "scale": 1.329,
+      "layer": 9
+    },
+    {
+      "id": 10,
+      "type": "fabric",
+      "variant": 1,
+      "x": 135,
+      "y": 637.4,
+      "angle": 0.461,
+      "scale": 0.875,
+      "layer": 10
+    },
+    {
+      "id": 11,
+      "type": "fabric",
+      "variant": 2,
+      "x": 212.2,
+      "y": 698.8,
+      "angle": 0.46,
+      "scale": 1.222,
+      "layer": 11
+    },
+    {
+      "id": 12,
+      "type": "cosmetic",
+      "variant": 2,
+      "x": 184,
+      "y": 387.2,
+      "angle": -0.388,
+      "scale": 1.123,
+      "layer": 12
+    },
+    {
+      "id": 13,
+      "type": "stationery",
+      "variant": 0,
+      "x": 127.9,
+      "y": 506.9,
+      "angle": 0.202,
+      "scale": 0.798,
+      "layer": 13
+    },
+    {
+      "id": 14,
+      "type": "snack",
+      "variant": 2,
+      "x": 99.3,
+      "y": 462.4,
+      "angle": -0.037,
+      "scale": 1.247,
+      "layer": 14
+    },
+    {
+      "id": 15,
+      "type": "fabric",
+      "variant": 2,
+      "x": 218.6,
+      "y": 518.5,
+      "angle": -0.033,
+      "scale": 0.724,
+      "layer": 15
+    },
+    {
+      "id": 16,
+      "type": "snack",
+      "variant": 3,
+      "x": 207.8,
+      "y": 543.1,
+      "angle": -0.166,
+      "scale": 0.916,
+      "layer": 16
+    },
+    {
+      "id": 17,
+      "type": "tableware",
+      "variant": 3,
+      "x": 219.3,
+      "y": 535.4,
+      "angle": 0.049,
+      "scale": 1.379,
+      "layer": 17
+    }
+  ],
+  "meta": {
+    "total": 18,
+    "typeCount": 6,
+    "junkCount": 0,
+    "perType": 3,
+    "boxCount": 3,
+    "tray": false
+  }
+}

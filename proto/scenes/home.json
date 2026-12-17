@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "name": "农舍餐桌",
+  "theme": {
+    "scene": "farm",
+    "bg": "assets/bg/home-side.png",
+    "bgCrop": 0,
+    "fence": false,
+    "shadow": false,
+    "roomNames": [
+      "餐桌"
+    ],
+    "paper": "#dcedc2",
+    "ink": "#3f5a2a",
+    "subInk": "#5f7a45",
+    "tray": "#dbe9c0",
+    "boxFace": "#fbf7e4",
+    "boxDone": "#e6f3d2",
+    "boxEdge": "#5b6f3a",
+    "boxDoneEdge": "#5aa86a",
+    "floorTop": "#bfe08a",
+    "floorBottom": "#8fc35a",
+    "plankLine": "rgba(70,110,40,.16)"
+  },
+  "decor": [],
+  "types": [
+    {
+      "id": "bread-loaf",
+      "label": "面包",
+      "boxLabel": "面包篮",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "bread-loaf",
+          "label": "面包",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/table/bread-loaf-alpha.png",
+          "spriteW": 109,
+          "spriteH": 80,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 100,
+              "h": 70,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cake",
+      "label": "蛋糕",
+      "boxLabel": "蛋糕架",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "cake",
+          "label": "蛋糕",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/table/cake-alpha.png",
+          "spriteW": 101,
+          "spriteH": 78,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 93,
+              "h": 69,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "candle",
+      "label": "蜡烛",
+      "boxLabel": "烛台",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "candle",
+          "label": "蜡烛",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/table/candle-alpha.png",
+          "spriteW": 47,
+          "spriteH": 76,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 43,
+              "h": 67,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cup",
+      "label": "茶杯",
+      "boxLabel": "杯架",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "cup",
+          "label": "茶杯",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/table/cup-alpha.png",
+          "spriteW": 38,
+          "spriteH": 28,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 35,
+              "h": 25,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cutlery",
+      "label": "餐具",
+      "boxLabel": "餐具盒",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "cutlery",
+          "label": "餐具",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/table/cutlery-alpha.png",
+          "spriteW": 46,
+          "spriteH": 92,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 42,
+              "h": 81,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fruit-bowl",
+      "label": "果盘",
+      "boxLabel": "果盘架",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "fruit-bowl",
+          "label": "果盘",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/table/fruit-bowl-alpha.png",
+          "spriteW": 118,
+          "spriteH": 106,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 109,
+              "h": 93,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jam-jar",
+      "label": "果酱罐",
+      "boxLabel": "果酱架",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "jam-jar",
+          "label": "果酱罐",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/table/jam-jar-alpha.png",
+          "spriteW": 26,
+          "spriteH": 38,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 24,
+              "h": 33,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kettle",
+      "label": "水壶",
+      "boxLabel": "水壶架",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "kettle",
+          "label": "水壶",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/table/kettle-alpha.png",
+          "spriteW": 77,
+          "spriteH": 84,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 71,
+              "h": 74,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "napkin",
+      "label": "餐巾",
+      "boxLabel": "餐巾筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "napkin",
+          "label": "餐巾",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/table/napkin-alpha.png",
+          "spriteW": 84,
+          "spriteH": 53,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 77,
+              "h": 47,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plate-stack",
+      "label": "盘子",
+      "boxLabel": "碗柜",
+      "pen": "shed",
+      "variants": [
+        {
+          "id": "plate-stack",
+          "label": "盘子",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/table/plate-stack-alpha.png",
+          "spriteW": 109,
+          "spriteH": 73,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 100,
+              "h": 64,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pot",
+      "label": "汤锅",
+      "boxLabel": "锅架",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "pot",
+          "label": "汤锅",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/table/pot-alpha.png",
+          "spriteW": 101,
+          "spriteH": 68,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 93,
+              "h": 60,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tablecloth",
+      "label": "桌布",
+      "boxLabel": "布草柜",
+      "pen": "shed",
+      "variants": [
+        {
+          "id": "tablecloth",
+          "label": "桌布",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/table/tablecloth-alpha.png",
+          "spriteW": 189,
+          "spriteH": 96,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 174,
+              "h": 84,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teapot",
+      "label": "茶壶",
+      "boxLabel": "茶壶架",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "teapot",
+          "label": "茶壶",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/table/teapot-alpha.png",
+          "spriteW": 84,
+          "spriteH": 59,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 77,
+              "h": 52,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.pnpm-store/
+
+# 临时工作目录（每次实验的中间产物，可随时删）
+.tmp-*/
+tmp/
+*.tmp
+
+# 参考素材（视频、原图下载，体积大且可重新获取）
+assets/reference/
+
+# 调试截图
+proto/shots/
+
+# 视频与大文件
+*.mp4
+*.mov
+*.webm
+*.psd
+
+# 编辑器与系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

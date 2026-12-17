@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "name": "森林",
+  "theme": {
+    "scene": "farm",
+    "bg": "assets/bg/forest-side.png",
+    "bgCrop": 0.34,
+    "fence": false,
+    "shadow": true,
+    "roomNames": [
+      "森林"
+    ],
+    "paper": "#dcedc2",
+    "ink": "#3f5a2a",
+    "subInk": "#5f7a45",
+    "tray": "#dbe9c0",
+    "boxFace": "#fbf7e4",
+    "boxDone": "#e6f3d2",
+    "boxEdge": "#5b6f3a",
+    "boxDoneEdge": "#5aa86a",
+    "floorTop": "#bfe08a",
+    "floorBottom": "#8fc35a",
+    "plankLine": "rgba(70,110,40,.16)"
+  },
+  "decor": [],
+  "types": [
+    {
+      "id": "acorn",
+      "label": "橡果",
+      "boxLabel": "橡果筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "acorn",
+          "label": "橡果",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/forest/acorn-alpha.png",
+          "spriteW": 59,
+          "spriteH": 59,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 54,
+              "h": 52,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "berry-basket",
+      "label": "浆果",
+      "boxLabel": "浆果篮",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "berry-basket",
+          "label": "浆果",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/forest/berry-basket-alpha.png",
+          "spriteW": 118,
+          "spriteH": 89,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 109,
+              "h": 78,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bird-nest",
+      "label": "鸟巢",
+      "boxLabel": "树杈",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "bird-nest",
+          "label": "鸟巢",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/forest/bird-nest-alpha.png",
+          "spriteW": 118,
+          "spriteH": 89,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 109,
+              "h": 78,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deer",
+      "label": "小鹿",
+      "boxLabel": "林间空地",
+      "pen": "pen",
+      "variants": [
+        {
+          "id": "deer",
+          "label": "小鹿",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/forest/deer-alpha.png",
+          "spriteW": 118,
+          "spriteH": 118,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 109,
+              "h": 104,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leaf-pile",
+      "label": "落叶",
+      "boxLabel": "落叶堆",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "leaf-pile",
+          "label": "落叶",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/forest/leaf-pile-alpha.png",
+          "spriteW": 118,
+          "spriteH": 89,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 109,
+              "h": 78,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "squirrel",
+      "label": "松鼠",
+      "boxLabel": "树洞",
+      "pen": "pen",
+      "variants": [
+        {
+          "id": "squirrel",
+          "label": "松鼠",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/forest/squirrel-alpha.png",
+          "spriteW": 118,
+          "spriteH": 89,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 109,
+              "h": 78,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

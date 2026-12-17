@@ -1,0 +1,23 @@
+{
+  "note": "农场素材包：可移动元素来自 sheetB，固定元素来自 sheetA；尺寸以切图为准",
+  "items": {
+    "01": {"label": "红色卡车", "type": "vehicle"},
+    "02": {"label": "奶牛", "type": "cattle"},
+    "03": {"label": "马", "type": "cattle"},
+    "04": {"label": "蓝色拖拉机", "type": "vehicle"},
+    "05": {"label": "山羊", "type": "cattle"},
+    "06": {"label": "白鹅", "type": "poultry"},
+    "07": {"label": "绵羊", "type": "cattle"},
+    "08": {"label": "猪", "type": "cattle"},
+    "09": {"label": "驴", "type": "cattle"},
+    "10": {"label": "公鸡", "type": "poultry"},
+    "11": {"label": "母鸡", "type": "poultry"},
+    "12": {"label": "白鸭", "type": "poultry"},
+    "13": {"label": "兔", "type": "pet"},
+    "14": {"label": "狗", "type": "pet"},
+    "15": {"label": "猫", "type": "pet"},
+    "16": {"label": "小鸡", "type": "poultry"},
+    "17": {"label": "老鼠", "type": "pest"},
+    "18": {"label": "青蛙", "type": "pest"}
+  }
+}

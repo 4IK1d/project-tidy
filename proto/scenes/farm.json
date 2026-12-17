@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "name": "农场院子",
+  "theme": {
+    "scene": "farm",
+    "bg": "assets/bg/farm-side.png",
+    "bgCrop": 0.34,
+    "fence": false,
+    "shadow": true,
+    "roomNames": [
+      "农场"
+    ],
+    "paper": "#dcedc2",
+    "ink": "#3f5a2a",
+    "subInk": "#5f7a45",
+    "tray": "#dbe9c0",
+    "boxFace": "#fbf7e4",
+    "boxDone": "#e6f3d2",
+    "boxEdge": "#5b6f3a",
+    "boxDoneEdge": "#5aa86a",
+    "floorTop": "#bfe08a",
+    "floorBottom": "#8fc35a",
+    "plankLine": "rgba(70,110,40,.16)"
+  },
+  "decor": [],
+  "types": [
+    {
+      "id": "carport",
+      "label": "车棚",
+      "boxLabel": "停车场",
+      "pen": "shed",
+      "variants": [
+        {
+          "id": "carport",
+          "label": "车棚",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/farm/carport-alpha.png",
+          "spriteW": 118,
+          "spriteH": 89,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 109,
+              "h": 78,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hay-container",
+      "label": "草料槽",
+      "boxLabel": "草料槽",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "hay-container",
+          "label": "草料槽",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/farm/hay-container-alpha.png",
+          "spriteW": 118,
+          "spriteH": 89,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 109,
+              "h": 78,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scarecrow",
+      "label": "稻草人",
+      "boxLabel": "谷仓角",
+      "pen": "shed",
+      "variants": [
+        {
+          "id": "scarecrow",
+          "label": "稻草人",
+          "color": "#c9a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/farm/scarecrow-alpha.png",
+          "spriteW": 89,
+          "spriteH": 118,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 82,
+              "h": 104,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

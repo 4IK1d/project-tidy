@@ -1,0 +1,866 @@
+{
+  "version": 1,
+  "name": "点心桌（拆件版）",
+  "theme": {
+    "scene": "farm",
+    "bg": "assets/scenes/food-decompose/bg.png",
+    "bgCrop": 0,
+    "fence": false,
+    "shadow": false,
+    "zByBase": true,
+    "roomNames": [
+      "点心桌"
+    ],
+    "paper": "#f6ecd8",
+    "ink": "#4a3a28",
+    "subInk": "#6b5a45",
+    "tray": "#f0e2c8",
+    "boxFace": "#fbf7e4",
+    "boxDone": "#e6f3d2",
+    "boxEdge": "#8a6a3f",
+    "boxDoneEdge": "#5aa86a",
+    "floorTop": "#f2e3c8",
+    "floorBottom": "#e3cfa9",
+    "plankLine": "rgba(140,110,70,.10)"
+  },
+  "decor": [],
+  "layout": {
+    "mode": "slots",
+    "slots": [
+      {
+        "nx": 0.5938,
+        "ny": 0.1043,
+        "d": 0.2717
+      },
+      {
+        "nx": 0.2914,
+        "ny": 0.1887,
+        "d": 0.322
+      },
+      {
+        "nx": 0.5673,
+        "ny": 0.2715,
+        "d": 0.2323
+      },
+      {
+        "nx": 0.6943,
+        "ny": 0.2227,
+        "d": 0.1413
+      },
+      {
+        "nx": 0.8512,
+        "ny": 0.1828,
+        "d": 0.1454
+      },
+      {
+        "nx": 0.445,
+        "ny": 0.2969,
+        "d": 0.1155
+      },
+      {
+        "nx": 0.8308,
+        "ny": 0.3418,
+        "d": 0.3397
+      },
+      {
+        "nx": 0.1644,
+        "ny": 0.3758,
+        "d": 0.3179
+      },
+      {
+        "nx": 0.3417,
+        "ny": 0.3145,
+        "d": 0.1236
+      },
+      {
+        "nx": 0.4524,
+        "ny": 0.4102,
+        "d": 0.288
+      },
+      {
+        "nx": 0.6515,
+        "ny": 0.4434,
+        "d": 0.1182
+      },
+      {
+        "nx": 0.178,
+        "ny": 0.5039,
+        "d": 0.125
+      },
+      {
+        "nx": 0.5863,
+        "ny": 0.5281,
+        "d": 0.178
+      },
+      {
+        "nx": 0.7779,
+        "ny": 0.5215,
+        "d": 0.1861
+      },
+      {
+        "nx": 0.9402,
+        "ny": 0.4891,
+        "d": 0.1223
+      },
+      {
+        "nx": 0.1658,
+        "ny": 0.5902,
+        "d": 0.1793
+      },
+      {
+        "nx": 0.2758,
+        "ny": 0.5238,
+        "d": 0.1332
+      },
+      {
+        "nx": 0.4056,
+        "ny": 0.5887,
+        "d": 0.178
+      },
+      {
+        "nx": 0.2561,
+        "ny": 0.6707,
+        "d": 0.1943
+      },
+      {
+        "nx": 0.5625,
+        "ny": 0.6109,
+        "d": 0.1223
+      },
+      {
+        "nx": 0.7745,
+        "ny": 0.6797,
+        "d": 0.3424
+      },
+      {
+        "nx": 0.466,
+        "ny": 0.7023,
+        "d": 0.2201
+      },
+      {
+        "nx": 0.3193,
+        "ny": 0.8406,
+        "d": 0.4076
+      },
+      {
+        "nx": 0.6039,
+        "ny": 0.7898,
+        "d": 0.1834
+      },
+      {
+        "nx": 0.8499,
+        "ny": 0.8586,
+        "d": 0.303
+      },
+      {
+        "nx": 0.591,
+        "ny": 0.9266,
+        "d": 0.3179
+      }
+    ]
+  },
+  "types": [
+    {
+      "id": "e01",
+      "label": "点心1",
+      "boxLabel": "点心1筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e01",
+          "label": "点心1",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_01.png",
+          "spriteW": 101,
+          "spriteH": 110,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 91,
+              "h": 94,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e02",
+      "label": "点心2",
+      "boxLabel": "点心2筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e02",
+          "label": "点心2",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_02.png",
+          "spriteW": 119,
+          "spriteH": 126,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 107,
+              "h": 107,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e03",
+      "label": "点心3",
+      "boxLabel": "点心3筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e03",
+          "label": "点心3",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_03.png",
+          "spriteW": 86,
+          "spriteH": 97,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 77,
+              "h": 82,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e04",
+      "label": "点心4",
+      "boxLabel": "点心4筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e04",
+          "label": "点心4",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_04.png",
+          "spriteW": 52,
+          "spriteH": 54,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 47,
+              "h": 46,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e05",
+      "label": "点心5",
+      "boxLabel": "点心5筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e05",
+          "label": "点心5",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_05.png",
+          "spriteW": 54,
+          "spriteH": 55,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 49,
+              "h": 47,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e06",
+      "label": "点心6",
+      "boxLabel": "点心6筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e06",
+          "label": "点心6",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_06.png",
+          "spriteW": 43,
+          "spriteH": 44,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 39,
+              "h": 37,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e07",
+      "label": "点心7",
+      "boxLabel": "点心7筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e07",
+          "label": "点心7",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_07.png",
+          "spriteW": 126,
+          "spriteH": 128,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 113,
+              "h": 109,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e08",
+      "label": "点心8",
+      "boxLabel": "点心8筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e08",
+          "label": "点心8",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_08.png",
+          "spriteW": 118,
+          "spriteH": 123,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 106,
+              "h": 105,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "label": "点心9",
+      "boxLabel": "点心9筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e09",
+          "label": "点心9",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_09.png",
+          "spriteW": 46,
+          "spriteH": 47,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 41,
+              "h": 40,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "label": "点心10",
+      "boxLabel": "点心10筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e10",
+          "label": "点心10",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_10.png",
+          "spriteW": 107,
+          "spriteH": 112,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 96,
+              "h": 95,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "label": "点心11",
+      "boxLabel": "点心11筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e11",
+          "label": "点心11",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_11.png",
+          "spriteW": 44,
+          "spriteH": 46,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 40,
+              "h": 39,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e12",
+      "label": "点心12",
+      "boxLabel": "点心12筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e12",
+          "label": "点心12",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_12.png",
+          "spriteW": 46,
+          "spriteH": 47,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 41,
+              "h": 40,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e13",
+      "label": "点心13",
+      "boxLabel": "点心13筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e13",
+          "label": "点心13",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_13.png",
+          "spriteW": 66,
+          "spriteH": 70,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 60,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e14",
+      "label": "点心14",
+      "boxLabel": "点心14筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e14",
+          "label": "点心14",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_14.png",
+          "spriteW": 69,
+          "spriteH": 95,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 62,
+              "h": 81,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e15",
+      "label": "点心15",
+      "boxLabel": "点心15筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e15",
+          "label": "点心15",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_15.png",
+          "spriteW": 45,
+          "spriteH": 48,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 41,
+              "h": 41,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e16",
+      "label": "点心16",
+      "boxLabel": "点心16筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e16",
+          "label": "点心16",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_16.png",
+          "spriteW": 66,
+          "spriteH": 69,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 59,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e17",
+      "label": "点心17",
+      "boxLabel": "点心17筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e17",
+          "label": "点心17",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_17.png",
+          "spriteW": 49,
+          "spriteH": 45,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 44,
+              "h": 38,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e18",
+      "label": "点心18",
+      "boxLabel": "点心18筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e18",
+          "label": "点心18",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_18.png",
+          "spriteW": 66,
+          "spriteH": 70,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 60,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e19",
+      "label": "点心19",
+      "boxLabel": "点心19筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e19",
+          "label": "点心19",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_19.png",
+          "spriteW": 72,
+          "spriteH": 76,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 65,
+              "h": 65,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e20",
+      "label": "点心20",
+      "boxLabel": "点心20筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e20",
+          "label": "点心20",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_20.png",
+          "spriteW": 45,
+          "spriteH": 47,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 41,
+              "h": 40,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e21",
+      "label": "点心21",
+      "boxLabel": "点心21筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e21",
+          "label": "点心21",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_21.png",
+          "spriteW": 127,
+          "spriteH": 133,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 114,
+              "h": 113,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e22",
+      "label": "点心22",
+      "boxLabel": "点心22筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e22",
+          "label": "点心22",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_22.png",
+          "spriteW": 81,
+          "spriteH": 85,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 73,
+              "h": 72,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e23",
+      "label": "点心23",
+      "boxLabel": "点心23筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e23",
+          "label": "点心23",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_23.png",
+          "spriteW": 151,
+          "spriteH": 159,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 136,
+              "h": 135,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e24",
+      "label": "点心24",
+      "boxLabel": "点心24筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e24",
+          "label": "点心24",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_24.png",
+          "spriteW": 68,
+          "spriteH": 71,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 61,
+              "h": 60,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e25",
+      "label": "点心25",
+      "boxLabel": "点心25筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e25",
+          "label": "点心25",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_25.png",
+          "spriteW": 112,
+          "spriteH": 118,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 101,
+              "h": 100,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e26",
+      "label": "点心26",
+      "boxLabel": "点心26筐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "e26",
+          "label": "点心26",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/food-decompose/elements/element_26.png",
+          "spriteW": 118,
+          "spriteH": 97,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 106,
+              "h": 82,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

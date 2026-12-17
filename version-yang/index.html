@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>整理衣物 · 层叠三消原型</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    background: #2a1d14;
+    color: #f3e9dc;
+    user-select: none;
+  }
+  canvas { display: block; width: 100vw; height: 100vh; }
+
+  #top {
+    position: fixed; top: 12px; left: 0; right: 0;
+    display: flex; gap: 8px; justify-content: center; pointer-events: none;
+  }
+  .pill {
+    background: rgba(28,18,12,.62);
+    border: 1px solid rgba(243,233,220,.16);
+    border-radius: 999px; padding: 6px 14px; font-size: 13px;
+    backdrop-filter: blur(6px);
+  }
+  .pill b { font-size: 15px; color: #f0b46b; }
+
+  #bottom {
+    position: fixed; bottom: 14px; left: 0; right: 0;
+    display: flex; gap: 8px; justify-content: center; align-items: center;
+    flex-wrap: wrap; padding: 0 12px;
+  }
+  button {
+    font: inherit; font-size: 13px; cursor: pointer; color: #f3e9dc;
+    border-radius: 11px; padding: 9px 14px;
+    border: 1px solid rgba(243,233,220,.18);
+    background: rgba(48,32,22,.86);
+    transition: transform .08s ease, background .15s ease;
+  }
+  button:active { transform: translateY(1px) scale(.98); }
+  button:disabled { opacity: .38; cursor: default; }
+  button.lv { padding: 7px 12px; font-size: 12px; }
+  button.lv.active { background: #c9853f; border-color: #e0a45e; color: #2a1d14; font-weight: 600; }
+  .sep { width: 1px; height: 22px; background: rgba(243,233,220,.18); margin: 0 4px; }
+
+  #overlay {
+    position: fixed; inset: 0; display: none;
+    align-items: center; justify-content: center;
+    background: rgba(18,12,8,.55); backdrop-filter: blur(4px);
+  }
+  #overlay.show { display: flex; }
+  #card {
+    background: #fdf7ee; color: #33251a; border-radius: 18px; padding: 26px 32px;
+    text-align: center; box-shadow: 0 18px 50px rgba(0,0,0,.45);
+    animation: pop .22s ease;
+  }
+  @keyframes pop { from { transform: scale(.9); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+  #card h1 { margin: 0 0 6px; font-size: 24px; }
+  #card p { margin: 0 0 16px; font-size: 13px; color: #6b5a49; }
+  #card button { background: #c9853f; border-color: #c9853f; color: #fff; padding: 10px 24px; font-weight: 600; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="top">
+  <div class="pill">待整理 <b id="hud-left">0</b></div>
+  <div class="pill">叠衣格 <b id="hud-slot">0</b>/7</div>
+  <div class="pill">已收 <b id="hud-done">0</b> 件</div>
+</div>
+
+<div id="bottom">
+  <button id="btn-undo">撤回 ×<span>1</span></button>
+  <button id="btn-shuffle">抖乱 ×<span>1</span></button>
+  <button id="btn-remove">拿出三件 ×<span>1</span></button>
+  <span class="sep"></span>
+  <button class="lv active" data-level="easy">简单 45</button>
+  <button class="lv" data-level="normal">中等 60</button>
+  <button class="lv" data-level="hard">困难 75</button>
+</div>
+
+<div id="overlay"><div id="card">
+  <h1 id="card-title"></h1>
+  <p id="card-desc"></p>
+  <button id="btn-again">再整理一次</button>
+</div></div>
+
+<script src="levels.js"></script>
+<script>
+const T = TidyGen;
+const TILE = 100;          // 衣物基准尺寸（局部坐标约 100px）
+const TRAY_CAP = 7;
+
+const LEVELS = {
+  easy:   { count: 45, typeCount: 6  },
+  normal: { count: 60, typeCount: 8  },
+  hard:   { count: 75, typeCount: 10 },
+};
+
+let S = null;
+let W = window.innerWidth, H = window.innerHeight, DPR = 1;
+let view = { scale: 1, ox: 0, oy: 0 };
+
+/* ------------------------------------------------------------------ 状态 */
+function drawerRect() {
+  const top = 62, bottomPad = 176, padX = 16;
+  return {
+    x: padX, y: top,
+    w: Math.max(220, W - padX * 2),
+    h: Math.max(260, H - top - bottomPad),
+  };
+}
+
+/** 让「衣物总面积 / 抽屉面积」保持恒定，换设备时密度不变 */
+function garmentScaleFor(w, h, count) {
+  const density = 0.86;                 // 目标覆盖率
+  return Math.sqrt((density * w * h) / (count * 5600));
+}
+
+function newGame(levelKey, seed) {
+  const cfg = LEVELS[levelKey];
+  const d = drawerRect();
+  const level = T.generate({
+    seed, count: cfg.count, typeCount: cfg.typeCount,
+    areaW: Math.round(d.w), areaH: Math.round(d.h),
+    garmentScale: garmentScaleFor(d.w, d.h, cfg.count),
+  });
+  S = {
+    levelKey, seed, level,
+    items: level.items,
+    covers: level.covers,
+    covered: level.covered.slice(),
+    order: level.order,          // 生成器保证的解序列，仅用于测试与回放
+    tray: [],
+    history: [],
+    epoch: 0,
+    props: { undo: 1, shuffle: 1, remove: 1 },
+    status: 'playing',
+    steps: 0,
+    done: 0,
+    maxLayer: Math.max(...level.items.map((t) => t.layer)),
+  };
+  for (const it of S.items) { it.state = 'pile'; it.ft = -1e9; it.matchAt = 0; }
+  layout();
+  syncHud();
+  document.getElementById('overlay').classList.remove('show');
+}
+
+/* ------------------------------------------------------------- 坐标与布局 */
+function layout() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  const cv = document.getElementById('cv');
+  cv.width = Math.floor(W * DPR);
+  cv.height = Math.floor(H * DPR);
+
+  const d = drawerRect();
+  const world = S.level.area;
+
+  // 世界坐标 = 抽屉尺寸，因此缩放恒为 1；窗口变化时只做等比适配
+  const scale = Math.min(d.w / world.w, d.h / world.h);
+  view = {
+    scale,
+    ox: d.x + (d.w - world.w * scale) / 2,
+    oy: d.y + (d.h - world.h * scale) / 2,
+  };
+
+  const slot = Math.max(40, Math.min(58, (W - 48 - 6 * 8) / 7));
+  S.trayGeom = { slot, gap: 8, y: H - 90 - slot, x0: (W - (7 * slot + 6 * 8)) / 2 };
+  S.drawer = {
+    x: view.ox - 8, y: view.oy - 8,
+    w: world.w * scale + 16, h: world.h * scale + 16,
+  };
+}
+
+const toScreen = (x, y) => ({ x: x * view.scale + view.ox, y: y * view.scale + view.oy });
+
+function slotPos(i) {
+  const g = S.trayGeom;
+  return { x: g.x0 + i * (g.slot + g.gap), y: g.y };
+}
+
+/* ------------------------------------------------------------------ 交互 */
+function hitItem(px, py) {
+  const wx = (px - view.ox) / view.scale;
+  const wy = (py - view.oy) / view.scale;
+  const order = S.items
+    .filter((t) => t.state === 'pile')
+    .sort((a, b) => b.layer - a.layer || b.y - a.y);
+  for (const it of order) if (T.pointInItem(it, wx, wy)) return it;
+  return null;
+}
+
+function snapshot() {
+  return {
+    states: S.items.map((t) => t.state),
+    types: S.items.map((t) => t.type),
+    tray: S.tray.map((t) => t.id),
+    covered: S.covered.slice(),
+    covers: S.covers.map((c) => c.slice()),
+    props: Object.assign({}, S.props),
+    steps: S.steps,
+    done: S.done,
+  };
+}
+
+function restore(snap) {
+  S.epoch++;
+  S.items.forEach((t, i) => {
+    t.state = snap.states[i];
+    t.type = snap.types[i];
+    t.matchAt = 0; t.ft = -1e9;
+  });
+  S.covered = snap.covered.slice();
+  S.covers = snap.covers.map((c) => c.slice());
+  S.tray = snap.tray.map((id) => S.items[id]);
+  S.props = Object.assign({}, snap.props);
+  S.steps = snap.steps;
+  S.done = snap.done;
+  S.status = 'playing';
+  document.getElementById('overlay').classList.remove('show');
+  syncHud();
+}
+
+function pick(it) {
+  if (!it || S.status !== 'playing') return;
+  if (it.state !== 'pile' || S.covered[it.id] > 0) return;
+
+  S.history.push(snapshot());
+  if (S.history.length > 40) S.history.shift();
+
+  const from = toScreen(it.x, it.y);
+  it.state = 'tray';
+  it.fx = from.x; it.fy = from.y; it.fang = it.angle; it.fsc = view.scale * it.scale;
+  it.ft = performance.now();
+  for (const p of S.covers[it.id]) if (--S.covered[p] < 0) S.covered[p] = 0;
+
+  let idx = -1;
+  for (let i = 0; i < S.tray.length; i++) if (S.tray[i].type === it.type) idx = i;
+  idx = idx < 0 ? S.tray.length : idx + 1;
+  S.tray.splice(idx, 0, it);
+  S.steps++;
+
+  const same = S.tray.filter((x) => x.type === it.type);
+  if (same.length >= 3) {
+    const ids = same.slice(0, 3).map((x) => x.id);
+    const at = performance.now();
+    for (const id of ids) S.items[id].matchAt = at + 160;
+    const epoch = S.epoch;
+    setTimeout(() => { if (epoch === S.epoch) removeMatched(ids); }, 180);
+  } else if (S.tray.length > TRAY_CAP) {
+    S.status = 'lose';
+    showOverlay(false);
+  }
+  syncHud();
+}
+
+function removeMatched(ids) {
+  const set = new Set(ids);
+  S.tray = S.tray.filter((t) => {
+    if (!set.has(t.id)) return true;
+    t.state = 'gone'; t.matchAt = 0;
+    return false;
+  });
+  S.done += 3;
+  syncHud();
+  if (S.items.every((t) => t.state === 'gone')) {
+    S.status = 'win';
+    showOverlay(true);
+  }
+}
+
+/* ------------------------------------------------------------------ 道具 */
+function useUndo() {
+  if (!S.props.undo || !S.history.length) return;
+  const snap = S.history.pop();
+  restore(snap);
+  S.props.undo--;
+  syncHud();
+}
+
+function useShuffle() {
+  if (!S.props.shuffle || S.status !== 'playing') return;
+  S.history.push(snapshot());
+  S.props.shuffle--;
+  const pile = S.items.filter((t) => t.state === 'pile');
+  const bag = pile.map((t) => t.type);
+  const rnd = T.mulberry32((S.seed ^ 0x9e37) + S.steps);
+  for (let i = bag.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [bag[i], bag[j]] = [bag[j], bag[i]];
+  }
+  pile.forEach((t, i) => { t.type = bag[i]; });
+  syncHud();
+}
+
+function useRemove() {
+  if (!S.props.remove || S.status !== 'playing' || !S.tray.length) return;
+  S.history.push(snapshot());
+  S.props.remove--;
+
+  const take = S.tray.splice(Math.max(0, S.tray.length - 3), 3);
+  const topLayer = ++S.maxLayer;
+
+  const rnd = T.mulberry32((S.seed ^ 0x51ed) + S.steps);
+  take.forEach((it) => {
+    // 放到衣堆上方随机位置，彼此尽量分开
+    let best = null, bestHits = Infinity;
+    for (let attempt = 0; attempt < 80; attempt++) {
+      it.x = 120 + rnd() * (S.level.area.w - 240);
+      it.y = 80 + rnd() * (S.level.area.h * 0.45);
+      T.assignParts(it);
+      let hits = 0;
+      for (const o of take) {
+        if (o === it || o.state !== 'pile') continue;
+        if (T.itemsOverlap(it, o)) hits++;
+      }
+      if (hits === 0) { best = { x: it.x, y: it.y }; break; }
+      if (hits < bestHits) { bestHits = hits; best = { x: it.x, y: it.y }; }
+    }
+    if (best) { it.x = best.x; it.y = best.y; }
+
+    it.state = 'pile';
+    it.layer = topLayer;
+    it.ft = -1e9;
+    it.matchAt = 0;
+    T.assignParts(it);
+
+    // 它现在压在谁身上：只影响层号更低的衣物
+    S.covers[it.id] = [];
+    S.covered[it.id] = 0;
+    for (const other of S.items) {
+      if (other === it || other.state !== 'pile' || other.layer >= it.layer) continue;
+      if (T.itemsOverlap(it, other)) {
+        S.covers[it.id].push(other.id);
+        S.covered[other.id]++;
+      }
+    }
+  });
+  syncHud();
+}
+
+/* ------------------------------------------------------------------ 渲染 */
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+
+/** 只往当前 path 追加一个圆角矩形（不调 beginPath，便于把多个部件合成一条 path） */
+function addRoundRect(c, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  c.moveTo(x + rr, y);
+  c.arcTo(x + w, y, x + w, y + h, rr);
+  c.arcTo(x + w, y + h, x, y + h, rr);
+  c.arcTo(x, y + h, x, y, rr);
+  c.arcTo(x, y, x + w, y, rr);
+  c.closePath();
+}
+
+function pathRoundRect(c, x, y, w, h, r) {
+  c.beginPath();
+  addRoundRect(c, x, y, w, h, r);
+}
+
+/** 在「已应用衣物变换」的坐标系里画一件衣物 */
+function garmentPath(g) {
+  ctx.beginPath();
+  for (const p of g.parts) {
+    ctx.save();
+    ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.translate(-p.x, -p.y);
+    addRoundRect(ctx, p.x - p.w / 2, p.y - p.h / 2, p.w, p.h, p.rad);
+    ctx.restore();
+  }
+}
+
+function paintGarment(type, opts) {
+  const o = opts || {};
+  const g = T.GARMENTS[type % T.GARMENTS.length];
+
+  // 1) 先粗描边（含内部接缝），2) 再整体填充把接缝盖掉，留下外轮廓
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = g.ink;
+  ctx.lineWidth = o.lineWidth == null ? 7 : o.lineWidth;
+  garmentPath(g);
+  ctx.stroke();
+
+  ctx.fillStyle = g.color;
+  garmentPath(g);
+  ctx.fill();
+
+  // 3) 被压住的衣服压暗一次（单条 path 填充，重叠部件不会重复变暗）
+  if (o.dim > 0) {
+    garmentPath(g);
+    ctx.fillStyle = 'rgba(18,12,8,' + o.dim + ')';
+    ctx.fill();
+  }
+}
+
+function drawGarment(type, x, y, angle, scale, opts) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.scale(scale, scale);
+  paintGarment(type, opts);
+  ctx.restore();
+}
+
+function drawDrawer() {
+  const d = S.drawer;
+  const g = ctx.createLinearGradient(0, d.y, 0, d.y + d.h);
+  g.addColorStop(0, '#4a3322');
+  g.addColorStop(0.45, '#3d2a1c');
+  g.addColorStop(1, '#2f2016');
+  pathRoundRect(ctx, d.x, d.y, d.w, d.h, 16);
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,220,180,.10)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // 木纹
+  ctx.save();
+  pathRoundRect(ctx, d.x, d.y, d.w, d.h, 16);
+  ctx.clip();
+  ctx.strokeStyle = 'rgba(0,0,0,.10)';
+  ctx.lineWidth = 1;
+  for (let i = 1; i < 9; i++) {
+    const y = d.y + (d.h / 9) * i + Math.sin(i) * 3;
+    ctx.beginPath();
+    ctx.moveTo(d.x, y);
+    ctx.bezierCurveTo(d.x + d.w * 0.3, y + 6, d.x + d.w * 0.7, y - 6, d.x + d.w, y);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawTray() {
+  const g = S.trayGeom;
+  const w = 7 * g.slot + 6 * g.gap;
+  pathRoundRect(ctx, g.x0 - 10, g.y - 10, w + 20, g.slot + 20, 14);
+  ctx.fillStyle = 'rgba(24,15,10,.72)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(240,180,107,.18)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  for (let i = 0; i < 7; i++) {
+    const p = slotPos(i);
+    pathRoundRect(ctx, p.x, p.y, g.slot, g.slot, 9);
+    ctx.fillStyle = 'rgba(255,255,255,.045)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(240,180,107,.16)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+}
+
+function draw(ts) {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  drawDrawer();
+  drawTray();
+
+  const pile = S.items.filter((t) => t.state === 'pile')
+    .sort((a, b) => a.layer - b.layer || a.y - b.y);
+
+  for (const it of pile) {
+    const p = toScreen(it.x, it.y);
+    const s = view.scale * it.scale;
+    // 影子
+    ctx.save();
+    ctx.translate(p.x + 3, p.y + 6);
+    ctx.rotate(it.angle);
+    ctx.globalAlpha = 0.13;
+    ctx.fillStyle = '#120c08';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, TILE * s * 0.42, TILE * s * 0.30, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    const free = S.covered[it.id] === 0;
+    drawGarment(it.type, p.x, p.y, it.angle, s, { dim: free ? 0 : 0.52 });
+  }
+
+  // 叠衣格里的衣物
+  S.tray.slice(0, TRAY_CAP).forEach((it, i) => {
+    const p = slotPos(i);
+    const g = S.trayGeom;
+    const k = Math.min(1, (ts - it.ft) / 170);
+    const isMatch = it.matchAt > 0;
+    const slotScale = (g.slot / TILE) * 1.05;
+
+    if (k < 1) {
+      const e = 1 - Math.pow(1 - k, 3);
+      const x = it.fx + (p.x + g.slot / 2 - it.fx) * e;
+      const y = it.fy + (p.y + g.slot / 2 - it.fy) * e;
+      const s = it.fsc + (slotScale - it.fsc) * e;
+      const a = it.fang * (1 - e);
+      drawGarment(it.type, x, y, a, s, {});
+    } else {
+      ctx.save();
+      if (isMatch) {
+        ctx.shadowColor = 'rgba(240,180,107,.9)';
+        ctx.shadowBlur = 18;
+      }
+      drawGarment(it.type, p.x + g.slot / 2, p.y + g.slot / 2, 0,
+        slotScale * (isMatch ? 1.06 : 1), {});
+      ctx.restore();
+    }
+  });
+}
+
+/* --------------------------------------------------------------- HUD/事件 */
+function syncHud() {
+  const left = S.items.filter((t) => t.state !== 'gone').length;
+  document.getElementById('hud-left').textContent = left;
+  document.getElementById('hud-slot').textContent = Math.min(TRAY_CAP, S.tray.length);
+  document.getElementById('hud-done').textContent = S.done;
+  document.getElementById('btn-undo').lastElementChild.textContent = S.props.undo;
+  document.getElementById('btn-shuffle').lastElementChild.textContent = S.props.shuffle;
+  document.getElementById('btn-remove').lastElementChild.textContent = S.props.remove;
+  document.getElementById('btn-undo').disabled = !S.props.undo || !S.history.length;
+  document.getElementById('btn-shuffle').disabled = !S.props.shuffle || S.status !== 'playing';
+  document.getElementById('btn-remove').disabled = !S.props.remove || !S.tray.length;
+}
+
+function showOverlay(win) {
+  document.getElementById('card-title').textContent = win ? '整理完毕' : '叠衣格满了';
+  document.getElementById('card-desc').textContent = win
+    ? `用了 ${S.steps} 步，收好 ${S.done} 件`
+    : `还剩 ${S.items.filter((t) => t.state !== 'gone').length} 件没叠`;
+  document.getElementById('overlay').classList.add('show');
+}
+
+cv.addEventListener('pointerdown', (e) => {
+  if (!S || S.status !== 'playing') return;
+  const it = hitItem(e.clientX, e.clientY);
+  if (it) pick(it);
+});
+
+document.getElementById('btn-undo').onclick = useUndo;
+document.getElementById('btn-shuffle').onclick = useShuffle;
+document.getElementById('btn-remove').onclick = useRemove;
+document.getElementById('btn-again').onclick = () => newGame(S.levelKey, (Math.random() * 1e9) | 0);
+document.querySelectorAll('.lv').forEach((b) => {
+  b.onclick = () => {
+    document.querySelectorAll('.lv').forEach((x) => x.classList.remove('active'));
+    b.classList.add('active');
+    newGame(b.dataset.level, (Math.random() * 1e9) | 0);
+  };
+});
+window.addEventListener('resize', () => { if (S) layout(); });
+
+newGame('easy', 20261212);
+
+function tick(ts) { draw(ts); requestAnimationFrame(tick); }
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

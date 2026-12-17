@@ -1,0 +1,1430 @@
+{
+  "version": 1,
+  "name": "早餐桌（实测尺寸版）",
+  "theme": {
+    "scene": "farm",
+    "bg": "assets/scenes/sheet-scene/bg-v2.png",
+    "bgCrop": 0,
+    "fence": false,
+    "shadow": true,
+    "zByBase": true,
+    "roomNames": [
+      "早餐桌"
+    ],
+    "paper": "#f6ecd8",
+    "ink": "#4a3a28",
+    "subInk": "#6b5a45",
+    "tray": "#f0e2c8",
+    "boxFace": "#fbf7e4",
+    "boxDone": "#e6f3d2",
+    "boxEdge": "#8a6a3f",
+    "boxDoneEdge": "#5aa86a",
+    "floorTop": "#f2e3c8",
+    "floorBottom": "#e3cfa9",
+    "plankLine": "rgba(140,110,70,.10)"
+  },
+  "decor": [],
+  "layout": {
+    "mode": "slots",
+    "slots": [
+      {
+        "nx": 0.055,
+        "ny": 0.038,
+        "d": 0.13
+      },
+      {
+        "nx": 0.278,
+        "ny": 0.051,
+        "d": 0.13
+      },
+      {
+        "nx": 0.438,
+        "ny": 0.063,
+        "d": 0.13
+      },
+      {
+        "nx": 0.597,
+        "ny": 0.074,
+        "d": 0.13
+      },
+      {
+        "nx": 0.757,
+        "ny": 0.086,
+        "d": 0.13
+      },
+      {
+        "nx": 0.917,
+        "ny": 0.044,
+        "d": 0.13
+      },
+      {
+        "nx": 0.083,
+        "ny": 0.188,
+        "d": 0.13
+      },
+      {
+        "nx": 0.243,
+        "ny": 0.2,
+        "d": 0.13
+      },
+      {
+        "nx": 0.403,
+        "ny": 0.211,
+        "d": 0.13
+      },
+      {
+        "nx": 0.562,
+        "ny": 0.169,
+        "d": 0.13
+      },
+      {
+        "nx": 0.722,
+        "ny": 0.181,
+        "d": 0.13
+      },
+      {
+        "nx": 0.945,
+        "ny": 0.194,
+        "d": 0.13
+      },
+      {
+        "nx": 0.111,
+        "ny": 0.337,
+        "d": 0.13
+      },
+      {
+        "nx": 0.271,
+        "ny": 0.294,
+        "d": 0.13
+      },
+      {
+        "nx": 0.431,
+        "ny": 0.306,
+        "d": 0.13
+      },
+      {
+        "nx": 0.59,
+        "ny": 0.319,
+        "d": 0.13
+      },
+      {
+        "nx": 0.75,
+        "ny": 0.331,
+        "d": 0.13
+      },
+      {
+        "nx": 0.91,
+        "ny": 0.288,
+        "d": 0.13
+      },
+      {
+        "nx": 0.076,
+        "ny": 0.431,
+        "d": 0.13
+      },
+      {
+        "nx": 0.236,
+        "ny": 0.444,
+        "d": 0.13
+      },
+      {
+        "nx": 0.396,
+        "ny": 0.456,
+        "d": 0.13
+      },
+      {
+        "nx": 0.555,
+        "ny": 0.413,
+        "d": 0.13
+      },
+      {
+        "nx": 0.778,
+        "ny": 0.425,
+        "d": 0.13
+      },
+      {
+        "nx": 0.938,
+        "ny": 0.438,
+        "d": 0.13
+      },
+      {
+        "nx": 0.104,
+        "ny": 0.581,
+        "d": 0.13
+      },
+      {
+        "nx": 0.264,
+        "ny": 0.538,
+        "d": 0.13
+      },
+      {
+        "nx": 0.424,
+        "ny": 0.55,
+        "d": 0.13
+      },
+      {
+        "nx": 0.583,
+        "ny": 0.563,
+        "d": 0.13
+      },
+      {
+        "nx": 0.743,
+        "ny": 0.575,
+        "d": 0.13
+      },
+      {
+        "nx": 0.903,
+        "ny": 0.587,
+        "d": 0.13
+      },
+      {
+        "nx": 0.069,
+        "ny": 0.675,
+        "d": 0.13
+      },
+      {
+        "nx": 0.229,
+        "ny": 0.688,
+        "d": 0.13
+      },
+      {
+        "nx": 0.389,
+        "ny": 0.7,
+        "d": 0.13
+      },
+      {
+        "nx": 0.611,
+        "ny": 0.712,
+        "d": 0.13
+      },
+      {
+        "nx": 0.771,
+        "ny": 0.669,
+        "d": 0.13
+      },
+      {
+        "nx": 0.931,
+        "ny": 0.681,
+        "d": 0.13
+      },
+      {
+        "nx": 0.097,
+        "ny": 0.825,
+        "d": 0.13
+      },
+      {
+        "nx": 0.257,
+        "ny": 0.837,
+        "d": 0.13
+      },
+      {
+        "nx": 0.417,
+        "ny": 0.794,
+        "d": 0.13
+      },
+      {
+        "nx": 0.576,
+        "ny": 0.806,
+        "d": 0.13
+      },
+      {
+        "nx": 0.736,
+        "ny": 0.819,
+        "d": 0.13
+      },
+      {
+        "nx": 0.896,
+        "ny": 0.831,
+        "d": 0.13
+      },
+      {
+        "nx": 0.062,
+        "ny": 0.919,
+        "d": 0.13
+      },
+      {
+        "nx": 0.222,
+        "ny": 0.931,
+        "d": 0.13
+      },
+      {
+        "nx": 0.445,
+        "ny": 0.944,
+        "d": 0.13
+      },
+      {
+        "nx": 0.604,
+        "ny": 0.956,
+        "d": 0.13
+      },
+      {
+        "nx": 0.764,
+        "ny": 0.913,
+        "d": 0.13
+      },
+      {
+        "nx": 0.924,
+        "ny": 0.925,
+        "d": 0.13
+      }
+    ]
+  },
+  "types": [
+    {
+      "id": "bread",
+      "label": "面包",
+      "boxLabel": "面包篮",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "bread-4",
+          "label": "牛角包",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-004.png",
+          "spriteW": 77,
+          "spriteH": 42,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 69,
+              "h": 36,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "bread-5",
+          "label": "牛角包",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-005.png",
+          "spriteW": 77,
+          "spriteH": 49,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 69,
+              "h": 42,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "bread-8",
+          "label": "吐司整条",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-008.png",
+          "spriteW": 166,
+          "spriteH": 141,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 149,
+              "h": 120,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "bread-9",
+          "label": "圆面包",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-009.png",
+          "spriteW": 84,
+          "spriteH": 90,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 76,
+              "h": 77,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "bread-11",
+          "label": "肉桂卷",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-011.png",
+          "spriteW": 77,
+          "spriteH": 76,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 69,
+              "h": 65,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "bread-17",
+          "label": "面包条",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-017.png",
+          "spriteW": 93,
+          "spriteH": 115,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 84,
+              "h": 98,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "bread-146",
+          "label": "法棍",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-146.png",
+          "spriteW": 100,
+          "spriteH": 256,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 90,
+              "h": 218,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pastry",
+      "label": "糕点",
+      "boxLabel": "点心盘",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "pastry-6",
+          "label": "贝果",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-006.png",
+          "spriteW": 70,
+          "spriteH": 69,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 63,
+              "h": 59,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "pastry-7",
+          "label": "甜甜圈",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-007.png",
+          "spriteW": 64,
+          "spriteH": 58,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 58,
+              "h": 49,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "pastry-16",
+          "label": "粉甜甜圈",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-016.png",
+          "spriteW": 64,
+          "spriteH": 63,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 58,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "pastry-13",
+          "label": "蓝莓塔",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-013.png",
+          "spriteW": 64,
+          "spriteH": 63,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 58,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "pastry-14",
+          "label": "草莓塔",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-014.png",
+          "spriteW": 63,
+          "spriteH": 64,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 57,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "pastry-15",
+          "label": "巧克力蛋糕",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-015.png",
+          "spriteW": 74,
+          "spriteH": 77,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 67,
+              "h": 65,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "pastry-20",
+          "label": "蛋挞",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-020.png",
+          "spriteW": 63,
+          "spriteH": 64,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 57,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "pastry-21",
+          "label": "草莓蛋糕片",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-021.png",
+          "spriteW": 90,
+          "spriteH": 81,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 81,
+              "h": 69,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "pastry-23",
+          "label": "华夫饼",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-023.png",
+          "spriteW": 77,
+          "spriteH": 64,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 69,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "pastry-24",
+          "label": "松饼塔",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-024.png",
+          "spriteW": 90,
+          "spriteH": 85,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 81,
+              "h": 72,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fruit",
+      "label": "水果",
+      "boxLabel": "果盘",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "fruit-74",
+          "label": "草莓",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-074.png",
+          "spriteW": 26,
+          "spriteH": 22,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 23,
+              "h": 19,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "fruit-75",
+          "label": "蓝莓碗",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-075.png",
+          "spriteW": 77,
+          "spriteH": 61,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 69,
+              "h": 52,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "fruit-76",
+          "label": "树莓碗",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-076.png",
+          "spriteW": 77,
+          "spriteH": 70,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 69,
+              "h": 60,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "fruit-78",
+          "label": "香蕉",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-078.png",
+          "spriteW": 116,
+          "spriteH": 128,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 104,
+              "h": 109,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "fruit-80",
+          "label": "番茄串",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-080.png",
+          "spriteW": 64,
+          "spriteH": 58,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 58,
+              "h": 49,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "fruit-84",
+          "label": "橙子",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-084.png",
+          "spriteW": 50,
+          "spriteH": 51,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 45,
+              "h": 43,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "fruit-86",
+          "label": "青苹果",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-086.png",
+          "spriteW": 50,
+          "spriteH": 51,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 45,
+              "h": 43,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "fruit-87",
+          "label": "红苹果",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-087.png",
+          "spriteW": 48,
+          "spriteH": 51,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 43,
+              "h": 43,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "fruit-88",
+          "label": "葡萄串",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-088.png",
+          "spriteW": 74,
+          "spriteH": 90,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 67,
+              "h": 77,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "fruit-89",
+          "label": "西瓜片",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-089.png",
+          "spriteW": 128,
+          "spriteH": 109,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 115,
+              "h": 93,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "fruit-92",
+          "label": "梨",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-092.png",
+          "spriteW": 42,
+          "spriteH": 58,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 38,
+              "h": 49,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drink",
+      "label": "饮品",
+      "boxLabel": "饮品柜",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "drink-64",
+          "label": "牛奶盒",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-064.png",
+          "spriteW": 40,
+          "spriteH": 64,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 36,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "drink-65",
+          "label": "牛奶瓶",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-065.png",
+          "spriteW": 30,
+          "spriteH": 58,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 27,
+              "h": 49,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "drink-97",
+          "label": "橙汁壶",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-097.png",
+          "spriteW": 117,
+          "spriteH": 141,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 105,
+              "h": 120,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "drink-99",
+          "label": "牛奶壶",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-099.png",
+          "spriteW": 83,
+          "spriteH": 115,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 75,
+              "h": 98,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "drink-102",
+          "label": "咖啡壶",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-102.png",
+          "spriteW": 70,
+          "spriteH": 102,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 63,
+              "h": 87,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "drink-103",
+          "label": "咖啡杯",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-103.png",
+          "spriteW": 58,
+          "spriteH": 52,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 52,
+              "h": 44,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "drink-105",
+          "label": "茶杯",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-105.png",
+          "spriteW": 58,
+          "spriteH": 48,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 52,
+              "h": 41,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "drink-108",
+          "label": "果汁杯",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-108.png",
+          "spriteW": 32,
+          "spriteH": 58,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 29,
+              "h": 49,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jar",
+      "label": "罐酱",
+      "boxLabel": "调料架",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "jar-114",
+          "label": "果酱罐",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-114.png",
+          "spriteW": 38,
+          "spriteH": 51,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 34,
+              "h": 43,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "jar-116",
+          "label": "蜂蜜罐",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-116.png",
+          "spriteW": 38,
+          "spriteH": 51,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 34,
+              "h": 43,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "jar-118",
+          "label": "盐瓶",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-118.png",
+          "spriteW": 18,
+          "spriteH": 32,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 16,
+              "h": 27,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "jar-119",
+          "label": "胡椒瓶",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-119.png",
+          "spriteW": 18,
+          "spriteH": 32,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 16,
+              "h": 27,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "jar-121",
+          "label": "橄榄油瓶",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-121.png",
+          "spriteW": 61,
+          "spriteH": 128,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 55,
+              "h": 109,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "jar-123",
+          "label": "番茄酱瓶",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-123.png",
+          "spriteW": 46,
+          "spriteH": 102,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 41,
+              "h": 87,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "jar-127",
+          "label": "坚果罐",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-127.png",
+          "spriteW": 62,
+          "spriteH": 64,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 56,
+              "h": 54,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hot",
+      "label": "热食",
+      "boxLabel": "餐盘",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "hot-42",
+          "label": "煎蛋",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-042.png",
+          "spriteW": 77,
+          "spriteH": 70,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 69,
+              "h": 60,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "hot-44",
+          "label": "培根",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-044.png",
+          "spriteW": 84,
+          "spriteH": 115,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 76,
+              "h": 98,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "hot-45",
+          "label": "香肠",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-045.png",
+          "spriteW": 89,
+          "spriteH": 102,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 80,
+              "h": 87,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "hot-53",
+          "label": "汤碗",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-053.png",
+          "spriteW": 102,
+          "spriteH": 96,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 92,
+              "h": 82,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "hot-54",
+          "label": "酸奶碗",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-054.png",
+          "spriteW": 102,
+          "spriteH": 95,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 92,
+              "h": 81,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "hot-68",
+          "label": "焦糖布丁",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-068.png",
+          "spriteW": 64,
+          "spriteH": 52,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 58,
+              "h": 44,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ware",
+      "label": "餐具",
+      "boxLabel": "餐具架",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "ware-32",
+          "label": "白盘",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-032.png",
+          "spriteW": 162,
+          "spriteH": 166,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 146,
+              "h": 141,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "ware-38",
+          "label": "白碗",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-038.png",
+          "spriteW": 102,
+          "spriteH": 75,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 92,
+              "h": 64,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "ware-70",
+          "label": "黄油碟",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-070.png",
+          "spriteW": 77,
+          "spriteH": 55,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 69,
+              "h": 47,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "ware-138",
+          "label": "叉子",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-138.png",
+          "spriteW": 34,
+          "spriteH": 128,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 31,
+              "h": 109,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "ware-139",
+          "label": "勺子",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-139.png",
+          "spriteW": 39,
+          "spriteH": 115,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 35,
+              "h": 98,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        },
+        {
+          "id": "ware-143",
+          "label": "餐巾",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/scenes/sheet-scene/items/item-143.png",
+          "spriteW": 74,
+          "spriteH": 128,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 67,
+              "h": 109,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

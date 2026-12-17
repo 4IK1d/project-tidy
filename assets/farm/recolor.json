@@ -1,0 +1,57 @@
+[
+  {
+    "base": "11",
+    "name": "items-11-white.png",
+    "label": "母鸡·白"
+  },
+  {
+    "base": "11",
+    "name": "items-11-dark.png",
+    "label": "母鸡·麻"
+  },
+  {
+    "base": "13",
+    "name": "items-13-gray.png",
+    "label": "兔·灰"
+  },
+  {
+    "base": "13",
+    "name": "items-13-brown.png",
+    "label": "兔·棕"
+  },
+  {
+    "base": "14",
+    "name": "items-14-black.png",
+    "label": "狗·黑"
+  },
+  {
+    "base": "15",
+    "name": "items-15-white.png",
+    "label": "猫·白"
+  },
+  {
+    "base": "07",
+    "name": "items-07-gray.png",
+    "label": "绵羊·灰"
+  },
+  {
+    "base": "07",
+    "name": "items-07-brown.png",
+    "label": "绵羊·棕"
+  },
+  {
+    "base": "02",
+    "name": "items-02-dark.png",
+    "label": "奶牛·黑"
+  },
+  {
+    "base": "08",
+    "name": "items-08-dark.png",
+    "label": "猪·黑"
+  },
+  {
+    "base": "03",
+    "name": "items-03-dark.png",
+    "label": "马·深棕"
+  }
+]

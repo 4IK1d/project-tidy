@@ -1,0 +1,704 @@
+{
+  "version": 4,
+  "name": "农场收纳包 · 21 类 23 款",
+  "theme": {
+    "scene": "farm",
+    "bg": "assets/bg/farm-side.png",
+    "fence": false,
+    "roomNames": [
+      "谷仓",
+      "牧场",
+      "鸡舍",
+      "果园",
+      "菜地",
+      "马厩",
+      "羊圈",
+      "农舍",
+      "晒谷场",
+      "草垛区"
+    ],
+    "paper": "#dcedc2",
+    "ink": "#3f5a2a",
+    "subInk": "#5f7a45",
+    "tray": "#dbe9c0",
+    "boxFace": "#fbf7e4",
+    "boxDone": "#e6f3d2",
+    "boxEdge": "#5b6f3a",
+    "boxDoneEdge": "#5aa86a",
+    "floorTop": "#bfe08a",
+    "floorBottom": "#8fc35a",
+    "plankLine": "rgba(70,110,40,.16)"
+  },
+  "decor": [
+    {
+      "sprite": "assets/farm/decor/decor-01.png",
+      "x": 92,
+      "y": 386,
+      "w": 118,
+      "label": "谷仓"
+    },
+    {
+      "sprite": "assets/farm/decor/decor-05.png",
+      "x": 58,
+      "y": 496,
+      "w": 58,
+      "label": "水井"
+    },
+    {
+      "sprite": "assets/farm/decor/decor-06.png",
+      "x": 334,
+      "y": 520,
+      "w": 66,
+      "label": "草垛"
+    },
+    {
+      "sprite": "assets/farm/decor/decor-11.png",
+      "x": 62,
+      "y": 772,
+      "w": 78,
+      "label": "胡萝卜地"
+    },
+    {
+      "sprite": "assets/farm/decor/decor-10.png",
+      "x": 320,
+      "y": 786,
+      "w": 78,
+      "label": "麦田"
+    },
+    {
+      "sprite": "assets/farm/decor/decor-13.png",
+      "x": 196,
+      "y": 812,
+      "w": 58,
+      "label": "花丛"
+    }
+  ],
+  "types": [
+    {
+      "id": "truck",
+      "label": "卡车",
+      "boxLabel": "车库",
+      "pen": "shed",
+      "junk": false,
+      "variants": [
+        {
+          "id": "01",
+          "label": "红色卡车",
+          "color": "#d15a4a",
+          "ink": "#8f3a2e",
+          "sprite": "assets/farm/items/items-01.png",
+          "spriteW": 118,
+          "spriteH": 66,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 109,
+              "h": 59,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cow",
+      "label": "奶牛",
+      "boxLabel": "牛圈",
+      "pen": "pen",
+      "junk": false,
+      "variants": [
+        {
+          "id": "02",
+          "label": "奶牛",
+          "color": "#c8a06b",
+          "ink": "#8f6c3c",
+          "sprite": "assets/farm/items/items-02.png",
+          "spriteW": 109,
+          "spriteH": 70,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 100,
+              "h": 63,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "horse",
+      "label": "马",
+      "boxLabel": "马厩",
+      "pen": "shed",
+      "junk": false,
+      "variants": [
+        {
+          "id": "03",
+          "label": "马",
+          "color": "#a9764a",
+          "ink": "#77502f",
+          "sprite": "assets/farm/items/items-03.png",
+          "spriteW": 111,
+          "spriteH": 75,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 102,
+              "h": 68,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tractor",
+      "label": "拖拉机",
+      "boxLabel": "农机棚",
+      "pen": "shed",
+      "junk": false,
+      "variants": [
+        {
+          "id": "04",
+          "label": "蓝色拖拉机",
+          "color": "#3f7fc4",
+          "ink": "#2a5c93",
+          "sprite": "assets/farm/items/items-04.png",
+          "spriteW": 99,
+          "spriteH": 69,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 91,
+              "h": 62,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goat",
+      "label": "山羊",
+      "boxLabel": "山羊圈",
+      "pen": "pen",
+      "junk": false,
+      "variants": [
+        {
+          "id": "05",
+          "label": "山羊",
+          "color": "#cfc4b4",
+          "ink": "#94897a",
+          "sprite": "assets/farm/items/items-05.png",
+          "spriteW": 71,
+          "spriteH": 64,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 65,
+              "h": 58,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goose",
+      "label": "白鹅",
+      "boxLabel": "鹅棚",
+      "pen": "pen",
+      "junk": false,
+      "variants": [
+        {
+          "id": "06",
+          "label": "白鹅",
+          "color": "#f2eee4",
+          "ink": "#b3ac9c",
+          "sprite": "assets/farm/items/items-06.png",
+          "spriteW": 60,
+          "spriteH": 61,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 55,
+              "h": 55,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sheep",
+      "label": "绵羊",
+      "boxLabel": "羊圈",
+      "pen": "pen",
+      "junk": false,
+      "variants": [
+        {
+          "id": "07",
+          "label": "绵羊",
+          "color": "#efe3cf",
+          "ink": "#a8967c",
+          "sprite": "assets/farm/items/items-07.png",
+          "spriteW": 79,
+          "spriteH": 60,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 73,
+              "h": 54,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pig",
+      "label": "猪",
+      "boxLabel": "猪圈",
+      "pen": "pen",
+      "junk": false,
+      "variants": [
+        {
+          "id": "08",
+          "label": "猪",
+          "color": "#f0a8b2",
+          "ink": "#b5707a",
+          "sprite": "assets/farm/items/items-08.png",
+          "spriteW": 75,
+          "spriteH": 49,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 69,
+              "h": 44,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "donkey",
+      "label": "驴",
+      "boxLabel": "驴棚",
+      "pen": "shed",
+      "junk": false,
+      "variants": [
+        {
+          "id": "09",
+          "label": "驴",
+          "color": "#9c9a97",
+          "ink": "#6e6c69",
+          "sprite": "assets/farm/items/items-09.png",
+          "spriteW": 73,
+          "spriteH": 65,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 67,
+              "h": 59,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chicken",
+      "label": "鸡",
+      "boxLabel": "鸡笼",
+      "pen": "chicken",
+      "junk": false,
+      "variants": [
+        {
+          "id": "10",
+          "label": "公鸡",
+          "color": "#d9a35e",
+          "ink": "#a3763c",
+          "sprite": "assets/farm/items/items-10.png",
+          "spriteW": 68,
+          "spriteH": 64,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 63,
+              "h": 58,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        },
+        {
+          "id": "11",
+          "label": "母鸡",
+          "color": "#d9a35e",
+          "ink": "#a3763c",
+          "sprite": "assets/farm/items/items-11.png",
+          "spriteW": 53,
+          "spriteH": 55,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 49,
+              "h": 50,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        },
+        {
+          "id": "16",
+          "label": "小鸡",
+          "color": "#d9a35e",
+          "ink": "#a3763c",
+          "sprite": "assets/farm/items/items-16.png",
+          "spriteW": 37,
+          "spriteH": 38,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 34,
+              "h": 34,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "duck",
+      "label": "白鸭",
+      "boxLabel": "鸭棚",
+      "pen": "pen",
+      "junk": false,
+      "variants": [
+        {
+          "id": "12",
+          "label": "白鸭",
+          "color": "#f0ece2",
+          "ink": "#b2a998",
+          "sprite": "assets/farm/items/items-12.png",
+          "spriteW": 57,
+          "spriteH": 51,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 52,
+              "h": 46,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rabbit",
+      "label": "兔",
+      "boxLabel": "兔窝",
+      "pen": "pen",
+      "junk": false,
+      "variants": [
+        {
+          "id": "13",
+          "label": "兔",
+          "color": "#efe9df",
+          "ink": "#b0a696",
+          "sprite": "assets/farm/items/items-13.png",
+          "spriteW": 53,
+          "spriteH": 57,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 49,
+              "h": 51,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dog",
+      "label": "狗",
+      "boxLabel": "狗窝",
+      "pen": "shed",
+      "junk": false,
+      "variants": [
+        {
+          "id": "14",
+          "label": "狗",
+          "color": "#c08a5a",
+          "ink": "#8c6038",
+          "sprite": "assets/farm/items/items-14.png",
+          "spriteW": 64,
+          "spriteH": 51,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 46,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "label": "猫",
+      "boxLabel": "猫窝",
+      "pen": "shed",
+      "junk": false,
+      "variants": [
+        {
+          "id": "15",
+          "label": "猫",
+          "color": "#d9a35e",
+          "ink": "#a3763c",
+          "sprite": "assets/farm/items/items-15.png",
+          "spriteW": 63,
+          "spriteH": 53,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 58,
+              "h": 48,
+              "rot": 0,
+              "rad": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corn",
+      "label": "玉米",
+      "boxLabel": "玉米筐",
+      "pen": "basket",
+      "junk": false,
+      "variants": [
+        {
+          "id": "corn",
+          "label": "玉米",
+          "color": "#e8c14a",
+          "ink": "#a8892a",
+          "sprite": "assets/farm/decor/corn.png",
+          "spriteW": 29,
+          "spriteH": 69,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 26,
+              "h": 65,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carrot",
+      "label": "胡萝卜",
+      "boxLabel": "胡萝卜筐",
+      "pen": "basket",
+      "junk": false,
+      "variants": [
+        {
+          "id": "carrot",
+          "label": "胡萝卜",
+          "color": "#e08a4c",
+          "ink": "#a85f2c",
+          "sprite": "assets/farm/decor/decor-11.png",
+          "spriteW": 72,
+          "spriteH": 40,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 66,
+              "h": 34,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pumpkin",
+      "label": "南瓜",
+      "boxLabel": "南瓜筐",
+      "pen": "basket",
+      "junk": false,
+      "variants": [
+        {
+          "id": "pumpkin",
+          "label": "南瓜",
+          "color": "#e8973c",
+          "ink": "#a8641c",
+          "sprite": "assets/farm/decor/decor-15.png",
+          "spriteW": 43,
+          "spriteH": 36,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 40,
+              "h": 31,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wheat",
+      "label": "麦穗",
+      "boxLabel": "麦穗筐",
+      "pen": "basket",
+      "junk": false,
+      "variants": [
+        {
+          "id": "wheat",
+          "label": "麦穗",
+          "color": "#dfc15a",
+          "ink": "#a08a28",
+          "sprite": "assets/farm/decor/decor-10.png",
+          "spriteW": 71,
+          "spriteH": 45,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 65,
+              "h": 39,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poop",
+      "label": "便便",
+      "boxLabel": "粑粑筐",
+      "pen": "basket",
+      "junk": false,
+      "variants": [
+        {
+          "id": "poop",
+          "label": "便便",
+          "color": "#8a5a30",
+          "ink": "#5a3a1c",
+          "sprite": "assets/farm/decor/poop.png",
+          "spriteW": 21,
+          "spriteH": 22,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 21,
+              "h": 22,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rock",
+      "label": "石头",
+      "boxLabel": "石堆",
+      "pen": "basket",
+      "junk": false,
+      "variants": [
+        {
+          "id": "rock",
+          "label": "石头",
+          "color": "#9aa3ad",
+          "ink": "#6c757f",
+          "sprite": "assets/farm/decor/decor-08.png",
+          "spriteW": 25,
+          "spriteH": 23,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 25,
+              "h": 23,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mushroom",
+      "label": "蘑菇",
+      "boxLabel": "蘑菇筐",
+      "pen": "basket",
+      "junk": false,
+      "variants": [
+        {
+          "id": "mushroom",
+          "label": "蘑菇",
+          "color": "#d15a4a",
+          "ink": "#8f3a2e",
+          "sprite": "assets/farm/decor/decor-14.png",
+          "spriteW": 27,
+          "spriteH": 29,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 27,
+              "h": 29,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

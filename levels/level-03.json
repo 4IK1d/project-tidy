@@ -1,0 +1,239 @@
+{
+  "id": "lv-20277050",
+  "seed": 20277050,
+  "name": "混乱的卧室",
+  "rules": {
+    "tray": false,
+    "traySize": 7,
+    "junkTypes": [
+      "fabric"
+    ]
+  },
+  "types": [
+    {
+      "type": "fabric",
+      "count": 3
+    },
+    {
+      "type": "stationery",
+      "count": 3
+    },
+    {
+      "type": "fruit",
+      "count": 3
+    },
+    {
+      "type": "tool",
+      "count": 3
+    },
+    {
+      "type": "cosmetic",
+      "count": 3
+    },
+    {
+      "type": "snack",
+      "count": 3
+    }
+  ],
+  "boxes": [
+    {
+      "type": "stationery"
+    },
+    {
+      "type": "snack"
+    },
+    {
+      "type": "fruit"
+    }
+  ],
+  "items": [
+    {
+      "id": 0,
+      "type": "fabric",
+      "variant": 3,
+      "x": 281.4,
+      "y": 507.5,
+      "angle": 0.121,
+      "scale": 0.776,
+      "layer": 0
+    },
+    {
+      "id": 1,
+      "type": "cosmetic",
+      "variant": 2,
+      "x": 159.8,
+      "y": 642.5,
+      "angle": -0.42,
+      "scale": 1.185,
+      "layer": 1
+    },
+    {
+      "id": 2,
+      "type": "fruit",
+      "variant": 2,
+      "x": 244.6,
+      "y": 625.7,
+      "angle": -0.051,
+      "scale": 1.328,
+      "layer": 2
+    },
+    {
+      "id": 3,
+      "type": "stationery",
+      "variant": 3,
+      "x": 183.9,
+      "y": 733.8,
+      "angle": 0.471,
+      "scale": 0.97,
+      "layer": 3
+    },
+    {
+      "id": 4,
+      "type": "tool",
+      "variant": 3,
+      "x": 185.9,
+      "y": 614.3,
+      "angle": -0.29,
+      "scale": 1.136,
+      "layer": 4
+    },
+    {
+      "id": 5,
+      "type": "snack",
+      "variant": 1,
+      "x": 244,
+      "y": 441.2,
+      "angle": 0.302,
+      "scale": 0.87,
+      "layer": 5
+    },
+    {
+      "id": 6,
+      "type": "snack",
+      "variant": 2,
+      "x": 261,
+      "y": 454.9,
+      "angle": -0.45,
+      "scale": 0.994,
+      "layer": 6
+    },
+    {
+      "id": 7,
+      "type": "cosmetic",
+      "variant": 0,
+      "x": 250.6,
+      "y": 483.5,
+      "angle": 0.235,
+      "scale": 1.101,
+      "layer": 7
+    },
+    {
+      "id": 8,
+      "type": "fabric",
+      "variant": 3,
+      "x": 109.1,
+      "y": 488.7,
+      "angle": -0.142,
+      "scale": 1.405,
+      "layer": 8
+    },
+    {
+      "id": 9,
+      "type": "stationery",
+      "variant": 1,
+      "x": 84.7,
+      "y": 614.6,
+      "angle": 0.146,
+      "scale": 0.719,
+      "layer": 9
+    },
+    {
+      "id": 10,
+      "type": "fruit",
+      "variant": 0,
+      "x": 128.6,
+      "y": 528.5,
+      "angle": -0.252,
+      "scale": 1.125,
+      "layer": 10
+    },
+    {
+      "id": 11,
+      "type": "stationery",
+      "variant": 2,
+      "x": 173.7,
+      "y": 735.3,
+      "angle": -0.272,
+      "scale": 1.304,
+      "layer": 11
+    },
+    {
+      "id": 12,
+      "type": "fruit",
+      "variant": 0,
+      "x": 75.6,
+      "y": 577.1,
+      "angle": -0.28,
+      "scale": 0.814,
+      "layer": 12
+    },
+    {
+      "id": 13,
+      "type": "snack",
+      "variant": 1,
+      "x": 163.8,
+      "y": 640.4,
+      "angle": 0.489,
+      "scale": 0.805,
+      "layer": 13
+    },
+    {
+      "id": 14,
+      "type": "tool",
+      "variant": 2,
+      "x": 217.2,
+      "y": 474,
+      "angle": 0.129,
+      "scale": 0.833,
+      "layer": 14
+    },
+    {
+      "id": 15,
+      "type": "cosmetic",
+      "variant": 0,
+      "x": 213.1,
+      "y": 672.1,
+      "angle": -0.277,
+      "scale": 1.195,
+      "layer": 15
+    },
+    {
+      "id": 16,
+      "type": "tool",
+      "variant": 2,
+      "x": 234.2,
+      "y": 608.5,
+      "angle": 0.238,
+      "scale": 1.18,
+      "layer": 16
+    },
+    {
+      "id": 17,
+      "type": "fabric",
+      "variant": 1,
+      "x": 198.2,
+      "y": 387.5,
+      "angle": 0.113,
+      "scale": 0.768,
+      "layer": 17
+    }
+  ],
+  "meta": {
+    "total": 18,
+    "typeCount": 6,
+    "junkCount": 1,
+    "perType": 3,
+    "boxCount": 3,
+    "tray": false
+  }
+}

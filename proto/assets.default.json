@@ -1,0 +1,230 @@
+{
+  "version": 2,
+  "name": "默认收纳包 · 8 类 32 款",
+  "theme": {
+    "paper": "#f4e6cf",
+    "ink": "#5b4632",
+    "subInk": "#8d7a62",
+    "tray": "#dcd2bd",
+    "boxFace": "#fdfaf3",
+    "boxDone": "#e9f5ea",
+    "boxEdge": "#5b4632",
+    "boxDoneEdge": "#5aa86a",
+    "floorTop": "#f2e2c8",
+    "floorBottom": "#dfc59a",
+    "plankLine": "rgba(150,120,80,.12)"
+  },
+  "types": [
+    {
+      "id": "fruit", "label": "水果",
+      "variants": [
+        { "id": "apple", "label": "苹果", "color": "#8fc93a", "ink": "#5d8f22",
+          "parts": [
+            { "x": 0, "y": 2, "w": 46, "h": 42, "rot": 0, "rad": 18 },
+            { "x": 6, "y": -22, "w": 8, "h": 14, "rot": 0.3, "rad": 4 },
+            { "x": 16, "y": -18, "w": 16, "h": 8, "rot": -0.55, "rad": 4 }
+          ] },
+        { "id": "pear", "label": "梨", "color": "#cfd94a", "ink": "#8f9a24",
+          "parts": [
+            { "x": 0, "y": 8, "w": 34, "h": 34, "rot": 0, "rad": 16 },
+            { "x": 0, "y": -12, "w": 24, "h": 22, "rot": 0, "rad": 11 },
+            { "x": 3, "y": -26, "w": 7, "h": 12, "rot": 0.2, "rad": 3 }
+          ] },
+        { "id": "orange", "label": "橙子", "color": "#f0a53c", "ink": "#b87418",
+          "parts": [
+            { "x": 0, "y": 0, "w": 42, "h": 40, "rot": 0, "rad": 20 },
+            { "x": 2, "y": -21, "w": 12, "h": 7, "rot": -0.2, "rad": 3 }
+          ] },
+        { "id": "tomato", "label": "番茄", "color": "#e2674f", "ink": "#a83f2c",
+          "parts": [
+            { "x": 0, "y": 0, "w": 40, "h": 36, "rot": 0, "rad": 15 },
+            { "x": 0, "y": -19, "w": 16, "h": 9, "rot": 0, "rad": 4 },
+            { "x": -9, "y": -16, "w": 8, "h": 12, "rot": 0.6, "rad": 3 },
+            { "x": 9, "y": -16, "w": 8, "h": 12, "rot": -0.6, "rad": 3 }
+          ] }
+      ]
+    },
+    {
+      "id": "bottle", "label": "空玻璃瓶",
+      "variants": [
+        { "id": "tall", "label": "高瓶", "color": "#4a9bd1", "ink": "#2f6d95",
+          "parts": [
+            { "x": 0, "y": 10, "w": 28, "h": 56, "rot": 0, "rad": 7 },
+            { "x": 0, "y": -24, "w": 13, "h": 20, "rot": 0, "rad": 4 },
+            { "x": 0, "y": -37, "w": 17, "h": 9, "rot": 0, "rad": 5 }
+          ] },
+        { "id": "short", "label": "矮瓶", "color": "#3f8f5a", "ink": "#28643c",
+          "parts": [
+            { "x": 0, "y": 8, "w": 34, "h": 40, "rot": 0, "rad": 9 },
+            { "x": 0, "y": -18, "w": 15, "h": 16, "rot": 0, "rad": 4 },
+            { "x": 0, "y": -28, "w": 19, "h": 8, "rot": 0, "rad": 4 }
+          ] },
+        { "id": "jar", "label": "罐子", "color": "#c8a06b", "ink": "#8f6c3c",
+          "parts": [
+            { "x": 0, "y": 0, "w": 40, "h": 44, "rot": 0, "rad": 10 },
+            { "x": 0, "y": -25, "w": 30, "h": 10, "rot": 0, "rad": 4 }
+          ] },
+        { "id": "can", "label": "易拉罐", "color": "#7fa8c9", "ink": "#51789a",
+          "parts": [
+            { "x": 0, "y": 0, "w": 30, "h": 38, "rot": 0, "rad": 6 },
+            { "x": 0, "y": -22, "w": 24, "h": 8, "rot": 0, "rad": 3 }
+          ] }
+      ]
+    },
+    {
+      "id": "tableware", "label": "餐具",
+      "variants": [
+        { "id": "plate", "label": "盘子", "color": "#efe8d6", "ink": "#a89272",
+          "parts": [
+            { "x": 0, "y": 0, "w": 52, "h": 52, "rot": 0, "rad": 26 },
+            { "x": 0, "y": 0, "w": 28, "h": 28, "rot": 0, "rad": 14 }
+          ] },
+        { "id": "bowl", "label": "碗", "color": "#e6d3b3", "ink": "#a3896a",
+          "parts": [
+            { "x": 0, "y": 2, "w": 46, "h": 34, "rot": 0, "rad": 15 },
+            { "x": 0, "y": -14, "w": 40, "h": 10, "rot": 0, "rad": 5 }
+          ] },
+        { "id": "cup", "label": "杯子", "color": "#d9c7a7", "ink": "#9c855f",
+          "parts": [
+            { "x": -2, "y": 0, "w": 28, "h": 34, "rot": 0, "rad": 6 },
+            { "x": 15, "y": 0, "w": 16, "h": 9, "rot": 0, "rad": 4 }
+          ] },
+        { "id": "pan", "label": "平底锅", "color": "#6b6f76", "ink": "#43474d",
+          "parts": [
+            { "x": 0, "y": 0, "w": 44, "h": 44, "rot": 0, "rad": 22 },
+            { "x": 30, "y": 0, "w": 22, "h": 9, "rot": 0, "rad": 4 }
+          ] }
+      ]
+    },
+    {
+      "id": "fabric", "label": "织物",
+      "variants": [
+        { "id": "towel", "label": "毛巾", "color": "#e8a3b8", "ink": "#b06a80",
+          "parts": [
+            { "x": 0, "y": 0, "w": 50, "h": 34, "rot": 0, "rad": 8 },
+            { "x": -14, "y": 0, "w": 8, "h": 34, "rot": 0, "rad": 3 }
+          ] },
+        { "id": "apron", "label": "围裙", "color": "#f2d06b", "ink": "#b8992f",
+          "parts": [
+            { "x": 0, "y": 6, "w": 34, "h": 40, "rot": 0, "rad": 8 },
+            { "x": 0, "y": -18, "w": 16, "h": 8, "rot": 0, "rad": 4 },
+            { "x": -14, "y": -12, "w": 8, "h": 16, "rot": 0.5, "rad": 3 },
+            { "x": 14, "y": -12, "w": 8, "h": 16, "rot": -0.5, "rad": 3 }
+          ] },
+        { "id": "sock", "label": "袜子", "color": "#b7c4d6", "ink": "#7c8ba1",
+          "parts": [
+            { "x": -6, "y": -6, "w": 18, "h": 40, "rot": 0, "rad": 8 },
+            { "x": 8, "y": 12, "w": 28, "h": 16, "rot": 0, "rad": 8 }
+          ] },
+        { "id": "glove", "label": "手套", "color": "#9ecf9a", "ink": "#5f9159",
+          "parts": [
+            { "x": 0, "y": 6, "w": 28, "h": 30, "rot": 0, "rad": 8 },
+            { "x": -9, "y": -12, "w": 8, "h": 18, "rot": 0, "rad": 4 },
+            { "x": 0, "y": -14, "w": 8, "h": 20, "rot": 0, "rad": 4 },
+            { "x": 9, "y": -12, "w": 8, "h": 18, "rot": 0, "rad": 4 }
+          ] }
+      ]
+    },
+    {
+      "id": "snack", "label": "零食",
+      "variants": [
+        { "id": "chips", "label": "薯片", "color": "#f2994a", "ink": "#b5682a",
+          "parts": [
+            { "x": 0, "y": 0, "w": 36, "h": 48, "rot": 0, "rad": 6 },
+            { "x": 0, "y": -26, "w": 30, "h": 8, "rot": 0, "rad": 3 }
+          ] },
+        { "id": "cookie", "label": "饼干", "color": "#d9a86c", "ink": "#9c7440",
+          "parts": [
+            { "x": 0, "y": 0, "w": 42, "h": 42, "rot": 0, "rad": 21 },
+            { "x": -8, "y": -6, "w": 8, "h": 8, "rot": 0, "rad": 4 },
+            { "x": 9, "y": 5, "w": 7, "h": 7, "rot": 0, "rad": 3 }
+          ] },
+        { "id": "candy", "label": "糖果", "color": "#e86a8a", "ink": "#b03f5e",
+          "parts": [
+            { "x": 0, "y": 0, "w": 30, "h": 26, "rot": 0, "rad": 13 },
+            { "x": -20, "y": 0, "w": 12, "h": 14, "rot": 0, "rad": 4 },
+            { "x": 20, "y": 0, "w": 12, "h": 14, "rot": 0, "rad": 4 }
+          ] },
+        { "id": "nut", "label": "坚果", "color": "#b98a5a", "ink": "#86603a",
+          "parts": [
+            { "x": 0, "y": 0, "w": 34, "h": 30, "rot": 0, "rad": 14 },
+            { "x": 0, "y": -14, "w": 18, "h": 8, "rot": 0, "rad": 3 }
+          ] }
+      ]
+    },
+    {
+      "id": "stationery", "label": "文具",
+      "variants": [
+        { "id": "pen", "label": "笔", "color": "#4f7fd1", "ink": "#31589b",
+          "parts": [
+            { "x": 0, "y": 0, "w": 10, "h": 54, "rot": 0, "rad": 5 },
+            { "x": 0, "y": 30, "w": 6, "h": 10, "rot": 0, "rad": 3 }
+          ] },
+        { "id": "notebook", "label": "本子", "color": "#f0d9a8", "ink": "#b69760",
+          "parts": [
+            { "x": 0, "y": 0, "w": 38, "h": 46, "rot": 0, "rad": 5 },
+            { "x": -19, "y": 0, "w": 6, "h": 46, "rot": 0, "rad": 3 }
+          ] },
+        { "id": "eraser", "label": "橡皮", "color": "#f2b6c6", "ink": "#bd7f93",
+          "parts": [ { "x": 0, "y": 0, "w": 26, "h": 18, "rot": 0, "rad": 5 } ] },
+        { "id": "ruler", "label": "尺子", "color": "#a8d8e8", "ink": "#6fa3b6",
+          "parts": [
+            { "x": 0, "y": 0, "w": 54, "h": 14, "rot": 0, "rad": 3 },
+            { "x": 12, "y": 0, "w": 6, "h": 10, "rot": 0, "rad": 1 }
+          ] }
+      ]
+    },
+    {
+      "id": "cosmetic", "label": "妆品",
+      "variants": [
+        { "id": "lipstick", "label": "口红", "color": "#d94f6a", "ink": "#a52f47",
+          "parts": [
+            { "x": 0, "y": 8, "w": 18, "h": 30, "rot": 0, "rad": 4 },
+            { "x": 0, "y": -12, "w": 14, "h": 14, "rot": 0, "rad": 3 }
+          ] },
+        { "id": "cream", "label": "面霜", "color": "#f2e3f0", "ink": "#b49bb0",
+          "parts": [
+            { "x": 0, "y": 4, "w": 36, "h": 24, "rot": 0, "rad": 8 },
+            { "x": 0, "y": -14, "w": 30, "h": 10, "rot": 0, "rad": 5 }
+          ] },
+        { "id": "brush", "label": "刷子", "color": "#c9a0dc", "ink": "#8f6aa3",
+          "parts": [
+            { "x": 0, "y": 14, "w": 10, "h": 30, "rot": 0, "rad": 5 },
+            { "x": 0, "y": -10, "w": 18, "h": 16, "rot": 0, "rad": 8 }
+          ] },
+        { "id": "perfume", "label": "香水", "color": "#f0c7a0", "ink": "#b98a5e",
+          "parts": [
+            { "x": 0, "y": 6, "w": 28, "h": 32, "rot": 0, "rad": 8 },
+            { "x": 0, "y": -18, "w": 12, "h": 12, "rot": 0, "rad": 3 }
+          ] }
+      ]
+    },
+    {
+      "id": "tool", "label": "工具",
+      "variants": [
+        { "id": "screwdriver", "label": "螺丝刀", "color": "#e0b13c", "ink": "#a67d1f",
+          "parts": [
+            { "x": 0, "y": 12, "w": 14, "h": 34, "rot": 0, "rad": 6 },
+            { "x": 0, "y": -14, "w": 6, "h": 22, "rot": 0, "rad": 2 }
+          ] },
+        { "id": "hammer", "label": "锤子", "color": "#9aa3ad", "ink": "#6c757f",
+          "parts": [
+            { "x": 0, "y": 16, "w": 10, "h": 34, "rot": 0, "rad": 4 },
+            { "x": 0, "y": -8, "w": 34, "h": 16, "rot": 0, "rad": 5 }
+          ] },
+        { "id": "pliers", "label": "钳子", "color": "#8f6f5a", "ink": "#614a3b",
+          "parts": [
+            { "x": -7, "y": 8, "w": 10, "h": 34, "rot": 0.18, "rad": 4 },
+            { "x": 7, "y": 8, "w": 10, "h": 34, "rot": -0.18, "rad": 4 },
+            { "x": 0, "y": -16, "w": 20, "h": 14, "rot": 0, "rad": 5 },
+            { "x": 0, "y": 4, "w": 16, "h": 18, "rot": 0, "rad": 6 }
+          ] },
+        { "id": "tape", "label": "卷尺", "color": "#f0c14b", "ink": "#b08a1e",
+          "parts": [
+            { "x": 0, "y": 0, "w": 34, "h": 34, "rot": 0, "rad": 17 },
+            { "x": 20, "y": 8, "w": 14, "h": 8, "rot": 0, "rad": 3 }
+          ] }
+      ]
+    }
+  ]
+}

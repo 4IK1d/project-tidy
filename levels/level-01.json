@@ -1,0 +1,237 @@
+{
+  "id": "lv-20261212",
+  "seed": 20261212,
+  "name": "混乱的地下室",
+  "rules": {
+    "tray": false,
+    "traySize": 7,
+    "junkTypes": []
+  },
+  "types": [
+    {
+      "type": "fabric",
+      "count": 3
+    },
+    {
+      "type": "tableware",
+      "count": 3
+    },
+    {
+      "type": "fruit",
+      "count": 3
+    },
+    {
+      "type": "stationery",
+      "count": 3
+    },
+    {
+      "type": "tool",
+      "count": 3
+    },
+    {
+      "type": "snack",
+      "count": 3
+    }
+  ],
+  "boxes": [
+    {
+      "type": "snack"
+    },
+    {
+      "type": "fruit"
+    },
+    {
+      "type": "fabric"
+    }
+  ],
+  "items": [
+    {
+      "id": 0,
+      "type": "fruit",
+      "variant": 0,
+      "x": 127,
+      "y": 591.2,
+      "angle": 0.093,
+      "scale": 0.632,
+      "layer": 0
+    },
+    {
+      "id": 1,
+      "type": "tableware",
+      "variant": 0,
+      "x": 282.3,
+      "y": 624.4,
+      "angle": 0.205,
+      "scale": 0.869,
+      "layer": 1
+    },
+    {
+      "id": 2,
+      "type": "snack",
+      "variant": 1,
+      "x": 292.7,
+      "y": 607.3,
+      "angle": 0.221,
+      "scale": 0.749,
+      "layer": 2
+    },
+    {
+      "id": 3,
+      "type": "tableware",
+      "variant": 1,
+      "x": 107.2,
+      "y": 606.7,
+      "angle": 0.187,
+      "scale": 1.374,
+      "layer": 3
+    },
+    {
+      "id": 4,
+      "type": "fruit",
+      "variant": 2,
+      "x": 140.4,
+      "y": 410.6,
+      "angle": 0.222,
+      "scale": 0.812,
+      "layer": 4
+    },
+    {
+      "id": 5,
+      "type": "fabric",
+      "variant": 0,
+      "x": 261.6,
+      "y": 454.8,
+      "angle": -0.14,
+      "scale": 0.749,
+      "layer": 5
+    },
+    {
+      "id": 6,
+      "type": "stationery",
+      "variant": 1,
+      "x": 212.7,
+      "y": 498.4,
+      "angle": 0.139,
+      "scale": 1.099,
+      "layer": 6
+    },
+    {
+      "id": 7,
+      "type": "fabric",
+      "variant": 3,
+      "x": 120.5,
+      "y": 542.7,
+      "angle": -0.006,
+      "scale": 0.83,
+      "layer": 7
+    },
+    {
+      "id": 8,
+      "type": "tableware",
+      "variant": 0,
+      "x": 239.2,
+      "y": 691.2,
+      "angle": -0.171,
+      "scale": 0.771,
+      "layer": 8
+    },
+    {
+      "id": 9,
+      "type": "snack",
+      "variant": 0,
+      "x": 176.1,
+      "y": 590.7,
+      "angle": -0.473,
+      "scale": 1.17,
+      "layer": 9
+    },
+    {
+      "id": 10,
+      "type": "snack",
+      "variant": 3,
+      "x": 257.5,
+      "y": 582.2,
+      "angle": -0.346,
+      "scale": 1.089,
+      "layer": 10
+    },
+    {
+      "id": 11,
+      "type": "tool",
+      "variant": 0,
+      "x": 244.8,
+      "y": 662.6,
+      "angle": 0.282,
+      "scale": 1.22,
+      "layer": 11
+    },
+    {
+      "id": 12,
+      "type": "fruit",
+      "variant": 0,
+      "x": 144.1,
+      "y": 479.4,
+      "angle": -0.211,
+      "scale": 1.314,
+      "layer": 12
+    },
+    {
+      "id": 13,
+      "type": "fabric",
+      "variant": 1,
+      "x": 236.7,
+      "y": 534.3,
+      "angle": -0.25,
+      "scale": 0.997,
+      "layer": 13
+    },
+    {
+      "id": 14,
+      "type": "stationery",
+      "variant": 3,
+      "x": 219.3,
+      "y": 425.8,
+      "angle": 0.443,
+      "scale": 0.624,
+      "layer": 14
+    },
+    {
+      "id": 15,
+      "type": "stationery",
+      "variant": 1,
+      "x": 156,
+      "y": 403.9,
+      "angle": -0.466,
+      "scale": 0.819,
+      "layer": 15
+    },
+    {
+      "id": 16,
+      "type": "tool",
+      "variant": 3,
+      "x": 287.2,
+      "y": 520.4,
+      "angle": 0.304,
+      "scale": 1.304,
+      "layer": 16
+    },
+    {
+      "id": 17,
+      "type": "tool",
+      "variant": 3,
+      "x": 106.7,
+      "y": 565.7,
+      "angle": 0.082,
+      "scale": 0.843,
+      "layer": 17
+    }
+  ],
+  "meta": {
+    "total": 18,
+    "typeCount": 6,
+    "junkCount": 0,
+    "perType": 3,
+    "boxCount": 3,
+    "tray": false
+  }
+}

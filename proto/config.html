@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>素材库配置器 · project-tidy</title>
+<style>
+  :root{--paper:#f4e6cf;--ink:#3d2f22;--line:#d8c7a8;--accent:#c9853f}
+  *{box-sizing:border-box}
+  body{margin:0;background:#2a1d14;color:#f3e9dc;font:13px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  header{display:flex;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(243,233,220,.15);flex-wrap:wrap}
+  header h1{font-size:14px;margin:0 12px 0 0;font-weight:600}
+  button,input,select{font:inherit;color:inherit;background:rgba(48,32,22,.9);border:1px solid rgba(243,233,220,.2);border-radius:8px;padding:6px 10px}
+  button{cursor:pointer}
+  button.primary{background:var(--accent);border-color:#e0a45e;color:#2a1d14;font-weight:600}
+  main{display:grid;grid-template-columns:300px 1fr 300px;gap:0;height:calc(100vh - 52px)}
+  .col{overflow:auto;border-right:1px solid rgba(243,233,220,.12);padding:12px}
+  .col:last-child{border-right:none}
+  .type{margin-bottom:14px}
+  .type h2{font-size:12px;margin:0 0 6px;color:#c9b48a;text-transform:none;letter-spacing:.5px}
+  .row{display:flex;gap:6px;align-items:center;margin:4px 0;padding:4px;border-radius:8px}
+  .row.active{background:rgba(201,133,63,.22)}
+  .row canvas{border-radius:6px;background:rgba(255,255,255,.06)}
+  .row .nm{flex:1;cursor:pointer}
+  .row .nm small{display:block;color:#a89680;font-size:11px}
+  .field{display:flex;gap:8px;align-items:center;margin:8px 0}
+  .field label{width:78px;color:#c9b48a}
+  .field input[type=text],.field input[type=number]{flex:1;min-width:0}
+  .field input[type=color]{padding:0;width:40px;height:28px;border-radius:6px}
+  .part{border:1px solid rgba(243,233,220,.15);border-radius:8px;padding:8px;margin:8px 0}
+  .part .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+  .part .grid label{font-size:11px;color:#a89680}
+  #preview{width:100%;height:100%;background:var(--paper);border-radius:10px}
+  .hint{color:#a89680;font-size:11px;margin:6px 0}
+  .err{color:#ff9b7a}
+  footer{padding:8px 16px;border-top:1px solid rgba(243,233,220,.15);display:flex;gap:8px;align-items:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>素材库配置器</h1>
+  <span class="hint" id="packName">—</span>
+  <button id="btnImport">导入 JSON</button>
+  <input type="file" id="fileInput" accept="application/json" hidden />
+  <button id="btnExport">导出 JSON</button>
+  <button id="btnReset">恢复默认</button>
+  <button class="primary" id="btnApply">应用到游戏</button>
+  <span class="hint" id="status"></span>
+</header>
+
+<main>
+  <div class="col" id="types"></div>
+  <div class="col"><canvas id="preview"></canvas></div>
+  <div class="col" id="editor"></div>
+</main>
+
+<footer>
+  <span class="hint">改动即时预览；「应用到游戏」把当前包写进 localStorage，游戏页优先读它。</span>
+</footer>
+
+<script src="engine/assets.js"></script>
+<script src="engine/levels.js"></script>
+<script src="engine/render.js"></script>
+<script>
+const TYPE_COLORS = ['#8fc93a', '#4a9bd1', '#efe8d6', '#e2674f', '#9a7fc2'];
+
+let PACK = null;
+let sel = { type: 0, variant: 0 };
+const previewCv = document.getElementById('preview');
+const pctx = previewCv.getContext('2d');
+
+function status(msg, isErr) {
+  const el = document.getElementById('status');
+  el.textContent = msg || '';
+  el.className = 'hint' + (isErr ? ' err' : '');
+  if (msg) setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 2600);
+}
+
+async function boot() {
+  const saved = localStorage.getItem('tidy.pack');
+  if (saved) {
+    try { PACK = AssetPack.fromJSON(JSON.parse(saved)); status('已载入本地素材包'); }
+    catch (e) { PACK = await AssetPack.load('assets.default.json'); status('本地包损坏，已回退默认'); }
+  } else {
+    PACK = await AssetPack.load('assets.default.json');
+  }
+  document.getElementById('packName').textContent = PACK.name + ' · ' + PACK.types.length + ' 类';
+  renderTypes();
+  renderEditor();
+  drawPreview();
+  resizePreview();
+}
+
+/* ---------------------------------------------------------- 左侧：款式列表 */
+function renderTypes() {
+  const host = document.getElementById('types');
+  host.innerHTML = '';
+  PACK.types.forEach((t, ti) => {
+    const box = document.createElement('div');
+    box.className = 'type';
+    const h = document.createElement('h2');
+    h.textContent = t.label + ' · ' + t.variants.length + ' 款';
+    box.appendChild(h);
+
+    t.variants.forEach((v, vi) => {
+      const row = document.createElement('div');
+      row.className = 'row' + (sel.type === ti && sel.variant === vi ? ' active' : '');
+      const c = document.createElement('canvas');
+      c.width = 44; c.height = 44;
+      const cc = c.getContext('2d');
+      cc.clearRect(0, 0, 44, 44);
+      AssetRender.drawThumb(cc, v, 22, 22, 34, { lineWidth: 2 });
+      const nm = document.createElement('div');
+      nm.className = 'nm';
+      nm.innerHTML = v.label + '<small>' + v.id + '</small>';
+      nm.onclick = () => { sel = { type: ti, variant: vi }; renderTypes(); renderEditor(); drawPreview(); };
+      row.appendChild(c); row.appendChild(nm);
+      box.appendChild(row);
+    });
+
+    const add = document.createElement('button');
+    add.textContent = '+ 新增款式';
+    add.onclick = () => {
+      const base = AssetPack.clone(t.variants[0]);
+      base.id = t.id + '-' + (t.variants.length + 1);
+      base.label = '新款式';
+      base.color = TYPE_COLORS[(t.variants.length + 1) % TYPE_COLORS.length];
+      t.variants.push(base);
+      sel = { type: ti, variant: t.variants.length - 1 };
+      renderTypes(); renderEditor(); drawPreview();
+      status('已新增款式，记得导出');
+    };
+    box.appendChild(add);
+    host.appendChild(box);
+  });
+}
+
+/* ------------------------------------------------------------ 右侧：属性编辑 */
+function currentType() { return PACK.types[sel.type]; }
+function currentVariant() { const t = currentType(); return t ? t.variants[sel.variant] : null; }
+
+function field(label, input) {
+  const d = document.createElement('div');
+  d.className = 'field';
+  const l = document.createElement('label');
+  l.textContent = label;
+  d.appendChild(l); d.appendChild(input);
+  return d;
+}
+
+function renderEditor() {
+  const host = document.getElementById('editor');
+  host.innerHTML = '';
+  const t = currentType(), v = currentVariant();
+  if (!t || !v) return;
+
+  const mk = (tag, attrs) => {
+    const el = document.createElement(tag);
+    Object.assign(el, attrs || {});
+    return el;
+  };
+  const txt = (label, key, onChange) => {
+    const i = mk('input', { type: 'text', value: v[key] });
+    i.oninput = () => { v[key] = i.value; onChange && onChange(); };
+    return field(label, i);
+  };
+  const num = (label, obj, key, min, max, step) => {
+    const i = mk('input', { type: 'number', value: obj[key], min: min, max: max, step: step || 1 });
+    i.oninput = () => { obj[key] = Number(i.value); drawPreview(); };
+    return field(label, i);
+  };
+  const color = (label, key) => {
+    const i = mk('input', { type: 'color', value: v[key] });
+    i.oninput = () => { v[key] = i.value; renderTypes(); drawPreview(); };
+    return field(label, i);
+  };
+
+  host.appendChild(txt('名称', 'label', renderTypes));
+  host.appendChild(txt('ID', 'id'));
+  host.appendChild(color('主色', 'color'));
+  host.appendChild(color('描边', 'ink'));
+
+  const partHost = document.createElement('div');
+  v.parts.forEach((p, pi) => {
+    const box = document.createElement('div');
+    box.className = 'part';
+    const title = document.createElement('div');
+    title.className = 'hint';
+    title.textContent = '部件 ' + (pi + 1);
+    box.appendChild(title);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    [['x', -100, 100], ['y', -100, 100], ['w', 4, 120], ['h', 4, 120], ['rot', -3.14, 3.14], ['rad', 0, 60]].forEach(([k, mn, mx]) => {
+      const wrap = document.createElement('div');
+      const l = document.createElement('label'); l.textContent = k;
+      const i = mk('input', { type: 'number', value: p[k], min: mn, max: mx, step: k === 'rot' ? 0.05 : 1 });
+      i.style.width = '100%';
+      i.oninput = () => { p[k] = Number(i.value); drawPreview(); };
+      wrap.appendChild(l); wrap.appendChild(i);
+      grid.appendChild(wrap);
+    });
+    box.appendChild(grid);
+    const del = document.createElement('button');
+    del.textContent = '删除部件';
+    del.onclick = () => { v.parts.splice(pi, 1); renderEditor(); drawPreview(); };
+    box.appendChild(del);
+    partHost.appendChild(box);
+  });
+  host.appendChild(partHost);
+
+  const addPart = document.createElement('button');
+  addPart.textContent = '+ 新增部件';
+  addPart.onclick = () => {
+    v.parts.push({ x: 0, y: 0, w: 26, h: 26, rot: 0, rad: 8 });
+    renderEditor(); drawPreview();
+  };
+  host.appendChild(addPart);
+
+  const dup = document.createElement('button');
+  dup.textContent = '复制该款式';
+  dup.onclick = () => {
+    const c = AssetPack.clone(v);
+    c.id = v.id + '-copy';
+    c.label = v.label + ' 副本';
+    t.variants.push(c);
+    sel.variant = t.variants.length - 1;
+    renderTypes(); renderEditor(); drawPreview();
+  };
+  host.appendChild(dup);
+
+  const delV = document.createElement('button');
+  delV.textContent = '删除该款式';
+  delV.style.marginLeft = '6px';
+  delV.onclick = () => {
+    if (t.variants.length <= 1) { status('每类至少保留 1 款', true); return; }
+    t.variants.splice(sel.variant, 1);
+    sel.variant = Math.max(0, sel.variant - 1);
+    renderTypes(); renderEditor(); drawPreview();
+  };
+  host.appendChild(delV);
+}
+
+/* ------------------------------------------------------------- 中间：预览 */
+function resizePreview() {
+  const c = previewCv;
+  const rect = c.getBoundingClientRect();
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  c.width = Math.round(rect.width * dpr);
+  c.height = Math.round(rect.height * dpr);
+  pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawPreview();
+}
+
+function drawPreview() {
+  const rect = previewCv.getBoundingClientRect();
+  const w = rect.width || 420, h = rect.height || 640;
+  pctx.setTransform(1, 0, 0, 1, 0, 0);
+  pctx.clearRect(0, 0, previewCv.width, previewCv.height);
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  pctx.fillStyle = PACK.theme.floorTop;
+  pctx.fillRect(0, 0, w, h);
+
+  // 用当前素材包生成一小堆，验证「配置出来的东西堆在一起是什么样」
+  const lv = LevelGen.generate({
+    seed: 99, perType: 5,
+    pile: { x: 10, y: 40, w: w - 20, h: h - 80 },
+    scale: [0.7, 1.2], maxCover: 3,
+  }, PACK);
+
+  const scaleFit = 1;
+  for (const it of lv.items) {
+    const v = AssetPack.variantOf(PACK, it.type, it.variant);
+    AssetRender.drawVariant(pctx, v, it.x * scaleFit, it.y * scaleFit, it.scale, it.angle, {});
+  }
+
+  pctx.fillStyle = 'rgba(61,47,34,.55)';
+  pctx.font = '12px sans-serif';
+  pctx.fillText('预览：用当前素材包生成的 ' + lv.items.length + ' 件堆', 12, 22);
+}
+
+/* ------------------------------------------------------------------ 导入导出 */
+document.getElementById('btnExport').onclick = () => {
+  const blob = new Blob([JSON.stringify(PACK, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'assets.custom.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  status('已导出 assets.custom.json');
+};
+
+document.getElementById('btnImport').onclick = () => document.getElementById('fileInput').click();
+document.getElementById('fileInput').onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    PACK = AssetPack.fromJSON(JSON.parse(await f.text()));
+    sel = { type: 0, variant: 0 };
+    renderTypes(); renderEditor(); drawPreview();
+    status('已导入 ' + f.name);
+  } catch (err) { status('导入失败：' + err.message, true); }
+};
+
+document.getElementById('btnReset').onclick = async () => {
+  localStorage.removeItem('tidy.pack');
+  PACK = await AssetPack.load('assets.default.json');
+  sel = { type: 0, variant: 0 };
+  renderTypes(); renderEditor(); drawPreview();
+  status('已恢复默认素材包');
+};
+
+document.getElementById('btnApply').onclick = () => {
+  const v = AssetPack.validate(PACK);
+  if (!v.ok) { status('校验失败：' + v.errors[0], true); return; }
+  localStorage.setItem('tidy.pack', JSON.stringify(PACK));
+  status('已应用到游戏（刷新游戏页生效）');
+};
+
+addEventListener('resize', resizePreview);
+boot();
+</script>
+</body>
+</html>

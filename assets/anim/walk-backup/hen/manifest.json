@@ -1,0 +1,12 @@
+{
+  "kind": "hen",
+  "label": "母鸡",
+  "frames": [
+    "hen-walk-1.png",
+    "hen-walk-2.png",
+    "hen-walk-3.png",
+    "hen-walk-4.png"
+  ],
+  "fps": 8,
+  "note": "4 帧对角步态，由 minimax-h3-image 逐帧生成后抠绿规整"
+}

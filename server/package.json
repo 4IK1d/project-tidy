@@ -1,0 +1,13 @@
+{
+  "name": "tidy-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "project-tidy 的云托管最小服务：每日种子 + 成绩上报 + 排行榜",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

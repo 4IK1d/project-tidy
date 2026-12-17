@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>风格板 · 羊圈</title>
+<style>
+  html, body { margin: 0; background: #14100c; }
+  canvas { display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script>
+/* ============================================================================
+ * 风格板：同一只羊，四种材质方向。
+ * 都是程序化模拟，不是最终稿——用来选方向，不是选成品。
+ * ========================================================================== */
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const W = 900, CARD = 450, H = 1020;
+const DPR = 2;
+cv.width = W * DPR; cv.height = H * DPR;
+cv.style.width = W + 'px'; cv.style.height = H + 'px';
+ctx.scale(DPR, DPR);
+
+const PUFFS = [
+  [0, 0, 0.34], [-0.26, 0.03, 0.26], [0.26, 0.02, 0.27],
+  [-0.14, -0.16, 0.25], [0.13, -0.17, 0.24], [0, 0.14, 0.24],
+  [-0.34, -0.10, 0.17], [0.34, -0.09, 0.17],
+];
+
+/* ---------------------------------------------------------------- 几何 */
+function sheepGeom(s) {
+  return {
+    s,
+    legs: [-0.20, -0.05, 0.12, 0.26].map((dx) => ({
+      x: dx * s - s * 0.04, y: s * 0.14, w: s * 0.08, h: s * 0.18,
+    })),
+    puffs: PUFFS.map(([dx, dy, r]) => ({ x: dx * s, y: dy * s - s * 0.18, r: r * s })),
+    head: { x: s * 0.42, y: -s * 0.26, rx: s * 0.17, ry: s * 0.14 },
+    ears: [
+      { x: s * 0.36, y: -s * 0.33, rx: s * 0.10, ry: s * 0.055, rot: -0.5 },
+      { x: s * 0.48, y: -s * 0.36, rx: s * 0.10, ry: s * 0.055, rot: 0.35 },
+    ],
+  };
+}
+
+function eyes(s) {
+  ctx.fillStyle = '#fff';
+  for (const dx of [-0.05, 0.05]) {
+    ctx.beginPath(); ctx.arc(dx * s + s * 0.42, -s * 0.28, s * 0.035, 0, 7); ctx.fill();
+  }
+  ctx.fillStyle = '#1a1410';
+  for (const dx of [-0.045, 0.055]) {
+    ctx.beginPath(); ctx.arc(dx * s + s * 0.42, -s * 0.28, s * 0.017, 0, 7); ctx.fill();
+  }
+}
+
+/* ------------------------------------------------------- 1. 扁平描边 */
+function paintFlat(s) {
+  const g = sheepGeom(s);
+  ctx.fillStyle = '#3a2d22';
+  for (const l of g.legs) ctx.fillRect(l.x, l.y, l.w, l.h);
+
+  ctx.strokeStyle = '#3f3a33';
+  ctx.lineWidth = s * 0.055;
+  ctx.lineJoin = 'round';
+  for (const p of g.puffs) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.stroke(); }
+  ctx.fillStyle = '#f6f1e6';
+  for (const p of g.puffs) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+
+  for (const e of g.ears) { ctx.fillStyle = '#2f2620'; ctx.beginPath(); ctx.ellipse(e.x, e.y, e.rx, e.ry, e.rot, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#463830';
+  ctx.beginPath(); ctx.ellipse(g.head.x, g.head.y, g.head.rx, g.head.ry, 0, 0, 7); ctx.fill();
+  eyes(s);
+  ctx.strokeStyle = '#d1544c'; ctx.lineWidth = s * 0.07;
+  ctx.beginPath(); ctx.arc(s * 0.30, -s * 0.17, s * 0.13, -1.2, 1.5); ctx.stroke();
+}
+
+/* --------------------------------------------------------- 2. 柔和 CG */
+function paintCG(s) {
+  const g = sheepGeom(s);
+  // 接触阴影
+  ctx.fillStyle = 'rgba(0,0,0,.22)';
+  ctx.beginPath(); ctx.ellipse(0, s * 0.42, s * 0.55, s * 0.13, 0, 0, 7); ctx.fill();
+
+  ctx.fillStyle = '#5b4636';
+  for (const l of g.legs) { ctx.beginPath(); ctx.roundRect(l.x, l.y, l.w, l.h, l.w / 2); ctx.fill(); }
+
+  for (const [i, p] of g.puffs.entries()) {
+    const grad = ctx.createRadialGradient(
+      p.x - p.r * 0.35, p.y - p.r * 0.45, p.r * 0.1,
+      p.x, p.y, p.r * 1.05);
+    grad.addColorStop(0, i % 2 ? '#fffdf8' : '#ffffff');
+    grad.addColorStop(0.55, '#f0e6d6');
+    grad.addColorStop(1, '#c9b9a2');
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+  }
+  // 顶部高光
+  ctx.fillStyle = 'rgba(255,255,255,.55)';
+  ctx.beginPath(); ctx.ellipse(-s * 0.06, -s * 0.42, s * 0.20, s * 0.09, -0.3, 0, 7); ctx.fill();
+
+  for (const e of g.ears) {
+    const eg = ctx.createRadialGradient(e.x, e.y - e.ry, 1, e.x, e.y, e.rx);
+    eg.addColorStop(0, '#6b5442'); eg.addColorStop(1, '#3a2c22');
+    ctx.fillStyle = eg;
+    ctx.beginPath(); ctx.ellipse(e.x, e.y, e.rx, e.ry, e.rot, 0, 7); ctx.fill();
+  }
+  const hg = ctx.createRadialGradient(g.head.x - s * 0.05, g.head.y - s * 0.06, s * 0.02,
+    g.head.x, g.head.y, g.head.rx * 1.1);
+  hg.addColorStop(0, '#7a6250'); hg.addColorStop(1, '#33261d');
+  ctx.fillStyle = hg;
+  ctx.beginPath(); ctx.ellipse(g.head.x, g.head.y, g.head.rx, g.head.ry, 0, 0, 7); ctx.fill();
+
+  // 鼻子与嘴
+  ctx.fillStyle = '#1c1510';
+  ctx.beginPath(); ctx.ellipse(g.head.x + s * 0.06, g.head.y + s * 0.07, s * 0.055, s * 0.035, 0.2, 0, 7); ctx.fill();
+  eyes(s);
+
+  ctx.strokeStyle = '#d1544c'; ctx.lineWidth = s * 0.055; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(s * 0.30, -s * 0.17, s * 0.13, -1.2, 1.5); ctx.stroke();
+}
+
+/* ------------------------------------------------------- 3. 绘本手绘 */
+function jitterPath(pts, amp) {
+  ctx.beginPath();
+  pts.forEach((p, i) => {
+    const jx = (Math.random() - 0.5) * amp, jy = (Math.random() - 0.5) * amp;
+    i ? ctx.lineTo(p[0] + jx, p[1] + jy) : ctx.moveTo(p[0] + jx, p[1] + jy);
+  });
+  ctx.closePath();
+}
+
+function paintStorybook(s) {
+  const g = sheepGeom(s);
+  // 纸纹
+  ctx.save();
+  ctx.globalAlpha = 0.10;
+  for (let i = 0; i < 220; i++) {
+    const x = (Math.random() - 0.5) * s * 2.2, y = (Math.random() - 0.5) * s * 1.9;
+    ctx.fillStyle = Math.random() < 0.5 ? '#7a5c3a' : '#ffffff';
+    ctx.fillRect(x, y, 1.4, 1.4);
+  }
+  ctx.restore();
+
+  ctx.fillStyle = '#4a3a2c';
+  for (const l of g.legs) ctx.fillRect(l.x, l.y, l.w, l.h);
+
+  // 先画所有抖动描边，再用不透明的羊毛色盖掉内部的线，
+  // 这样留下的是一圈手绘的外轮廓，而不是一堆圆圈。
+  ctx.strokeStyle = '#5a4632';
+  ctx.lineWidth = s * 0.022;
+  ctx.lineJoin = 'round';
+  for (const p of g.puffs) {
+    const pts = [];
+    for (let a = 0; a < Math.PI * 2; a += 0.4) {
+      const j = 1 + (Math.random() - 0.5) * 0.03;
+      pts.push([p.x + Math.cos(a) * p.r * 1.02 * j, p.y + Math.sin(a) * p.r * 1.02 * j]);
+    }
+    jitterPath(pts, s * 0.012);
+    ctx.stroke();
+  }
+
+  for (const p of g.puffs) {
+    ctx.fillStyle = '#efe6d4';
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.995, 0, 7); ctx.fill();
+  }
+  // 水彩晕染
+  ctx.fillStyle = 'rgba(206,186,152,.28)';
+  ctx.beginPath(); ctx.arc(-s * 0.16, s * 0.02, s * 0.34, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.35)';
+  ctx.beginPath(); ctx.arc(-s * 0.2, -s * 0.3, s * 0.2, 0, 7); ctx.fill();
+
+  for (const e of g.ears) {
+    ctx.fillStyle = '#6b5442';
+    ctx.beginPath(); ctx.ellipse(e.x, e.y, e.rx, e.ry, e.rot, 0, 7); ctx.fill();
+  }
+  ctx.fillStyle = '#5a4433';
+  ctx.beginPath(); ctx.ellipse(g.head.x, g.head.y, g.head.rx, g.head.ry, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#33261c'; ctx.lineWidth = s * 0.018;
+  ctx.beginPath(); ctx.ellipse(g.head.x, g.head.y, g.head.rx, g.head.ry, 0, 0, 7); ctx.stroke();
+
+  eyes(s);
+  ctx.strokeStyle = '#c2564c'; ctx.lineWidth = s * 0.05; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(s * 0.30, -s * 0.17, s * 0.13, -1.2, 1.5); ctx.stroke();
+}
+
+/* ------------------------------------------------------- 4. 粘土定格 */
+function paintClay(s) {
+  const g = sheepGeom(s);
+  ctx.fillStyle = 'rgba(0,0,0,.26)';
+  ctx.beginPath(); ctx.ellipse(s * 0.05, s * 0.40, s * 0.52, s * 0.12, 0, 0, 7); ctx.fill();
+
+  ctx.fillStyle = '#4a3a2c';
+  for (const l of g.legs) ctx.fillRect(l.x, l.y, l.w, l.h);
+
+  // 哑光羊毛：底色 + 噪点 + 指腹纹
+  for (const p of g.puffs) {
+    const grad = ctx.createRadialGradient(p.x - p.r * 0.3, p.y - p.r * 0.4, p.r * 0.15,
+      p.x, p.y, p.r);
+    grad.addColorStop(0, '#f2ead9');
+    grad.addColorStop(0.7, '#ddd0b8');
+    grad.addColorStop(1, '#b9a98d');
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+  }
+
+  ctx.save();
+  ctx.globalAlpha = 0.16;
+  for (let i = 0; i < 260; i++) {
+    const a = Math.random() * Math.PI * 2, r = Math.random() * s * 0.45;
+    ctx.fillStyle = Math.random() < 0.5 ? '#7a6446' : '#fffaf0';
+    ctx.beginPath();
+    ctx.arc(Math.cos(a) * r, Math.sin(a) * r - s * 0.18, 1.6, 0, 7);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // 指腹纹
+  ctx.strokeStyle = 'rgba(140,118,88,.35)';
+  ctx.lineWidth = 1.2;
+  for (let i = 0; i < 3; i++) {
+    ctx.beginPath();
+    ctx.arc(-s * 0.1 + i * s * 0.06, -s * 0.24, s * (0.16 + i * 0.03), 0.4, 2.2);
+    ctx.stroke();
+  }
+
+  for (const e of g.ears) {
+    ctx.fillStyle = '#5a4636';
+    ctx.beginPath(); ctx.ellipse(e.x, e.y, e.rx, e.ry, e.rot, 0, 7); ctx.fill();
+  }
+  const hg = ctx.createRadialGradient(g.head.x - s * 0.04, g.head.y - s * 0.05, s * 0.02,
+    g.head.x, g.head.y, g.head.rx);
+  hg.addColorStop(0, '#7d6350'); hg.addColorStop(1, '#3b2c22');
+  ctx.fillStyle = hg;
+  ctx.beginPath(); ctx.ellipse(g.head.x, g.head.y, g.head.rx, g.head.ry, 0, 0, 7); ctx.fill();
+
+  ctx.fillStyle = '#1c1510';
+  ctx.beginPath(); ctx.ellipse(g.head.x + s * 0.07, g.head.y + s * 0.06, s * 0.05, s * 0.032, 0.2, 0, 7); ctx.fill();
+  eyes(s);
+
+  ctx.strokeStyle = '#c2564c'; ctx.lineWidth = s * 0.06; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(s * 0.30, -s * 0.17, s * 0.13, -1.2, 1.5); ctx.stroke();
+}
+
+/* ---------------------------------------------------------------- 排版 */
+const CARDS = [
+  { title: '扁平描边', tag: '现状 · 卡通图标', ref: '参考：《羊了个羊》本体、Alba: A Wildlife Adventure',
+    note: '纯色平涂 + 深色描边，零光照。便宜、可程序化、10 个类型换色即可。', paint: paintFlat, bg: '#2f6b4f' },
+  { title: '柔和 CG', tag: '软塑料 · 主流休闲', ref: '参考：《动物森友会》《蛋仔派对》《Fall Guys》',
+    note: '径向渐变、边缘光、接触阴影。最"像商业产品"，也最贵：每只羊要一张渲染图。', paint: paintCG, bg: '#2b3f5c' },
+  { title: '绘本手绘', tag: '水彩 · 温度', ref: '参考：《Gris》的水彩层次、绘本《猜猜我有多爱你》',
+    note: '抖动描边 + 纸纹 + 低饱和。适合走"治愈"卖点，和羊圈、干草堆很搭。', paint: paintStorybook, bg: '#4a3b2c' },
+  { title: '粘土定格', tag: '哑光 · 手工感', ref: '参考：Aardman《小羊肖恩》定格动画',
+    note: '哑光渐层 + 指纹噪点。和"羊"这个题材天然契合，但要真素材才做得出来。', paint: paintClay, bg: '#3f2f22' },
+];
+
+for (let i = 0; i < CARDS.length; i++) {
+  const c = CARDS[i];
+  const cx = (i % 2) * CARD;
+  const cy = Math.floor(i / 2) * 510;
+
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // 卡面
+  ctx.fillStyle = c.bg;
+  ctx.fillRect(0, 0, CARD, 510);
+
+  // 顶光
+  const g = ctx.createRadialGradient(CARD / 2, 150, 20, CARD / 2, 150, 320);
+  g.addColorStop(0, 'rgba(255,240,210,.22)');
+  g.addColorStop(1, 'rgba(255,240,210,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, CARD, 510);
+
+  // 羊
+  ctx.save();
+  ctx.translate(CARD / 2, 250);
+  c.paint(118);
+  ctx.restore();
+
+  // 文字
+  ctx.fillStyle = 'rgba(255,255,255,.95)';
+  ctx.font = '600 20px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(c.title, 28, 408);
+  ctx.font = '12px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,.62)';
+  ctx.fillText(c.tag, 28, 430);
+
+  ctx.fillStyle = 'rgba(255,255,255,.75)';
+  ctx.font = '11.5px "PingFang SC","Microsoft YaHei",sans-serif';
+  wrap(c.ref, 28, 456, CARD - 56, 15);
+  ctx.fillStyle = 'rgba(255,255,255,.55)';
+  wrap(c.note, 28, 486, CARD - 56, 14);
+
+  ctx.restore();
+}
+
+function wrap(text, x, y, maxW, lh) {
+  let line = '';
+  for (const ch of text) {
+    if (ctx.measureText(line + ch).width > maxW) { ctx.fillText(line, x, y); line = ch; y += lh; }
+    else line += ch;
+  }
+  if (line) ctx.fillText(line, x, y);
+}
+</script>
+</body>
+</html>

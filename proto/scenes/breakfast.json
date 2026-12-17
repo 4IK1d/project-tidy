@@ -1,0 +1,467 @@
+{
+  "version": 1,
+  "name": "早餐桌",
+  "theme": {
+    "scene": "farm",
+    "bg": "assets/scenes/levels/_bg-wood-v2.png",
+    "bgCrop": 0,
+    "fence": false,
+    "shadow": true,
+    "zByBase": true,
+    "roomNames": [
+      "早餐桌"
+    ],
+    "paper": "#f6ecd8",
+    "ink": "#4a3a28",
+    "subInk": "#6b5a45",
+    "tray": "#f0e2c8",
+    "boxFace": "#fbf7e4",
+    "boxDone": "#e6f3d2",
+    "boxEdge": "#8a6a3f",
+    "boxDoneEdge": "#5aa86a",
+    "floorTop": "#f2e3c8",
+    "floorBottom": "#e3cfa9",
+    "plankLine": "rgba(140,110,70,.10)"
+  },
+  "decor": [],
+  "layout": {
+    "mode": "slots",
+    "slots": [
+      {
+        "nx": 0.16,
+        "ny": 0.1,
+        "d": 0.2
+      },
+      {
+        "nx": 0.38,
+        "ny": 0.1,
+        "d": 0.145
+      },
+      {
+        "nx": 0.62,
+        "ny": 0.1,
+        "d": 0.1
+      },
+      {
+        "nx": 0.84,
+        "ny": 0.1,
+        "d": 0.2
+      },
+      {
+        "nx": 0.27,
+        "ny": 0.22,
+        "d": 0.145
+      },
+      {
+        "nx": 0.5,
+        "ny": 0.22,
+        "d": 0.1
+      },
+      {
+        "nx": 0.73,
+        "ny": 0.22,
+        "d": 0.2
+      },
+      {
+        "nx": 0.13,
+        "ny": 0.34,
+        "d": 0.145
+      },
+      {
+        "nx": 0.36,
+        "ny": 0.34,
+        "d": 0.1
+      },
+      {
+        "nx": 0.6,
+        "ny": 0.34,
+        "d": 0.2
+      },
+      {
+        "nx": 0.85,
+        "ny": 0.34,
+        "d": 0.145
+      },
+      {
+        "nx": 0.25,
+        "ny": 0.46,
+        "d": 0.1
+      },
+      {
+        "nx": 0.5,
+        "ny": 0.46,
+        "d": 0.2
+      },
+      {
+        "nx": 0.75,
+        "ny": 0.46,
+        "d": 0.145
+      },
+      {
+        "nx": 0.14,
+        "ny": 0.58,
+        "d": 0.1
+      },
+      {
+        "nx": 0.38,
+        "ny": 0.58,
+        "d": 0.2
+      },
+      {
+        "nx": 0.62,
+        "ny": 0.58,
+        "d": 0.145
+      },
+      {
+        "nx": 0.86,
+        "ny": 0.58,
+        "d": 0.1
+      },
+      {
+        "nx": 0.26,
+        "ny": 0.7,
+        "d": 0.2
+      },
+      {
+        "nx": 0.5,
+        "ny": 0.7,
+        "d": 0.145
+      },
+      {
+        "nx": 0.74,
+        "ny": 0.7,
+        "d": 0.1
+      },
+      {
+        "nx": 0.16,
+        "ny": 0.82,
+        "d": 0.2
+      },
+      {
+        "nx": 0.38,
+        "ny": 0.82,
+        "d": 0.145
+      },
+      {
+        "nx": 0.62,
+        "ny": 0.82,
+        "d": 0.1
+      },
+      {
+        "nx": 0.84,
+        "ny": 0.82,
+        "d": 0.2
+      }
+    ]
+  },
+  "types": [
+    {
+      "id": "croissant",
+      "label": "可颂",
+      "boxLabel": "面包篮",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "croissant",
+          "label": "可颂",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/breakfast/croissant-alpha.png",
+          "spriteW": 58,
+          "spriteH": 59,
+          "plate": "assets/props/breakfast/plate-empty-alpha.png",
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 52,
+              "h": 50,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "label": "饼干",
+      "boxLabel": "饼干罐",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "cookies",
+          "label": "饼干",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/breakfast/cookies-alpha.png",
+          "spriteW": 84,
+          "spriteH": 83,
+          "plate": "assets/props/breakfast/plate-empty-alpha.png",
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 76,
+              "h": 71,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tart",
+      "label": "水果挞",
+      "boxLabel": "挞盘",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "tart",
+          "label": "水果挞",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/breakfast/tart-alpha.png",
+          "spriteW": 65,
+          "spriteH": 76,
+          "plate": "assets/props/breakfast/plate-empty-alpha.png",
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 59,
+              "h": 65,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pie",
+      "label": "樱桃派",
+      "boxLabel": "派盘",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "pie",
+          "label": "樱桃派",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/breakfast/pie-alpha.png",
+          "spriteW": 101,
+          "spriteH": 101,
+          "plate": "assets/props/breakfast/plate-empty-alpha.png",
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 91,
+              "h": 86,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mochi-tray",
+      "label": "麻薯",
+      "boxLabel": "点心盒",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "mochi-tray",
+          "label": "麻薯",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/breakfast/mochi-tray-alpha.png",
+          "spriteW": 75,
+          "spriteH": 76,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 68,
+              "h": 65,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peanuts",
+      "label": "花生",
+      "boxLabel": "坚果碗",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "peanuts",
+          "label": "花生",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/breakfast/peanuts-alpha.png",
+          "spriteW": 50,
+          "spriteH": 50,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 45,
+              "h": 43,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "olives",
+      "label": "橄榄",
+      "boxLabel": "小菜碗",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "olives",
+          "label": "橄榄",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/breakfast/olives-alpha.png",
+          "spriteW": 50,
+          "spriteH": 50,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 45,
+              "h": 43,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cherry-tomatoes",
+      "label": "圣女果",
+      "boxLabel": "小菜碗",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "cherry-tomatoes",
+          "label": "圣女果",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/breakfast/cherry-tomatoes-alpha.png",
+          "spriteW": 50,
+          "spriteH": 50,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 45,
+              "h": 43,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blueberries",
+      "label": "蓝莓",
+      "boxLabel": "果碗",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "blueberries",
+          "label": "蓝莓",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/breakfast/blueberries-alpha.png",
+          "spriteW": 46,
+          "spriteH": 46,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 41,
+              "h": 39,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sauce-dish",
+      "label": "巧克力酱",
+      "boxLabel": "酱料碟",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "sauce-dish",
+          "label": "巧克力酱",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/breakfast/sauce-dish-alpha.png",
+          "spriteW": 34,
+          "spriteH": 34,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 31,
+              "h": 29,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "butter-dish",
+      "label": "黄油",
+      "boxLabel": "黄油碟",
+      "pen": "basket",
+      "variants": [
+        {
+          "id": "butter-dish",
+          "label": "黄油",
+          "color": "#d8a05a",
+          "ink": "#8f6c3c",
+          "sprite": "assets/props/breakfast/butter-dish-alpha.png",
+          "spriteW": 34,
+          "spriteH": 34,
+          "plate": null,
+          "parts": [
+            {
+              "x": 0,
+              "y": 0,
+              "w": 31,
+              "h": 29,
+              "rot": 0,
+              "rad": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

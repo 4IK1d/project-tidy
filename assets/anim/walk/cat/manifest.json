@@ -1,0 +1,12 @@
+{
+  "kind": "cat",
+  "label": "猫",
+  "frames": [
+    "cat-walk-1.png",
+    "cat-walk-2.png",
+    "cat-walk-3.png",
+    "cat-walk-4.png"
+  ],
+  "fps": 8,
+  "note": "4 帧对角步态，由 minimax-h3-image 逐帧生成后抠绿规整"
+}
